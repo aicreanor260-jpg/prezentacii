@@ -69,7 +69,36 @@
     });
     // Тесты — в конце курса, отдельной группой по каждому разделу; словарь — последним
     sections.forEach(function (sec) { slides.push(testSlide(sec)); });
+    if (sections.some(function (sec) { return sec.remember && sec.remember.length; })) slides.push(rememberSlide());
     slides.push(glossarySlide());
+    slides.push(questionsSlide());
+  }
+
+  // «Что запомнить» — главные факты по каждому разделу
+  function rememberSlide() {
+    return {
+      id: 'remember', title: 'Что запомнить', group: 'Итоги', source: '—',
+      html: function () {
+        return sections.filter(function (sec) { return sec.remember && sec.remember.length; })
+          .map(function (sec) {
+            return '<div class="card remember"><h3>' + esc(sec.title) + '</h3><ul>' +
+              sec.remember.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') +
+              '</ul></div>';
+          }).join('');
+      }
+    };
+  }
+
+  // Финальный слайд «Вопросы?»
+  function questionsSlide() {
+    return {
+      id: 'questions', title: 'Вопросы?', group: 'Финал', source: '—', cls: 'slide--title slide--final',
+      eyebrow: meta.teacher,
+      html: function () {
+        return '<p>' + esc(meta.course) + ' · ' + esc(meta.module) + '</p>' +
+          '<p><a href="#program">К программе</a> · <a href="#glossary">Словарь терминов</a></p>';
+      }
+    };
   }
 
   function titleSlide() {
@@ -100,8 +129,13 @@
   function introSlide(sec) {
     return {
       id: sec.id + '-intro', title: sec.title, group: sec.title, source: '—',
+      eyebrow: sec.goals && sec.goals.length ? 'Цель главы' : '',
       html: function () {
-        return '<p class="lead">' + esc(sec.intro) + '</p>';
+        var goals = sec.goals && sec.goals.length
+          ? '<div class="card card--accent goals"><h3>После лекции вы сможете</h3><ol class="steps">' +
+            sec.goals.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></div>'
+          : '';
+        return '<p class="lead">' + esc(sec.intro) + '</p>' + goals;
       }
     };
   }
@@ -110,8 +144,11 @@
     return {
       id: s.id, title: s.title, group: sec.title, source: s.source || '—', anim: s.anim,
       html: function () {
+        var take = sec.takeaways && sec.takeaways[s.id];
         return '<div class="slide-content">' + (s.html || '') + '</div>' +
-          (s.anim ? animHtml(s) : '');
+          (s.anim ? animHtml(s) : '') +
+          (take ? '<p class="takeaway"><span class="takeaway__icon" aria-hidden="true">!</span>' +
+            '<span class="visually-hidden">Главный вывод: </span>' + esc(take) + '</p>' : '');
       },
       after: function (root) { if (s.anim) initAnim(root, s); }
     };
@@ -456,6 +493,7 @@
       '<button type="button" class="btn" data-nav="prev">Назад</button>' +
       '<div class="navbar__status" aria-live="off"></div>' +
       '<button type="button" class="btn btn--primary" data-nav="next">Вперёд</button>' +
+      '<button type="button" class="btn" data-nav="play" aria-pressed="false" aria-label="Прогон">▷<span class="nav-long"> Прогон</span></button>' +
       '<button type="button" class="btn" data-nav="list" aria-label="Список слайдов">Список<span class="nav-long"> слайдов</span></button>' +
       '<button type="button" class="btn" data-nav="map" aria-label="Карта источника">Карта<span class="nav-long"> источника</span></button></div>');
     nav.setAttribute('aria-label', 'Навигация по слайдам');
@@ -492,6 +530,8 @@
       var b = e.target.closest('[data-nav]');
       if (!b) return;
       var what = b.getAttribute('data-nav');
+      if (what === 'play') { togglePlay(); return; }
+      stopPlay();
       if (what === 'prev') goTo(current - 1);
       else if (what === 'next') goTo(current + 1);
       else if (what === 'list') { fillList(); openDialog(els.listDlg); }
@@ -524,6 +564,41 @@
     });
 
     document.addEventListener('keydown', onKey);
+    // Любое действие внутри слайда останавливает прогон
+    els.slide.addEventListener('pointerdown', stopPlay);
+  }
+
+  /* ---------- Прогон (автопоказ) ---------- */
+  var PLAY_MS = 8000;       // пауза между шагами прогона
+  var playTimer = null;
+
+  function togglePlay() { if (playTimer) stopPlay(); else startPlay(); }
+
+  function startPlay() {
+    playTimer = setInterval(playStep, PLAY_MS);
+    setPlayButton(true);
+  }
+
+  function stopPlay() {
+    if (!playTimer) return;
+    clearInterval(playTimer);
+    playTimer = null;
+    setPlayButton(false);
+  }
+
+  function setPlayButton(on) {
+    var b = els.nav.querySelector('[data-nav="play"]');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.innerHTML = on ? '❚❚<span class="nav-long"> Пауза</span>' : '▷<span class="nav-long"> Прогон</span>';
+    b.setAttribute('aria-label', on ? 'Пауза' : 'Прогон');
+  }
+
+  // Шаг прогона: сначала проходим этапы анимации слайда, потом листаем дальше
+  function playStep() {
+    var nextStage = els.slide.querySelector('[data-act="next-stage"]');
+    if (nextStage && !nextStage.disabled) { nextStage.click(); return; }
+    if (current >= slides.length - 1) { stopPlay(); return; }
+    goTo(current + 1);
   }
 
   function onKey(e) {
@@ -533,6 +608,7 @@
     var t = e.target;
     if (t && t.closest && t.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="slider"]')) return;
     e.preventDefault();
+    stopPlay();
     goTo(current + (e.key === 'ArrowRight' ? 1 : -1));
   }
 
@@ -557,6 +633,12 @@
       for (var k in m) if (Object.prototype.hasOwnProperty.call(m, k)) meta[k] = m[k];
     },
     addSection: function (s) { sections.push(s); },
+    // Дополнения раздела: goals, remember, takeaways (см. CONTRACT.md §5)
+    extend: function (id, extra) {
+      var sec = sections.filter(function (x) { return x.id === id; })[0];
+      if (!sec) { console.warn('COURSE.extend: нет раздела ' + id); return; }
+      for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) sec[k] = extra[k];
+    },
     start: start
   };
 })();

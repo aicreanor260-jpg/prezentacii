@@ -137,3 +137,16 @@ h1, h2, h3, .slide__title, .chip, .btn, .dlg__head h2, .navbar__status b {
 .navbar .btn--primary { background: var(--accent); border-color: var(--accent); color: #fffaf0; }
 .navbar .btn:hover:not(:disabled) { background: rgba(255, 255, 255, .08); }
 .navbar .btn:disabled { color: #8c7a58; }
+
+/* ---------- Плашка вывода: индиго, золото, печать киновари ---------- */
+.takeaway {
+  background: var(--teal); color: #fbf6ea; border-left: 8px solid var(--gold);
+  font-family: var(--font-display); letter-spacing: .02em; font-size: 1.15em;
+}
+.takeaway__icon { border-radius: 3px; background: var(--accent); color: #fffaf0; }
+@media (prefers-color-scheme: dark) { .takeaway { color: #14161d; } }
+.remember h3 { color: var(--accent); }
+/* «Замечание» светлое, чтобы тёмной оставалась только плашка главного вывода */
+.note { background: var(--teal-soft); color: var(--text); border-left: 8px solid var(--teal); font-weight: 500; }
+.note a { color: var(--accent); }
+@media (prefers-color-scheme: dark) { .note { color: var(--text); } .note a { color: var(--accent); } }

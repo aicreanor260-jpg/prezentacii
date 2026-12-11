@@ -367,3 +367,23 @@ text.is-hl, .label.is-hl { stroke: none; fill: var(--teal); font-weight: 700; }
     font-size: .75em; color: var(--muted); margin-bottom: .4em;
   }
 }
+
+/* ---------- Плашка главного вывода, «Что запомнить», финал ---------- */
+.takeaway {
+  display: flex; align-items: center; gap: .75em; margin: 1.5em 0 0;
+  padding: .8em 1.1em; border-radius: var(--radius);
+  background: var(--teal); color: #fff; font-weight: 600; font-size: 1.05em;
+}
+.takeaway__icon {
+  flex: 0 0 auto; display: grid; place-items: center; width: 1.8em; height: 1.8em;
+  border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 800;
+}
+.remember { margin-bottom: 1rem; }
+.remember ul { margin: 0; padding-left: 1.2em; }
+.remember li { margin-bottom: .35em; }
+.goals { margin-top: 1.25em; }
+.slide--final .slide__title { font-size: clamp(48px, 24px + 6vw, 140px); }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
