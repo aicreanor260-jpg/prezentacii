@@ -303,3 +303,70 @@ body[data-kind="chapter"] .lead {
 }
 /* Печать 網 крупнее и чище */
 .slide__title::before { width: 1.25em; height: 1.25em; font-size: .6em; box-shadow: inset 0 0 0 2px #fff8ec; border: 3px solid var(--shu); }
+
+/* ===== Сцены-иллюстрации (img/scenes): фон на весь экран, у каждой главы своя ===== */
+.bg__scene {
+  position: absolute; inset: 0; z-index: 0;
+  background: var(--scene, none) center / cover no-repeat;
+}
+body[data-kind="cover"]            { --scene: url("img/scenes/cover.jpg"); }
+body[data-ch="1"]                  { --scene: url("img/scenes/ch1.jpg"); }
+body[data-ch="2"]                  { --scene: url("img/scenes/ch2.jpg"); }
+body[data-ch="3"]                  { --scene: url("img/scenes/ch3.jpg"); }
+body[data-kind="content"][data-ch="0"] { --scene: url("img/scenes/cover.jpg"); }
+
+/* Нарисованные CSS-солнце/Фудзи/волны уступают место иллюстрации */
+body .bg::before, body .bg::after, body .bg__blob, body .bg__grid { display: none; }
+
+/* Обложка и глава: картинка во всю силу, слева тёмный градиент под заголовок */
+body[data-kind="cover"] .bg__scene::after,
+body[data-kind="chapter"] .bg__scene::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(11,18,34,.92) 0%, rgba(11,18,34,.7) 38%, rgba(11,18,34,0) 70%);
+}
+
+/* Материал: сцена видна рамкой вокруг, текст лежит на бумажном листе с тушевой обводкой */
+body[data-kind="content"] .bg__scene::after {
+  content: ""; position: absolute; inset: 0; background: rgba(11,18,34,.25);
+}
+body[data-kind="content"] .slide {
+  background: var(--paper); border: 4px solid var(--sumi);
+  box-shadow: 10px 10px 0 var(--shu), 10px 10px 0 4px var(--sumi);
+  padding: clamp(16px, 2.4vw, 44px); margin-block: clamp(10px, 2vh, 28px);
+}
+@media (max-width: 640px) {
+  body[data-kind="content"] .slide { box-shadow: 5px 5px 0 var(--shu); border-width: 3px; padding: 14px; }
+}
+
+/* ===== Раскладка по макетам (img/layouts) ===== */
+/* Обложка: название огромное, с наклоном и красной тенью-оттиском; имена — тихой строкой снизу */
+body[data-kind="cover"] .slide { display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 9rem); max-width: 60%; }
+body[data-kind="cover"] .slide__title {
+  order: 1; font-size: clamp(96px, 16vw, 300px); line-height: .9; transform: skewX(-8deg);
+  color: #fff8ec; text-shadow: 8px 8px 0 var(--shu), 9px 9px 0 var(--sumi); margin: 0 0 .15em;
+}
+body[data-kind="cover"] .slide__body { order: 0; }
+body[data-kind="cover"] .slide__body p {
+  display: inline-block; background: var(--kin); color: var(--sumi); font-weight: 800;
+  padding: .3em .9em; transform: rotate(-2deg); box-shadow: 4px 4px 0 var(--sumi); margin: 0 0 1em;
+}
+body[data-kind="cover"] .slide__eyebrow {
+  order: 2; all: unset; order: 2; display: block; color: #f1e6cf; font-size: clamp(16px, 1.3vw, 24px);
+  letter-spacing: .04em; border-top: 2px solid var(--kin); padding-top: .6em; margin-top: 1.2em; max-width: 34em;
+}
+body[data-kind="cover"] .slide__eyebrow::before { content: "Преподаватели: "; color: var(--kin); }
+
+/* Материал: лист уже, сцена видна рамкой вокруг (на широких экранах) */
+@media (min-width: 1000px) {
+  body[data-kind="content"] .slide { max-width: min(1240px, 82vw); margin-inline: auto; }
+}
+/* Заголовок материала — плотнее и с наклоном, как на макете */
+body[data-kind="content"] .slide__title { transform: skewX(-6deg); transform-origin: left; }
+@media (max-width: 760px) {
+  body[data-kind="cover"] .slide { max-width: 100%; min-height: calc(100vh - 10rem); }
+  body[data-kind="cover"] .bg__scene { background-position: 72% center; }
+}
+@media (max-width: 640px) {
+  /* Длинные слова переносим по слогам, а не рвём посередине */
+  .slide__title { font-size: clamp(22px, 7vw, 34px); word-break: normal; overflow-wrap: normal; hyphens: auto; }
+}

@@ -129,7 +129,7 @@
   function introSlide(sec) {
     return {
       id: sec.id + '-intro', title: sec.title, group: sec.title, source: '—',
-      kind: 'chapter', num: sections.indexOf(sec) + 1,
+      kind: 'chapter', num: sections.indexOf(sec) + 1, ch: sections.indexOf(sec) + 1,
       eyebrow: sec.goals && sec.goals.length ? 'Цель главы' : '',
       html: function () {
         var goals = sec.goals && sec.goals.length
@@ -144,6 +144,7 @@
   function authoredSlide(sec, s) {
     return {
       id: s.id, title: s.title, group: sec.title, source: s.source || '—', anim: s.anim,
+      ch: sections.indexOf(sec) + 1,
       html: function () {
         var take = sec.takeaways && sec.takeaways[s.id];
         return '<div class="slide-content">' + (s.html || '') + '</div>' +
@@ -217,6 +218,8 @@
     // Тип слайда и номер главы — для оформления темы (фон обложки, главы, контента)
     document.body.setAttribute('data-kind', s.kind || 'content');
     els.slide.setAttribute('data-num', s.num || '');
+    // Номер главы — чтобы тема показала сцену этой главы на фоне
+    document.body.setAttribute('data-ch', s.ch || '0');
     els.slide.innerHTML =
       (s.eyebrow ? '<p class="slide__eyebrow">' + esc(s.eyebrow) + '</p>' : '') +
       '<h1 class="slide__title" tabindex="-1">' + esc(s.heading || s.title) + '</h1>' +
@@ -511,7 +514,7 @@
   function buildShell() {
     var body = document.body;
 
-    var bg = el('div', 'bg', '<div class="bg__grid"></div><div class="bg__blob bg__blob--a"></div><div class="bg__blob bg__blob--b"></div>');
+    var bg = el('div', 'bg', '<div class="bg__scene"></div><div class="bg__grid"></div><div class="bg__blob bg__blob--a"></div><div class="bg__blob bg__blob--b"></div>');
     bg.setAttribute('aria-hidden', 'true');
 
     var deck = el('div', 'deck');
