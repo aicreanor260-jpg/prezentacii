@@ -211,6 +211,19 @@
     }
   }
 
+  // Последнее слово заголовка — в акцентный цвет темы («Работа в <span>Linux</span>»)
+  function accentTitle(text) {
+    var t = esc(text), i = t.lastIndexOf(' ');
+    return i < 0 ? '<span class="accent">' + t + '</span>' : t.slice(0, i + 1) + '<span class="accent">' + t.slice(i + 1) + '</span>';
+  }
+
+  // Фон-иллюстрация модуля: meta.scenes = папка с cover.jpg, ch1.jpg, ch2.jpg…
+  function setScene(s) {
+    if (!meta.scenes || !els.scene) return;
+    var name = s.ch ? 'ch' + s.ch : 'cover';
+    els.scene.style.backgroundImage = 'url("' + meta.scenes + name + '.jpg")';
+  }
+
   function renderCurrent() {
     var s = slides[current];
     if (animTimer) { clearInterval(animTimer); animTimer = null; }
@@ -220,9 +233,10 @@
     els.slide.setAttribute('data-num', s.num || '');
     // Номер главы — чтобы тема показала сцену этой главы на фоне
     document.body.setAttribute('data-ch', s.ch || '0');
+    setScene(s);
     els.slide.innerHTML =
       (s.eyebrow ? '<p class="slide__eyebrow">' + esc(s.eyebrow) + '</p>' : '') +
-      '<h1 class="slide__title" tabindex="-1">' + esc(s.heading || s.title) + '</h1>' +
+      '<h1 class="slide__title" tabindex="-1">' + accentTitle(s.heading || s.title) + '</h1>' +
       '<div class="slide__body">' + s.html() + '</div>';
     if (s.after) s.after(els.slide);
     els.chip.textContent = s.group;
@@ -516,6 +530,7 @@
 
     var bg = el('div', 'bg', '<div class="bg__scene"></div><div class="bg__grid"></div><div class="bg__blob bg__blob--a"></div><div class="bg__blob bg__blob--b"></div>');
     bg.setAttribute('aria-hidden', 'true');
+    els.scene = bg.querySelector('.bg__scene');
 
     var deck = el('div', 'deck');
     var top = el('header', 'deck__top');

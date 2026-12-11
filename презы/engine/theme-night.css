@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Тема «Ночь»: модули 2–6. По образцам лекций LecturesPart1
+   (routing, ip-servisy-nat, glava6, glava7, glava9, linux-basics).
+   — тёмный фон-иллюстрация модуля на весь экран (meta.scenes → .bg__scene);
+   — один акцентный цвет на модуль, последнее слово заголовка — в акценте;
+   — узкий высокий шрифт ПРОПИСНЫМИ (Oswald), текст — Golos Text;
+   — без коробок: текст прямо на сцене, блоки — тонкая светящаяся линия слева;
+   — схемы — светящиеся линии на тёмном стекле.
+   Подключать ПОСЛЕ deck.css, на <body data-theme="emerald|neon|violet|teal|orange">.
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Golos+Text:wght@400;500;600;700&display=swap");
+
+:root, body {
+  color-scheme: dark;
+  --acc: #e8c15a; --acc-2: #3fd6b0; --deep: #03100c;     /* по умолчанию — изумруд */
+  --bg: var(--deep);
+  --surface: rgba(255, 255, 255, .06);
+  --surface-2: rgba(255, 255, 255, .1);
+  --text: #eef2ee;
+  --muted: #b9c4c0;
+  --line: rgba(255, 255, 255, .16);
+  --line-strong: rgba(255, 255, 255, .4);
+  --accent: var(--acc);
+  --accent-hover: #fff;
+  --accent-soft: rgba(255, 255, 255, .1);
+  --on-accent: #0a0a0a;
+  --teal: var(--acc-2);
+  --teal-soft: rgba(255, 255, 255, .08);
+  --ok: #6fe39a; --ok-soft: rgba(111, 227, 154, .14);
+  --bad: #ff8a80; --bad-soft: rgba(255, 138, 128, .14);
+  --shadow: none;
+  --radius: 10px;
+  --nav-bg: rgba(5, 8, 12, .86);
+  --display: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --font: "Golos Text", "Segoe UI", system-ui, sans-serif;
+}
+/* Акцент модуля — по мотивам образцов */
+body[data-theme="emerald"] { --acc: #e8c15a; --acc-2: #3fd6b0; --deep: #03100c; }   /* routing: золото на изумруде */
+body[data-theme="neon"]    { --acc: #4fe0ff; --acc-2: #ff5fd2; --deep: #040a1f; }   /* ip-сервисы: неон на синем */
+body[data-theme="violet"]  { --acc: #c77dff; --acc-2: #ff7ac8; --deep: #0c0618; }   /* подсети: фиолетовый город */
+body[data-theme="teal"]    { --acc: #2ee6c2; --acc-2: #7cf3ff; --deep: #020a0a; }   /* приложения: бирюзовый чертёж */
+body[data-theme="orange"]  { --acc: #ff8a1f; --acc-2: #ffd08a; --deep: #0a0604; }   /* linux: оранжевый на чёрном */
+
+body { font-family: var(--font); color: var(--text); background: transparent; }
+html { background: var(--deep); }
+h1, h2, h3, .slide__title, .dlg__head h2 { font-family: var(--display); font-weight: 600; }
+
+/* ========================= ФОН ========================= */
+.bg { background: var(--deep); }
+.bg__grid, .bg__blob { display: none; }
+.bg__scene { position: absolute; inset: 0; background: center / cover no-repeat; }
+.bg__scene::after {                    /* вуаль: слева темно — там текст */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, var(--deep) 0%, color-mix(in srgb, var(--deep) 82%, transparent) 45%, color-mix(in srgb, var(--deep) 20%, transparent) 80%);
+}
+body[data-kind="content"] .bg__scene::after {   /* на материале вуаль плотнее */
+  background: linear-gradient(90deg, color-mix(in srgb, var(--deep) 93%, transparent) 0%, color-mix(in srgb, var(--deep) 84%, transparent) 50%, color-mix(in srgb, var(--deep) 45%, transparent) 100%);
+}
+.bg::after {                           /* тонкое свечение акцента снизу */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40vh;
+  background: radial-gradient(ellipse at 50% 120%, color-mix(in srgb, var(--acc) 22%, transparent), transparent 70%);
+  pointer-events: none;
+}
+
+/* ========================= ТИПОГРАФИКА ========================= */
+.slide { color: var(--text); }
+.slide__title {
+  text-transform: uppercase; letter-spacing: .01em; line-height: 1.02; color: #fff;
+  font-size: clamp(30px, 14px + 3vw, 82px); margin-bottom: .45em;
+}
+.slide__title .accent { color: var(--acc); text-shadow: 0 0 28px color-mix(in srgb, var(--acc) 55%, transparent); }
+.slide__eyebrow {
+  color: var(--acc); text-transform: uppercase; letter-spacing: .28em; font-size: .82em; font-weight: 700;
+}
+.lead { color: #e6ece9; font-size: 1.22em; max-width: 46em; }
+dfn { font-style: normal; font-weight: 700; color: #fff; border-bottom: 2px solid var(--acc); }
+a { color: var(--acc); }
+li::marker { color: var(--acc); }
+
+/* Раздел вверху — тонкая метка с точкой акцента */
+.chip {
+  background: rgba(0, 0, 0, .45); color: #e9eeec; border: 1px solid var(--line); border-radius: 999px;
+  box-shadow: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  text-transform: uppercase; letter-spacing: .12em; font-size: .7em;
+}
+.chip::before { content: "● "; color: var(--acc); }
+
+/* ========================= ОБЛОЖКА И ГЛАВА ========================= */
+body[data-kind="cover"] .slide, body[data-kind="chapter"] .slide { max-width: min(62%, 1100px); }
+body[data-kind="cover"] .slide { display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 9rem); }
+body[data-kind="cover"] .slide__title { order: 1; font-size: clamp(64px, 11vw, 210px); font-weight: 700; line-height: .92; margin: 0 0 .2em; }
+body[data-kind="cover"] .slide__body { order: 2; font-size: clamp(18px, 1.5vw, 28px); color: #dfe6e3; max-width: 26em; }
+body[data-kind="cover"] .slide__eyebrow {             /* преподаватели — тихой строкой внизу */
+  order: 3; text-transform: none; letter-spacing: .02em; font-weight: 500; font-size: clamp(14px, 1.05vw, 19px);
+  color: #c9d2ce; margin-top: 2em; padding-top: .8em; border-top: 1px solid var(--line); max-width: 36em;
+}
+body[data-kind="cover"] .slide__eyebrow::before { content: "Преподаватели · "; color: var(--acc); }
+body[data-kind="chapter"] .slide__title { font-size: clamp(38px, 16px + 4.4vw, 116px); }
+body[data-kind="chapter"] .slide[data-num]::before {  /* огромный номер главы контуром */
+  content: "0" attr(data-num); display: block; font-family: var(--display); font-weight: 700;
+  font-size: clamp(60px, 9vw, 170px); line-height: 1; color: transparent;
+  -webkit-text-stroke: 1.5px var(--acc); opacity: .85; margin-top: .2em;
+}
+body[data-kind="chapter"] .slide[data-num=""]::before { content: none; }
+
+/* ========================= БЛОКИ БЕЗ КОРОБОК ========================= */
+.card, .card--accent {
+  background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--text);
+  padding: .1em 0 .1em 1.1em; position: relative;
+}
+.card::before {                         /* тонкая светящаяся линия слева */
+  content: ""; position: absolute; left: 0; top: .25em; bottom: .25em; width: 3px; border-radius: 3px;
+  background: var(--acc); box-shadow: 0 0 14px var(--acc);
+}
+.card--accent::before { background: var(--acc-2); box-shadow: 0 0 14px var(--acc-2); }
+.card h3 { color: var(--acc); text-transform: uppercase; letter-spacing: .04em; font-size: 1.05em; }
+.card--accent h3 { color: var(--acc-2); }
+.note {
+  background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none;
+  color: #f2f5f3; font-style: italic; padding: .7em 0 0;
+}
+.steps > li::before { background: transparent; color: var(--acc); border: 1.5px solid var(--acc); box-shadow: 0 0 12px color-mix(in srgb, var(--acc) 50%, transparent); }
+.timeline { border-left: 2px solid var(--acc); }
+.timeline > li::before { background: var(--deep); border: 2px solid var(--acc); }
+.timeline > li b { color: var(--acc); font-family: var(--display); }
+.table-wrap { background: rgba(0, 0, 0, .35); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: none; }
+.table-wrap th { background: color-mix(in srgb, var(--acc) 18%, transparent); color: #fff; text-transform: uppercase; letter-spacing: .05em; font-size: .85em; }
+.table-wrap td { border-color: var(--line); color: var(--text); }
+.table-wrap tr:nth-child(even) td { background: rgba(255, 255, 255, .03); }
+.more summary { color: var(--acc); font-weight: 600; }
+
+/* Главный вывод — строка с маркером «!» в акценте, без плашки */
+.takeaway {
+  background: none; border: 0; border-top: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); border-radius: 0; box-shadow: none;
+  color: #fff; font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: .02em;
+  font-size: clamp(18px, 1.4vw, 26px); line-height: 1.3; padding: .8em 0 0;
+}
+.takeaway__icon { background: var(--acc); color: var(--on-accent); border-radius: 50%; box-shadow: 0 0 18px var(--acc); }
+.goals, .remember { background: none; border: 0; box-shadow: none; }
+
+/* ========================= СХЕМЫ: свет на тёмном стекле ========================= */
+.figure {
+  background: rgba(0, 0, 0, .38); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: none;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.node { fill: rgba(255, 255, 255, .05); stroke: var(--acc); stroke-width: 2.5; }
+.node--accent { fill: color-mix(in srgb, var(--acc) 85%, transparent); stroke: var(--acc); }
+.node--muted { fill: rgba(255, 255, 255, .04); stroke: rgba(255, 255, 255, .35); }
+.label { fill: #eef2ee; font-family: var(--font); font-weight: 600; }
+.label--muted { fill: #aab6b1; }
+.label--on-accent { fill: #0a0a0a; }
+.link { stroke: rgba(255, 255, 255, .55); stroke-width: 2.5; stroke-linecap: round; }
+.link--accent { stroke: var(--acc); filter: drop-shadow(0 0 4px var(--acc)); }
+.area { fill: color-mix(in srgb, var(--acc) 6%, transparent); stroke: color-mix(in srgb, var(--acc) 55%, transparent); stroke-dasharray: 8 8; }
+svg marker path, svg marker polygon { fill: rgba(255, 255, 255, .75); }
+.is-hl { stroke: var(--acc-2) !important; stroke-width: 4.5 !important; filter: drop-shadow(0 0 6px var(--acc-2)); }
+.node.is-hl { fill: color-mix(in srgb, var(--acc-2) 18%, transparent); }
+
+/* Анимация: панель этапов без коробки */
+.anim__side { background: none; border: 0; box-shadow: none; }
+.anim__counter { font-family: var(--display); color: var(--acc); text-transform: uppercase; letter-spacing: .1em; }
+.anim__stage { background: none; border: 0; border-left: 3px solid var(--acc); border-radius: 0; padding: .2em 0 .2em .9em; }
+.anim__stage h3 { color: #fff; }
+
+/* ========================= КНОПКИ И НАВИГАЦИЯ ========================= */
+.btn {
+  background: rgba(255, 255, 255, .04); color: #eef2ee; border: 1px solid var(--line-strong); border-radius: 8px;
+  font-weight: 600;
+}
+.btn:hover:not(:disabled) { border-color: var(--acc); color: #fff; background: rgba(255, 255, 255, .08); }
+.btn--primary, .btn[aria-current="step"], .btn[aria-pressed="true"] {
+  background: var(--acc); color: var(--on-accent); border-color: var(--acc); box-shadow: 0 0 18px color-mix(in srgb, var(--acc) 45%, transparent);
+}
+.btn--primary:hover:not(:disabled) { background: #fff; color: #000; }
+.btn:disabled { background: transparent; color: #6f7a76; border-color: rgba(255, 255, 255, .14); }
+.btn:focus-visible, a:focus-visible, .opt:focus-within { outline: 2px solid var(--acc-2); outline-offset: 3px; }
+.navbar { background: var(--nav-bg); border-top: 1px solid var(--line); box-shadow: none; }
+.navbar__status b { color: var(--acc); }
+
+/* ========================= ТЕСТЫ, СЛОВАРЬ, ДИАЛОГИ ========================= */
+.q { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+.q legend { color: #fff; }
+.opt { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; color: var(--text); }
+.opt:hover { background: rgba(255, 255, 255, .05); }
+.opt:has(input:checked) { background: color-mix(in srgb, var(--acc) 16%, transparent); border-bottom: 2px solid var(--acc); }
+.opt input { accent-color: var(--acc); }
+.opt--correct { background: var(--ok-soft) !important; }
+.opt--wrong { background: var(--bad-soft) !important; }
+.q__result { background: rgba(0, 0, 0, .4) !important; color: var(--text); border-radius: 0; }
+.test__score { background: none; border: 0; border-left: 3px solid var(--acc); border-radius: 0; font-family: var(--display); text-transform: uppercase; }
+.glossary dt { font-family: var(--display); color: var(--acc); text-transform: uppercase; letter-spacing: .03em; }
+.program a { color: #fff; font-family: var(--display); text-transform: uppercase; }
+.program small { color: var(--muted); }
+dialog { background: #0d1210; color: var(--text); border: 1px solid var(--line); }
+
+/* ========================= ТЕЛЕФОН ========================= */
+@media (max-width: 760px) {
+  body[data-kind="cover"] .slide, body[data-kind="chapter"] .slide { max-width: 100%; }
+  .bg__scene { background-position: 70% center; }
+  .bg__scene::after { background: linear-gradient(180deg, color-mix(in srgb, var(--deep) 55%, transparent), color-mix(in srgb, var(--deep) 92%, transparent) 55%); }
+  .slide__title { font-size: clamp(24px, 8vw, 40px); hyphens: auto; overflow-wrap: normal; word-break: normal; }
+  body[data-kind="cover"] .slide__title { font-size: clamp(48px, 15vw, 80px); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
