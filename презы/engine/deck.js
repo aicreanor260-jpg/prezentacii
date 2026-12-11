@@ -92,7 +92,7 @@
   // Финальный слайд «Вопросы?»
   function questionsSlide() {
     return {
-      id: 'questions', title: 'Вопросы?', group: 'Финал', source: '—', cls: 'slide--title slide--final',
+      id: 'questions', title: 'Вопросы?', group: 'Финал', source: '—', cls: 'slide--title slide--final', kind: 'cover',
       eyebrow: meta.teacher,
       html: function () {
         return '<p>' + esc(meta.course) + ' · ' + esc(meta.module) + '</p>' +
@@ -103,7 +103,7 @@
 
   function titleSlide() {
     return {
-      id: 'title', title: 'Титул', group: 'Начало', source: '—', cls: 'slide--title',
+      id: 'title', title: 'Титул', group: 'Начало', source: '—', cls: 'slide--title', kind: 'cover',
       eyebrow: meta.teacher,
       heading: meta.course || 'Курс',
       html: function () {
@@ -129,6 +129,7 @@
   function introSlide(sec) {
     return {
       id: sec.id + '-intro', title: sec.title, group: sec.title, source: '—',
+      kind: 'chapter', num: sections.indexOf(sec) + 1,
       eyebrow: sec.goals && sec.goals.length ? 'Цель главы' : '',
       html: function () {
         var goals = sec.goals && sec.goals.length
@@ -211,7 +212,11 @@
 
   function renderCurrent() {
     var s = slides[current];
+    if (animTimer) { clearInterval(animTimer); animTimer = null; }
     els.slide.className = 'slide' + (s.cls ? ' ' + s.cls : '');
+    // Тип слайда и номер главы — для оформления темы (фон обложки, главы, контента)
+    document.body.setAttribute('data-kind', s.kind || 'content');
+    els.slide.setAttribute('data-num', s.num || '');
     els.slide.innerHTML =
       (s.eyebrow ? '<p class="slide__eyebrow">' + esc(s.eyebrow) + '</p>' : '') +
       '<h1 class="slide__title" tabindex="-1">' + esc(s.heading || s.title) + '</h1>' +
@@ -247,16 +252,20 @@
     var all = a.stages.map(function (st) {
       return '<li><strong>' + esc(st.title) + '.</strong> ' + esc(st.text) + '</li>';
     }).join('');
+    // Один кадр: слева схема, справа этапы, пояснение и управление
     return '<div class="anim" data-n="' + n + '">' +
       '<figure class="figure anim__figure">' + a.svg + '</figure>' +
-      '<div class="anim__controls" role="group" aria-label="Управление анимацией">' +
-        '<button type="button" class="btn" data-act="prev-stage">Предыдущий этап</button>' +
-        '<button type="button" class="btn btn--primary" data-act="next-stage">Следующий этап</button>' +
-        '<button type="button" class="btn" data-act="reset-stage">Заново</button>' +
-        '<span class="anim__counter" data-role="counter"></span>' +
+      '<div class="anim__side">' +
+        '<p class="anim__counter" data-role="counter"></p>' +
+        '<div class="anim__steps" role="group" aria-label="Перейти к этапу">' + stageBtns + '</div>' +
+        '<div class="anim__stage" data-role="stage" aria-live="polite"></div>' +
+        '<div class="anim__controls" role="group" aria-label="Управление анимацией">' +
+          '<button type="button" class="btn" data-act="prev-stage" aria-label="Предыдущий этап">◀<span class="nav-long"> Назад</span></button>' +
+          '<button type="button" class="btn btn--primary" data-act="next-stage" aria-label="Следующий этап"><span class="nav-long">Вперёд </span>▶</button>' +
+          '<button type="button" class="btn" data-act="auto-stage" aria-pressed="false">▷ Авто</button>' +
+          '<button type="button" class="btn" data-act="reset-stage">↺ Заново</button>' +
+        '</div>' +
       '</div>' +
-      '<div class="anim__steps" role="group" aria-label="Перейти к этапу">' + stageBtns + '</div>' +
-      '<div class="anim__stage" data-role="stage" aria-live="polite"></div>' +
       '<details class="more anim__all"><summary>Все этапы текстом</summary><ol>' + all + '</ol></details>' +
     '</div>';
   }
@@ -297,9 +306,37 @@
 
   function toArray(list) { return Array.prototype.slice.call(list); }
 
+  /* Автопрогон этапов внутри одной анимации (слайд не переключает) */
+  var ANIM_MS = 2400;
+  var animTimer = null;
+
+  function stopAnimAuto() {
+    if (!animTimer) return;
+    clearInterval(animTimer);
+    animTimer = null;
+    var b = els.slide.querySelector('[data-act="auto-stage"]');
+    if (b) { b.setAttribute('aria-pressed', 'false'); b.textContent = '▷ Авто'; }
+  }
+
+  function startAnimAuto(box, s) {
+    var n = s.anim.stages.length;
+    if ((animStages[s.id] || 1) >= n) applyStage(box, s.anim, 1, s.id);   // с начала, если уже в конце
+    var b = box.querySelector('[data-act="auto-stage"]');
+    b.setAttribute('aria-pressed', 'true'); b.textContent = '❚❚ Пауза';
+    animTimer = setInterval(function () {
+      var k = (animStages[s.id] || 1) + 1;
+      applyStage(box, s.anim, k, s.id);
+      if (k >= n) stopAnimAuto();
+    }, ANIM_MS);
+  }
+
   function onAnimAction(act, btn) {
     var s = slides[current];
     var box = btn.closest('.anim');
+    if (!box) return;
+    box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });   // вся анимация — в кадре
+    if (act === 'auto-stage') { if (animTimer) stopAnimAuto(); else startAnimAuto(box, s); return; }
+    if (btn.closest('.anim__steps, .anim__controls')) stopAnimAuto();
     var k = animStages[s.id] || 1;
     if (act === 'prev-stage') k -= 1;
     else if (act === 'next-stage') k += 1;

@@ -1,152 +1,305 @@
 /* ==========================================================================
-   Тема «Азия»: бумага васи, тушь, киноварь, индиго, золото.
-   Подключать ПОСЛЕ deck.css. Меняет только оформление, не логику.
-   Узоры: сэйгайха (волны) — фон, круг солнца и горы тушью — декор фона.
+   Тема «Укиё-э»: японский плакат и гравюра.
+   Тушь (суми), киноварь (сю), индиго (ай), золото (кин), бумага васи.
+   Обложки и главы — ночная сцена: солнце, Фудзи, волны сэйгайха, сакура.
+   Слайды с материалом — бумага, печать-ханко, мазок кисти, карточки с тушевой обводкой.
+   Подключать ПОСЛЕ deck.css. Декор — в слое .bg и псевдоэлементах, клики не перехватывает.
+   Японские надписи: 網 — сеть, 要 — главное, 目標 — цель, 覚 — запомнить,
+   第一章 — глава первая, ネットワーク — «нэтто-ва:ку», сеть.
    ========================================================================== */
-@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Golos+Text:wght@400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600;700&display=swap");
 
 :root {
-  --bg: #f2e9d6;            /* бумага васи */
-  --surface: #fbf6ea;       /* светлая панель */
-  --surface-2: #efe4cc;
-  --text: #1c1a17;          /* тушь */
-  --muted: #4f4638;
-  --line: #d6c6a2;
-  --line-strong: #8c7a58;
-  --accent: #b3311c;        /* киноварь (контраст 5,3:1 на бумаге) */
-  --accent-hover: #93260f;
-  --accent-soft: #f6dccf;
-  --on-accent: #fffaf0;
-  --teal: #1f3a5f;          /* индиго */
-  --teal-soft: #dfe5ee;
-  --gold: #b8892c;
-  --shadow: 0 1px 0 #d6c6a2, 0 10px 28px rgba(60, 40, 10, .10);
-  --radius: 6px;
-  --nav-bg: rgba(28, 26, 23, .94);
+  color-scheme: light;                 /* тема-плакат: всегда «печатная» бумага */
+  --sumi: #121016;
+  --washi: #f1e6cf;
+  --paper: #fbf5e6;
+  --shu: #d7261e;                      /* киноварь — заливки и крупные элементы */
+  --shu-ink: #ad1d15;                  /* киноварь для мелкого текста */
+  --ai: #1c2b4d;
+  --ai-2: #2c4a86;
+  --kin: #e0b247;
+  --night: #0b1222;
+
+  --bg: var(--washi);
+  --surface: var(--paper);
+  --surface-2: #efe2c4;
+  --text: var(--sumi);
+  --muted: #4a4033;
+  --line: #cdb98f;
+  --line-strong: var(--sumi);
+  --accent: var(--shu-ink);
+  --accent-hover: #8e160f;
+  --accent-soft: #f7d6cb;
+  --on-accent: #fff8ec;
+  --teal: var(--ai);
+  --teal-soft: #dde3ef;
+  --ok: #1d6b3a; --ok-soft: #dcefdf;
+  --bad: #ad1d15; --bad-soft: #f7d6cb;
+  --radius: 4px;
+  --shadow: 8px 8px 0 var(--ai);
+  --nav-bg: var(--sumi);
+  --display: "Dela Gothic One", "Arial Black", Impact, sans-serif;
   --font: "Golos Text", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Oswald", "Arial Narrow", Impact, sans-serif;
-  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'%3E%3Cg fill='none' stroke='%231f3a5f' stroke-width='1.4' opacity='.55'%3E%3Cpath d='M0 40a40 40 0 0 1 80 0M10 40a30 30 0 0 1 60 0M20 40a20 20 0 0 1 40 0M30 40a10 10 0 0 1 20 0'/%3E%3Cpath d='M-40 20a40 40 0 0 1 80 0M-30 20a30 30 0 0 1 60 0M-20 20a20 20 0 0 1 40 0M-10 20a10 10 0 0 1 20 0M40 20a40 40 0 0 1 80 0M50 20a30 30 0 0 1 60 0M60 20a20 20 0 0 1 40 0M70 20a10 10 0 0 1 20 0'/%3E%3C/g%3E%3C/svg%3E");
-  --mountains: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='none'%3E%3Cpath d='M0 260 L0 170 L140 90 L230 150 L360 40 L470 140 L560 110 L700 200 L820 80 L930 160 L1040 120 L1200 190 L1200 260Z' fill='%231c1a17' opacity='.10'/%3E%3Cpath d='M0 260 L0 210 L180 150 L320 210 L480 160 L640 230 L800 170 L960 220 L1200 180 L1200 260Z' fill='%231f3a5f' opacity='.12'/%3E%3C/svg%3E");
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14161d;          /* ночная тушь */
-    --surface: #1e2129;
-    --surface-2: #262a34;
-    --text: #f1e8d6;
-    --muted: #c9bda5;
-    --line: #3a3e4a;
-    --line-strong: #8c7a58;
-    --accent: #ff7a5c;      /* киноварь, осветлённая для тёмного фона */
-    --accent-hover: #ff9a82;
-    --accent-soft: #3a2420;
-    --on-accent: #1c0f0a;
-    --teal: #9fb8e0;
-    --teal-soft: #1f2b40;
-    --gold: #e2b85a;
-    --shadow: 0 10px 28px rgba(0, 0, 0, .45);
-    --nav-bg: rgba(10, 11, 15, .95);
-  }
+body { font-family: var(--font); color: var(--text); }
+h1, h2, h3, .slide__title, .chip, .dlg__head h2 { font-family: var(--display); font-weight: 400; }
+
+/* ========================= ФОН: материал ========================= */
+.bg { background: url("img/washi.svg"), var(--washi); }
+.bg::before {                          /* сэйгайха в углу, растворяется к центру */
+  content: ""; position: absolute; right: 0; top: 0; width: 55vw; height: 60vh;
+  background: url("img/seigaiha-tile.svg") repeat; background-size: 96px 48px; opacity: .2;
+  -webkit-mask-image: radial-gradient(ellipse at top right, #000 0%, transparent 70%);
+  mask-image: radial-gradient(ellipse at top right, #000 0%, transparent 70%);
+}
+.bg__grid { display: none; }
+.bg__blob { filter: none; }
+.bg__blob--a {                         /* солнце с двойным кольцом */
+  width: 30vmax; height: 30vmax; left: auto; right: -9vmax; top: -11vmax;
+  border-radius: 50%; background: var(--shu); opacity: 1;
+  box-shadow: 0 0 0 14px var(--washi), 0 0 0 18px var(--shu);
+}
+.bg__blob--b {                         /* волны внизу */
+  left: 0; right: 0; bottom: 0; width: 100vw; height: clamp(70px, 13vh, 150px);
+  border-radius: 0; background: url("img/waves.svg") center bottom / cover no-repeat;
 }
 
-body { font-family: var(--font); }
+/* ========================= ФОН: обложка и глава ========================= */
+body[data-kind="cover"] .bg, body[data-kind="chapter"] .bg {
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(44, 74, 134, .55), transparent 60%),
+    linear-gradient(180deg, var(--night) 0%, var(--ai) 100%);
+}
+body[data-kind="cover"] .bg::before, body[data-kind="chapter"] .bg::before {
+  right: 4vw; top: auto; bottom: clamp(40px, 9vh, 110px); width: min(70vw, 1100px); height: 46vh;
+  background: url("img/fuji.svg") center bottom / contain no-repeat; opacity: 1;
+  -webkit-mask-image: none; mask-image: none;
+}
+body[data-kind="cover"] .bg__blob--a, body[data-kind="chapter"] .bg__blob--a {
+  width: 44vmax; height: 44vmax; right: 6vw; top: 8vh;
+  box-shadow: 0 0 0 18px rgba(215, 38, 30, .25), 0 0 0 40px rgba(215, 38, 30, .10);
+}
+body[data-kind="cover"] .bg__blob--b, body[data-kind="chapter"] .bg__blob--b { height: clamp(110px, 22vh, 260px); }
+body[data-kind="cover"] .bg__grid, body[data-kind="chapter"] .bg__grid {     /* сакура */
+  display: block; position: absolute; inset: 0;
+  background-image: url("img/petal.svg"), url("img/petal.svg"), url("img/petal.svg"), url("img/petal.svg"), url("img/petal.svg");
+  background-size: 34px, 22px, 28px, 18px, 26px;
+  background-repeat: no-repeat;
+  background-position: 12% 20%, 30% 62%, 54% 14%, 78% 48%, 90% 80%;
+  animation: petals 18s linear infinite;
+}
+@keyframes petals {
+  0%   { background-position: 12% -5%, 30% 40%, 54% -10%, 78% 20%, 90% 50%; }
+  100% { background-position: 22% 105%, 42% 120%, 62% 110%, 88% 115%, 98% 125%; }
+}
+body[data-kind="cover"] .bg::after {   /* вертикальная катакана «сеть» */
+  content: "ネットワーク"; position: absolute; right: 2.5vw; top: 6vh;
+  writing-mode: vertical-rl; font-family: var(--display); font-size: clamp(40px, 6vw, 110px);
+  color: var(--washi); letter-spacing: .08em; opacity: .9; text-shadow: 6px 6px 0 var(--shu);
+}
 
-/* ---------- Фон: бумага, волны сэйгайха, солнце, горы ---------- */
-.bg { background: var(--bg); }
-.bg__grid { background: var(--wave) repeat; background-size: 80px 40px; opacity: .16; }
-.bg__blob { filter: none; border-radius: 50%; }
-.bg__blob--a {                       /* круг солнца, приглушённая киноварь */
-  width: 34vmax; height: 34vmax; left: auto; right: -8vmax; top: -10vmax;
-  background: radial-gradient(circle, rgba(179, 49, 28, .22) 0 60%, rgba(179, 49, 28, 0) 61%);
+/* ========================= ОБЛОЖКА И ГЛАВА ========================= */
+body[data-kind="cover"] .slide, body[data-kind="chapter"] .slide { color: var(--washi); }
+body[data-kind="cover"] .slide__title, body[data-kind="chapter"] .slide__title {
+  color: var(--washi); background: none; padding: 0; margin-bottom: .35em;
+  text-shadow: 6px 6px 0 var(--shu), 12px 12px 0 rgba(0, 0, 0, .35);
 }
-.bg__blob--b {                       /* горы тушью внизу */
-  width: 100vw; height: 26vh; left: 0; right: 0; bottom: 0; border-radius: 0;
-  background: var(--mountains) no-repeat bottom / 100% 100%;
+body[data-kind="cover"] .slide__title::before, body[data-kind="chapter"] .slide__title::before { display: none; }
+body[data-kind="cover"] .slide__eyebrow, body[data-kind="chapter"] .slide__eyebrow { color: var(--kin); letter-spacing: .2em; font-weight: 700; }
+body[data-kind="cover"] .slide__body, body[data-kind="chapter"] .slide__body,
+body[data-kind="cover"] .lead, body[data-kind="chapter"] .lead { color: #efe4cc; }
+body[data-kind="cover"] .slide a { color: var(--kin); }
+
+.slide--title .slide__title { font-size: clamp(64px, 30px + 9vw, 220px); line-height: .95; }
+.slide--title .slide__eyebrow {        /* преподаватели — золотой картуш */
+  display: inline-block; padding: .5em .9em; border: 2px solid var(--kin);
+  background: rgba(11, 18, 34, .55); line-height: 1.5; max-width: 34em;
+}
+.slide--title .slide__body { font-size: clamp(18px, 12px + 1.1vw, 34px); max-width: 26em; }
+.slide--title .slide__body p:first-child { display: inline-block; background: var(--shu); color: #fff8ec; padding: .25em .7em; font-weight: 600; }
+
+body[data-kind="chapter"] .slide { position: relative; }
+body[data-kind="chapter"] .slide__title { font-size: clamp(36px, 18px + 4vw, 104px); max-width: 15em; }
+body[data-kind="chapter"] .slide__eyebrow::before { content: "◆ "; color: var(--shu); }
+body[data-kind="chapter"] .lead { max-width: 40em; font-size: 1.25em; }
+.slide[data-num]::after {              /* «第一章» — глава, вертикально, золотой контур */
+  position: absolute; right: 0; top: .4em; z-index: -1;
+  writing-mode: vertical-rl; font-family: var(--display);
+  font-size: clamp(60px, 9vw, 190px); line-height: 1;
+  color: transparent; -webkit-text-stroke: 2px var(--kin); opacity: .9;
+}
+.slide[data-num="1"]::after { content: "第一章"; }
+.slide[data-num="2"]::after { content: "第二章"; }
+.slide[data-num="3"]::after { content: "第三章"; }
+.slide[data-num="4"]::after { content: "第四章"; }
+.slide[data-num="5"]::after { content: "第五章"; }
+.slide[data-num="6"]::after { content: "第六章"; }
+.slide[data-num=""]::after { content: none; }
+.goals { color: var(--text); max-width: 46em; }
+.goals h3::before {
+  content: "目標"; display: inline-block; margin-right: .5em; padding: .1em .3em;
+  background: var(--shu); color: #fff8ec; transform: rotate(-4deg); font-size: .85em; font-family: var(--display);
 }
 
-/* ---------- Типографика ---------- */
-h1, h2, h3, .slide__title, .chip, .btn, .dlg__head h2, .navbar__status b {
-  font-family: var(--font-display);
-}
+/* ========================= МАТЕРИАЛ ========================= */
 .slide__title {
-  text-transform: uppercase; letter-spacing: .02em; line-height: 1.05;
-  padding-bottom: .25em; margin-bottom: .6em;
-  border-bottom: 4px solid var(--text);
-  box-shadow: 0 6px 0 -3px var(--accent);          /* двойная линия: тушь + киноварь */
+  font-size: clamp(30px, 16px + 3vw, 84px); line-height: 1.08;
+  padding-bottom: .45em; margin-bottom: .55em;
+  background: url("img/brush.svg") left bottom / min(100%, 13em) .42em no-repeat;
 }
-/* Печать-ханко перед заголовком */
-.slide__title::before {
-  content: ""; display: inline-block; vertical-align: .08em;
-  width: .62em; height: .62em; margin-right: .35em;
-  background: var(--accent); border-radius: 3px;
-  box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 5px var(--accent);
+.slide__title::before {                /* печать-ханко 網 («сеть») */
+  content: "網"; display: inline-grid; place-items: center; vertical-align: .12em;
+  width: 1.12em; height: 1.12em; margin-right: .3em; font-size: .62em;
+  background: var(--shu); color: #fff8ec; border-radius: 6px; transform: rotate(-5deg);
+  box-shadow: inset 0 0 0 3px var(--shu), inset 0 0 0 5px #fff8ec;
 }
-.slide__eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .18em; font-weight: 600; }
-.slide--title .slide__title { border-bottom-width: 6px; }
-.lead { color: var(--muted); }
+.slide__eyebrow { color: var(--shu-ink); text-transform: uppercase; letter-spacing: .18em; font-weight: 700; }
+.lead { color: #2e2820; font-size: 1.2em; max-width: 52em; }
+dfn { font-style: normal; font-weight: 700; color: var(--ai); background: linear-gradient(transparent 62%, rgba(224, 178, 71, .55) 62%); }
 
-/* ---------- Чип раздела: вертикальная полоса-закладка ---------- */
-.chip {
-  background: var(--teal); color: #fbf6ea; border: 0; border-radius: 2px;
-  text-transform: uppercase; letter-spacing: .08em; font-weight: 500;
-  border-left: 6px solid var(--accent);
+.chip {                                /* раздел — красная лента с вырезом */
+  background: var(--shu); color: #fff8ec; border: 0; border-radius: 0; box-shadow: 4px 4px 0 var(--sumi);
+  padding: .45em 1.6em .45em .9em; letter-spacing: .04em; font-size: .78em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - .8em) 50%, 100% 100%, 0 100%);
 }
-@media (prefers-color-scheme: dark) { .chip { color: #14161d; } }
+body[data-kind="cover"] .chip, body[data-kind="chapter"] .chip { background: var(--kin); color: var(--sumi); }
 
-/* ---------- Блоки ---------- */
-.card {
-  border: 1.5px solid var(--text); border-radius: var(--radius);
-  box-shadow: 5px 5px 0 var(--line);               /* плоская «печатная» тень */
-  background: var(--surface);
-}
-.card h3 { color: var(--accent); text-transform: uppercase; letter-spacing: .03em; }
-.card--accent { border-left: 8px solid var(--accent); background: var(--surface); }
-.card--accent h3 { color: var(--teal); }
+.card { background: var(--paper); border: 3px solid var(--sumi); border-radius: var(--radius); box-shadow: 8px 8px 0 var(--ai); }
+.card h3 { color: var(--shu-ink); font-size: 1.05em; }
+.card--accent { background: var(--ai); color: #f4ecd8; border-color: var(--sumi); box-shadow: 8px 8px 0 var(--shu); }
+.card--accent h3 { color: var(--kin); }
+.card--accent dfn { color: #fff; background: linear-gradient(transparent 62%, rgba(215, 38, 30, .7) 62%); }
+.card--accent a { color: var(--kin); }
+.grid-2 > .card:nth-child(2n), .grid-3 > .card:nth-child(3n+2) { box-shadow: 8px 8px 0 var(--shu); }
+
 .note {
-  background: var(--teal); color: #fbf6ea; border: 0; border-left: 8px solid var(--gold);
-  border-radius: var(--radius); font-weight: 600;
+  background: var(--paper); color: var(--text); border: 3px solid var(--sumi); border-left: 14px solid var(--shu);
+  border-radius: var(--radius); font-weight: 500; box-shadow: 6px 6px 0 rgba(28, 43, 77, .25);
 }
-.note a { color: #ffd9a0; }
-@media (prefers-color-scheme: dark) { .note { color: #14161d; } .note a { color: #5a2a00; } }
-.steps > li::before { background: var(--accent); color: var(--on-accent); border-radius: 2px; }
-.timeline { border-left-color: var(--accent); }
-.timeline > li b { color: var(--accent); font-family: var(--font-display); }
-.figure { border: 1.5px solid var(--text); box-shadow: 5px 5px 0 var(--line); border-radius: var(--radius); }
-.table-wrap { border-color: var(--text); }
-.table-wrap th { background: var(--teal); color: #fbf6ea; }
-@media (prefers-color-scheme: dark) { .table-wrap th { color: #14161d; } }
+.steps > li::before { font-family: var(--display); background: var(--shu); color: #fff8ec; border-radius: 50%; box-shadow: 3px 3px 0 var(--sumi); }
+.timeline { border-left: 6px solid var(--shu); }
+.timeline > li::before { background: var(--sumi); border: 3px solid var(--kin); }
+.timeline > li b { font-family: var(--display); font-weight: 400; color: var(--shu-ink); }
+.table-wrap { border: 3px solid var(--sumi); border-radius: var(--radius); box-shadow: 8px 8px 0 var(--ai); background: var(--paper); }
+.table-wrap th { background: var(--sumi); color: var(--washi); }
+.table-wrap tr:nth-child(even) td { background: #f3e9d2; }
+.figure { background: var(--paper); border: 3px solid var(--sumi); border-radius: var(--radius); box-shadow: 8px 8px 0 var(--ai); }
+.more summary { color: var(--shu-ink); font-weight: 700; }
 
-/* ---------- SVG: тушь, киноварь, индиго ---------- */
-.node { stroke: var(--text); stroke-width: 2.5; fill: var(--surface); }
-.node--accent { fill: var(--accent); stroke: var(--text); }
-.node--muted { fill: var(--surface-2); stroke: var(--line-strong); }
-.link { stroke: var(--text); }
-.link--accent { stroke: var(--accent); }
-.area { fill: var(--teal-soft); stroke: var(--teal); }
-.is-hl { stroke: var(--accent); }
-.node.is-hl, .area.is-hl { fill: var(--accent-soft); }
-.link.is-hl { stroke: var(--accent); }
+/* SVG-схемы */
+.node { fill: var(--paper); stroke: var(--sumi); stroke-width: 3; }
+.node--accent { fill: var(--shu); stroke: var(--sumi); }
+.node--muted { fill: #e9dcbd; stroke: var(--sumi); }
+.label { fill: var(--sumi); font-weight: 600; }
+.label--muted { fill: #4a4033; }
+.label--on-accent { fill: #fff8ec; }
+.link { stroke: var(--sumi); stroke-width: 3.5; stroke-linecap: round; }
+.link--accent { stroke: var(--shu); }
+.area { fill: rgba(28, 43, 77, .08); stroke: var(--ai); stroke-dasharray: 10 8; }
+svg marker path, svg marker polygon { fill: var(--sumi); }
+.is-hl { stroke: var(--shu) !important; stroke-width: 6 !important; }
+.node.is-hl, .area.is-hl { fill: #fde3d6; }
+.node--accent.is-hl { fill: var(--shu); stroke: var(--kin) !important; }
 
-/* ---------- Кнопки и навигация: тёмная полоса туши ---------- */
-.btn { border-radius: 3px; border: 1.5px solid var(--text); text-transform: uppercase; letter-spacing: .04em; }
-.btn--primary { background: var(--accent); border-color: var(--accent); }
-.navbar { border-top: 3px solid var(--accent); color: #f1e8d6; }
-.navbar__status, .navbar__status b { color: #f1e8d6; }
-.navbar .btn { background: transparent; color: #f1e8d6; border-color: #8c7a58; }
-.navbar .btn--primary { background: var(--accent); border-color: var(--accent); color: #fffaf0; }
-.navbar .btn:hover:not(:disabled) { background: rgba(255, 255, 255, .08); }
-.navbar .btn:disabled { color: #8c7a58; }
+/* Анимация: правая колонка — свиток с этапами */
+.anim__side { background: var(--paper); border: 3px solid var(--sumi); box-shadow: 8px 8px 0 var(--shu); padding: 1rem; }
+.anim__counter { font-family: var(--display); font-weight: 400 !important; color: var(--shu-ink); }
+.anim__stage { background: transparent; border: 0; border-left: 8px solid var(--ai); border-radius: 0; padding: .2em 0 .2em .9em; }
+.anim__steps .btn { font-family: var(--display); font-weight: 400; min-width: 2.6em; }
+.anim__steps .btn[aria-current="step"] { background: var(--shu); border-color: var(--sumi); color: #fff8ec; transform: rotate(-4deg); }
+.anim__controls .btn[aria-pressed="true"] { background: var(--kin); }
 
-/* ---------- Плашка вывода: индиго, золото, печать киновари ---------- */
+/* Главный вывод: свиток туши с печатью 要 («главное») */
 .takeaway {
-  background: var(--teal); color: #fbf6ea; border-left: 8px solid var(--gold);
-  font-family: var(--font-display); letter-spacing: .02em; font-size: 1.15em;
+  background: var(--sumi); color: var(--washi); border: 0; border-radius: 0;
+  padding: 1em 1.4em 1em 1em; font-size: 1.12em; font-weight: 600; line-height: 1.4;
+  box-shadow: 8px 8px 0 var(--shu); position: relative;
 }
-.takeaway__icon { border-radius: 3px; background: var(--accent); color: #fffaf0; }
-@media (prefers-color-scheme: dark) { .takeaway { color: #14161d; } }
-.remember h3 { color: var(--accent); }
-/* «Замечание» светлое, чтобы тёмной оставалась только плашка главного вывода */
-.note { background: var(--teal-soft); color: var(--text); border-left: 8px solid var(--teal); font-weight: 500; }
-.note a { color: var(--accent); }
-@media (prefers-color-scheme: dark) { .note { color: var(--text); } .note a { color: var(--accent); } }
+.takeaway::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; background: var(--kin); opacity: .7; }
+.takeaway__icon {
+  width: 2.1em; height: 2.1em; border-radius: 6px; background: var(--shu); color: transparent;
+  transform: rotate(-6deg); position: relative; box-shadow: inset 0 0 0 3px var(--shu), inset 0 0 0 5px #fff8ec;
+}
+.takeaway__icon::after { content: "要"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff8ec; font-family: var(--display); }
+
+/* Итоги, словарь, тесты */
+.remember { box-shadow: 8px 8px 0 var(--shu); }
+.remember h3::before {
+  content: "覚"; display: inline-grid; place-items: center; width: 1.4em; height: 1.4em; margin-right: .45em;
+  background: var(--sumi); color: var(--kin); transform: rotate(-5deg); font-family: var(--display);
+}
+.remember li::marker { color: var(--shu); }
+.program a { font-family: var(--display); }
+.glossary dt { font-family: var(--display); font-weight: 400; color: var(--ai); }
+.q { background: var(--paper); border: 3px solid var(--sumi); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--ai); }
+.q legend { font-weight: 700; }
+.test__score { font-family: var(--display); color: var(--shu-ink); }
+
+/* ========================= КНОПКИ И НАВИГАЦИЯ ========================= */
+.btn {
+  border: 2.5px solid var(--sumi); border-radius: 2px; background: var(--paper); color: var(--sumi);
+  font-weight: 700; box-shadow: 3px 3px 0 var(--sumi); transition: transform .12s, box-shadow .12s;
+}
+.btn:hover:not(:disabled) { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--sumi); background: #fff; }
+.btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--sumi); }
+.btn--primary { background: var(--shu); border-color: var(--sumi); color: #fff8ec; }
+.btn--primary:hover:not(:disabled) { background: #e8372d; color: #fff; }
+.btn:focus-visible { outline: 3px solid var(--kin); outline-offset: 3px; }
+
+.navbar { background: var(--sumi); border-top: 5px solid var(--shu); }
+.navbar__status, .navbar__status b { color: var(--washi); }
+.navbar__status b { font-family: var(--display); font-weight: 400; color: var(--kin); }
+.navbar .btn { background: transparent; color: var(--washi); border-color: #6d6252; box-shadow: none; }
+.navbar .btn:hover:not(:disabled) { background: rgba(255, 255, 255, .08); transform: none; box-shadow: none; }
+.navbar .btn--primary { background: var(--shu); border-color: var(--shu); color: #fff8ec; }
+.navbar .btn[aria-pressed="true"] { background: var(--kin); border-color: var(--kin); color: var(--sumi); }
+.navbar .btn:disabled { color: #6d6252; }
+dialog { border: 3px solid var(--sumi); border-radius: 4px; box-shadow: 10px 10px 0 var(--shu); background: var(--paper); }
+.dlg__link[aria-current="true"] { background: var(--shu); color: #fff8ec; }
+
+/* ========================= ТЕЛЕФОН И ДОСТУПНОСТЬ ========================= */
+@media (max-width: 760px) {
+  .bg__blob--a { width: 46vmax; height: 46vmax; right: -22vmax; top: -24vmax; }
+  body[data-kind="cover"] .bg__blob--a, body[data-kind="chapter"] .bg__blob--a { width: 78vw; height: 78vw; right: -10vw; top: 30vh; }
+  body[data-kind="cover"] .bg::before, body[data-kind="chapter"] .bg::before { width: 100vw; right: 0; height: 32vh; }
+  body[data-kind="cover"] .bg::after { font-size: 34px; right: 3vw; top: auto; bottom: 30vh; }
+  .slide[data-num]::after { font-size: 44px; top: 0; opacity: .55; }
+  .card, .figure, .table-wrap, .anim__side { box-shadow: 5px 5px 0 var(--ai); }
+  .takeaway { font-size: 1em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-kind] .bg__grid { animation: none; }
+  .btn, .btn:hover, .btn:active { transform: none !important; }
+}
+
+/* Порядок слоёв фона: солнце → Фудзи/узор → волны → сакура → катакана */
+.bg__blob--a { z-index: 0; }
+.bg::before { z-index: 1; }
+.bg__blob--b { z-index: 2; }
+.bg__grid { z-index: 3; }
+.bg::after { z-index: 2; }
+body[data-kind="cover"] .bg::before, body[data-kind="chapter"] .bg::before { height: 56vh; width: min(78vw, 1250px); right: 0; }
+
+/* Слайд с анимацией: компактный заголовок, чтобы схема и управление были в одном кадре */
+.slide:has(.anim) .slide__title { font-size: clamp(24px, 12px + 2.1vw, 58px); margin-bottom: .35em; }
+.slide:has(.anim) .lead { font-size: 1em; margin-bottom: .6em; }
+.anim__figure svg { max-height: calc(100vh - var(--nav-h, 4rem) - 15rem); }
+.anim__side {
+  max-height: calc(100vh - var(--nav-h, 4rem) - 13rem); overflow: auto; gap: .6rem; padding: .8rem;
+}
+.anim__steps { gap: .35rem; }
+.anim__steps .btn { min-width: 2.2em; min-height: 40px; padding: .2em .5em; }
+.anim__controls { display: grid !important; grid-template-columns: 1fr 1fr; gap: .45rem; }
+.anim__controls .btn { min-height: 44px; padding: .35em .5em; }
+.anim__stage h3 { font-size: 1em; }
+.anim__stage p { font-size: .92em; }
+
+/* Заставка главы: текст на тёмной плашке, чтобы не спорил с солнцем и Фудзи */
+body[data-kind="chapter"] .lead {
+  background: rgba(11, 18, 34, .82); padding: .7em 1em; border-left: 6px solid var(--shu);
+  backdrop-filter: blur(2px);
+}
+/* Печать 網 крупнее и чище */
+.slide__title::before { width: 1.25em; height: 1.25em; font-size: .6em; box-shadow: inset 0 0 0 2px #fff8ec; border: 3px solid var(--shu); }

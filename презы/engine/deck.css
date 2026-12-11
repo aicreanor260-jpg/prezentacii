@@ -387,3 +387,29 @@ text.is-hl, .label.is-hl { stroke: none; fill: var(--teal); font-weight: 700; }
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
+
+/* ---------- Анимация «в одном кадре»: схема слева, этапы и управление справа ---------- */
+.anim {
+  display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(15rem, 1fr);
+  gap: clamp(.75rem, 1.6vw, 1.75rem); align-items: start; margin: 0 0 1.25em;
+  scroll-margin-top: 4.5rem; scroll-margin-bottom: calc(var(--nav-h, 6rem) + 1rem);
+}
+.anim__figure { margin: 0; display: grid; place-items: center; }
+/* Схема не выше экрана за вычетом панелей — весь кадр виден целиком */
+.anim__figure svg { max-height: calc(100vh - var(--nav-h, 6rem) - 8rem); width: 100%; }
+.anim__side { display: flex; flex-direction: column; gap: .75rem; position: sticky; top: 4.5rem; }
+.anim__side .anim__counter { margin: 0; font-weight: 700; }
+.anim__side .anim__steps, .anim__side .anim__controls { margin: 0; }
+.anim__side .anim__stage { margin: 0; }
+.anim__all { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  .anim { grid-template-columns: 1fr; }
+  .anim__side { position: static; }
+  .anim__figure svg { max-height: 58vh; }
+}
+@media (max-width: 640px) {
+  /* Анимация на телефоне — схема по ширине экрана, чтобы кадр целиком помещался */
+  .anim__figure { overflow: visible; }
+  .anim__figure svg { min-width: 0; max-height: 40vh; }
+  .anim__figure::before { content: none; }
+}
