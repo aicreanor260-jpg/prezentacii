@@ -1,0 +1,2078 @@
+[
+  {
+    "title": "30 понятий System Design",
+    "group": "Сети и архитектура",
+    "observation": "Шпаргалка: client–server, IP, DNS, reverse proxy, latency, HTTP/HTTPS, API, REST, GraphQL, БД, SQL/NoSQL, масштабирование, балансировка, индексы, репликация, sharding, partitioning, cache, denormalization, CAP, blob storage, CDN, WebSocket, webhook, микросервисы, очереди, rate limiting, API gateway, идемпотентность.",
+    "action": "Учить по порядку; это темы, а не пакет для установки в Claude.",
+    "prompt": "Объясни каждое из 30 понятий на примере интернет-магазина. Для каждого дай определение, схему, практическую задачу и типичную ошибку. Не представляй CAP как правило «выбрать любые два» без условий сетевого разделения.",
+    "sources": [
+      "https://algomaster.io"
+    ],
+    "id": "001",
+    "filename": "photo_1_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_1_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/001.jpg",
+    "sha256": "ce3881167d8147ad1b5dc52a45e3c8d4eb0eca796fb65a67dcba4bfb1f7b6f13",
+    "exact_duplicates": []
+  },
+  {
+    "title": "TCP и UDP: доставка пакетов",
+    "group": "Сети и архитектура",
+    "observation": "Слайд противопоставляет отправку UDP без подтверждений надёжной упорядоченной передаче TCP.",
+    "action": "Использовать как упрощённую вводную; UDP сам по себе не обеспечивает доставку и порядок, приложение может добавлять эти механизмы.",
+    "prompt": "Покажи отправку 8 пакетов по TCP и UDP, потерю одного пакета и восстановление. Раздели свойства транспорта и приложения.",
+    "sources": [],
+    "id": "002",
+    "filename": "photo_2_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_2_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/002.jpg",
+    "sha256": "869c5a954d430a8c1f6263dbb008540a85ea86135f900385b3128391b57fd72c",
+    "exact_duplicates": []
+  },
+  {
+    "title": "15 networking concepts",
+    "group": "Сети и архитектура",
+    "observation": "IP, MAC, порты, subnet/CIDR, NAT, DHCP, пакеты, OSI, router/switch, TCP/UDP, DNS, HTTP/HTTPS, TLS, firewall, VPN.",
+    "action": "Учебный список. OSI объяснять как модель, а не точное устройство всего Интернета.",
+    "prompt": "Составь 15 коротких уроков по сети: аналогия, реальная схема и проверочный вопрос.",
+    "sources": [
+      "https://tryalgoviz.com"
+    ],
+    "id": "003",
+    "filename": "photo_3_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_3_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/003.jpg",
+    "sha256": "6f60e410d69b831ea3ccf0b0a5d733fe1db822052e2dc83de079eca0173d0670",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Wi-Fi: 2,4 и 5 ГГц за стенами",
+    "group": "Сети и архитектура",
+    "observation": "Иллюстрация показывает более сильное ослабление 5 ГГц за препятствиями.",
+    "action": "Принять как типичную тенденцию; результат зависит от стен, мощности, помех и оборудования.",
+    "prompt": "Объясни выбор диапазона Wi-Fi для квартиры с двумя стенами, учитывая помехи и реальную скорость.",
+    "sources": [],
+    "id": "004",
+    "filename": "photo_4_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_4_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/004.jpg",
+    "sha256": "070a4b25ee3a41d3947a9cc6ad43c06b993a1a7e8b2d0d5b5903e246df332ed8",
+    "exact_duplicates": []
+  },
+  {
+    "title": "10 понятий ООП на примере машины",
+    "group": "Программирование",
+    "observation": "Класс/объект, конструктор, инкапсуляция, абстракция, наследование, полиморфизм, переопределение, перегрузка, интерфейс, композиция.",
+    "action": "Учить на одном языке: перегрузка и интерфейсы зависят от его возможностей.",
+    "prompt": "Объясни эти 10 понятий на TypeScript и машине. Отдельно покажи композицию и когда она удобнее наследования.",
+    "sources": [],
+    "id": "005",
+    "filename": "photo_5_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_5_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/005.jpg",
+    "sha256": "e922cd616e3c9a39402162001beba1fae4f75571810b87e6a8fa5abe5f7cd1b3",
+    "exact_duplicates": []
+  },
+  {
+    "title": "e-means против k-means",
+    "group": "ИИ и данные",
+    "observation": "Скриншот заявления о новом алгоритме кластеризации e-means и его преимуществах.",
+    "action": "Название и общие тезисы видны; выводы о превосходстве без самой статьи и эксперимента не подтверждены.",
+    "prompt": "Найди первичную работу об e-means, проверь авторов и условия сравнения с k-means. Если источник недоступен, не повторяй численные обещания.",
+    "sources": [],
+    "id": "006",
+    "filename": "photo_6_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_6_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/006.jpg",
+    "sha256": "8d786a1034048937c6606168706fb94f17647ab23f9a0517c85db44e4fe9637a",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Шифрование сообщения",
+    "group": "Сети и архитектура",
+    "observation": "Иллюстрация открытого текста «ПРИВЕТ» и перехвата; упомянут AES-256 и demo-ключ.",
+    "action": "Полезная аналогия; секретный ключ не должен передаваться как открытый текст.",
+    "prompt": "Объясни шифрование, согласование ключей, TLS и отличие шифрования от хеширования. Не выводи свойства алгоритма из одной картинки.",
+    "sources": [],
+    "id": "007",
+    "filename": "photo_7_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_7_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/007.jpg",
+    "sha256": "af25c0ca9f6fb5618facad25b962c94068c9b377fd2febb5c12d322a947fcca1",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Wi-Fi: 2,4 и 5 ГГц рядом с роутером",
+    "group": "Сети и архитектура",
+    "observation": "Слайд связывает 5 ГГц с потенциально более широким каналом и высокой скоростью.",
+    "action": "Сравнивать реальные условия; частота сама по себе не гарантирует скорость.",
+    "prompt": "Сравни ширину канала, частоту, загруженность эфира и стандарт Wi-Fi на простом примере.",
+    "sources": [],
+    "id": "008",
+    "filename": "photo_8_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_8_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/008.jpg",
+    "sha256": "b855356b219971bbba9e7e8c657ce2ed8d900a75f299e31791b42cc110a8dfd3",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Networking: схема на доске",
+    "group": "Сети и архитектура",
+    "observation": "Видна схема сети, маршрутизаторы и заметки SSH, VLAN, routing, DHCP и другие подписи.",
+    "action": "Полный урок из кадра восстановить нельзя; использовать как тему лабораторной работы.",
+    "prompt": "Дай учебную лабораторную сеть: VLAN, маршрутизация, DHCP, SSH и проверка связности. Объясни назначение каждого узла.",
+    "sources": [],
+    "id": "009",
+    "filename": "photo_9_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_9_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/009.jpg",
+    "sha256": "7baafd746449c2b6b2a6aa5e58e76123ac7b79fbf3b0ae95071f81246477d019",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Networking: топология в симуляторе",
+    "group": "Сети и архитектура",
+    "observation": "Кадр того же ролика с компьютерной сетевой топологией; точные настройки не читаются.",
+    "action": "Смежный кадр к 009, а не готовая конфигурация.",
+    "prompt": "Создай простую топологию для Packet Tracer и пошаговый план проверки. Не выдавай настройки за считанные со скриншота.",
+    "sources": [],
+    "id": "010",
+    "filename": "photo_10_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_10_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/010.jpg",
+    "sha256": "5d5f4ebeff9db83052308c5949c1f9899f82dd5f57ddf0b4f0bc602306d0a81d",
+    "exact_duplicates": []
+  },
+  {
+    "title": "UI Lora / Uilora",
+    "group": "UI и прототипы",
+    "observation": "Карточка UI-библиотеки для web + mobile; на фото домен uilora.com.",
+    "action": "Подключать выбранные компоненты к проекту; в Claude как навык автоматически не устанавливается.",
+    "prompt": "Изучи документацию Uilora и предложи один компонент для моего экрана. Проверь стек, лицензию, зависимости и доступность.",
+    "sources": [
+      "https://www.uilora.com/"
+    ],
+    "id": "011",
+    "filename": "photo_11_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_11_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/011.jpg",
+    "sha256": "2efea31c02e0ff1fab56c696354806d6ea6fc523620eb6a352f7a8e29dcc661e",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Forge UI",
+    "group": "UI и прототипы",
+    "observation": "Готовые shadcn/ui-блоки; на карточке Motion + GSAP.",
+    "action": "Брать конкретный блок по документации, затем адаптировать к своей системе.",
+    "prompt": "Подбери блок Forge UI для SaaS-страницы. Объясни структуру, адаптивность и цену зависимостей.",
+    "sources": [
+      "https://forgeui.in/"
+    ],
+    "id": "012",
+    "filename": "photo_12_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_12_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/012.jpg",
+    "sha256": "6db8bdeea319c133e3c0d87a5f36522d8fa0e3eb9c5ecd573a0769822aa1492f",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Uiverse",
+    "group": "UI и прототипы",
+    "observation": "Библиотека элементов сообщества: кнопки, переключатели, карточки и другие компоненты.",
+    "action": "Полезна для практики HTML/CSS; проверять каждый компонент в контексте.",
+    "prompt": "Разбери один компонент Uiverse: HTML, CSS, состояния, keyboard focus и reduced motion.",
+    "sources": [
+      "https://uiverse.io/"
+    ],
+    "id": "013",
+    "filename": "photo_13_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_13_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/013.jpg",
+    "sha256": "9d1ef7e02c47df1f64c92c47a7117e2ec5908e99fcb2d19648d56e773783387d",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Animate UI",
+    "group": "UI и прототипы",
+    "observation": "Карточка библиотеки анимированных компонентов.",
+    "action": "Применять там, где движение объясняет действие; не анимировать весь интерфейс автоматически.",
+    "prompt": "Предложи анимацию раскрытия панели через Animate UI. Учти reduced motion, фокус и отсутствие скачка макета.",
+    "sources": [
+      "https://animate-ui.com/"
+    ],
+    "id": "014",
+    "filename": "photo_14_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_14_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/014.jpg",
+    "sha256": "a801a9bd030069e76395ae4dcdc6737f30aa725a0fee8452234c3553b4f30ce4",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Vengeance UI",
+    "group": "UI и прототипы",
+    "observation": "Карточка animated React components; на фото домен vengeanceui.com.",
+    "action": "Домен считан с фото; страницу не удалось подтвердить веб-инструментом, команду установки не придумывать.",
+    "prompt": "Проверь официальный источник Vengeance UI и способ установки. Если не подтверждается, предложи проверяемую альтернативу.",
+    "sources": [
+      "https://vengeanceui.com/"
+    ],
+    "id": "015",
+    "filename": "photo_15_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_15_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/015.jpg",
+    "sha256": "c51a0b6e9cddc7229c48f55933997fd9349dca46dbaf78b3e76ac21b77b422ed",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Well-Kept Secrets: Smart Contracts & DeFi",
+    "group": "Учебные сайты",
+    "observation": "На фото учебный интерактивный сайт и урок 5 из 7 о smart contracts/DeFi; виден well-kept-secrets.vercel.app.",
+    "action": "Сайт из фото; текущую доступность не удалось подтвердить.",
+    "prompt": "Если сайт доступен, составь конспект урока о smart contracts, отдели программную механику от финансовых обещаний.",
+    "sources": [
+      "https://well-kept-secrets.vercel.app/"
+    ],
+    "id": "016",
+    "filename": "photo_16_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_16_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/016.jpg",
+    "sha256": "b109ee1c7e6aeb5ac644c3e3598d100d1bf61e87fcea539e2deb1aa2513c97eb",
+    "exact_duplicates": []
+  },
+  {
+    "title": "R: визуализация",
+    "group": "ИИ и данные",
+    "observation": "Показаны ggcorrplot, ggridges, cowplot.",
+    "action": "Устанавливать в R только для соответствующих графиков.",
+    "prompt": "Построй на синтетических данных корреляционную матрицу, ridgeline plot и составной рисунок в R.",
+    "sources": [
+      "https://cran.r-project.org/"
+    ],
+    "id": "017",
+    "filename": "photo_17_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_17_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/017.jpg",
+    "sha256": "66c2f630918c7860a5b68b78986757e6d0962604b710121fe0084065713a6c69",
+    "exact_duplicates": []
+  },
+  {
+    "title": "R: нелинейные модели",
+    "group": "ИИ и данные",
+    "observation": "mgcv, gratia, nlme, splines, brms.",
+    "action": "Продвинутый блок статистики; пакеты выбираются под модель.",
+    "prompt": "Объясни различия GAM, mixed effects, сплайнов и Bayesian regression; покажи минимальный воспроизводимый пример.",
+    "sources": [
+      "https://cran.r-project.org/"
+    ],
+    "id": "018",
+    "filename": "photo_18_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_18_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/018.jpg",
+    "sha256": "59c34e03b6a0fa39a6dd1a706cb16d2886a343c10ceac1c6205752665b0f9c1b",
+    "exact_duplicates": []
+  },
+  {
+    "title": "R: отчёты и модели",
+    "group": "ИИ и данные",
+    "observation": "report, apaTables, lme4, heplots, correlation, ggcorrplot, lavaan, PROCESS.",
+    "action": "Проверять точный пакет и среду для PROCESS; это название также используется для макроса/методологии.",
+    "prompt": "Подбери инструменты R для отчёта, mixed model, CFA и mediation. Укажи предпосылки и ограничения.",
+    "sources": [
+      "https://cran.r-project.org/"
+    ],
+    "id": "019",
+    "filename": "photo_19_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_19_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/019.jpg",
+    "sha256": "73a0a2302326936d7369c4997bbf2d05caee5ba03d29147f44c6639cebbf347a",
+    "exact_duplicates": []
+  },
+  {
+    "title": "R: линейная регрессия",
+    "group": "ИИ и данные",
+    "observation": "stats::lm, car, sandwich, lmtest, broom, effectsize.",
+    "action": "Учебный стек для моделирования и диагностики, не настройки Claude.",
+    "prompt": "Дай пример линейной регрессии в R с диагностикой, robust SE, tidy-выводом и интерпретацией эффекта.",
+    "sources": [
+      "https://cran.r-project.org/"
+    ],
+    "id": "020",
+    "filename": "photo_20_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_20_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/020.jpg",
+    "sha256": "203fccc3b916364b8f9a997650f0a90bf81e84c367f10a21d15526bbcc554866",
+    "exact_duplicates": []
+  },
+  {
+    "title": "R: Power Spectral Density",
+    "group": "ИИ и данные",
+    "observation": "ggplot2, dplyr, stats/FFT, signal, psych; изображены спектральные графики EEG.",
+    "action": "Отдельная тема обработки сигналов; FFT и оценка PSD связаны, но не тождественны.",
+    "prompt": "На синтетическом сигнале объясни FFT, PSD, частотные полосы, оконные функции и единицы измерения.",
+    "sources": [],
+    "id": "021",
+    "filename": "photo_21_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_21_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/021.jpg",
+    "sha256": "c7320ed786a9d5def387fbc79a2f11c1073d8358e0541293ed1adbb96690897c",
+    "exact_duplicates": []
+  },
+  {
+    "title": "R packages I used in my PhD",
+    "group": "ИИ и данные",
+    "observation": "Обложка серии о пакетах R; детали раскрыты в 017–021.",
+    "action": "Сохранить как обложку; не считать отдельным инструментом.",
+    "prompt": "Собери маршрут изучения R по фотографиям 017–021: данные → графики → модели → диагностика → отчёт.",
+    "sources": [],
+    "id": "022",
+    "filename": "photo_22_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_22_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/022.jpg",
+    "sha256": "56654e777fa4a39c0c6671f40beab74078b139e81c47885c15bcf999f69559a7",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Референс health-care landing",
+    "group": "UI и прототипы",
+    "observation": "Тёмный сайт с природным фоном, крупным заголовком, центральным изображением и небольшими карточками.",
+    "action": "Визуальный референс; медицинские обещания и цифры нельзя переносить без оснований.",
+    "prompt": "Разбери композицию: сетка, иерархия, контраст, фото, карточки и CTA. Создай самостоятельный вариант с проверяемым содержанием.",
+    "sources": [],
+    "id": "023",
+    "filename": "photo_23_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_23_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/023.jpg",
+    "sha256": "3109e8a6b38a4eade48b38dbcc67bccabf8b9280f49ca13d78a9d09d4c77b961",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Wireframe того же лендинга",
+    "group": "UI и прототипы",
+    "observation": "Скелет страницы: header, текстовый блок, hero, боковые карточки.",
+    "action": "Использовать для сравнения wireframe и итогового дизайна 023.",
+    "prompt": "Восстанови структуру 023 из wireframe: какие блоки решают какие задачи; предложи мобильный порядок.",
+    "sources": [],
+    "id": "024",
+    "filename": "photo_24_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_24_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/024.jpg",
+    "sha256": "2f77ea509213d093e2fb91e1c1e96145220a18c5e7b2b3c499446b3ad0cad5ed",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Восемь расширений для Claude",
+    "group": "Claude: навыки и плагины",
+    "observation": "heydamir/unslop; nextlevelbuilder/ui-ux-pro-max-skill; cathrynlavery/diagram-design; blader/humanizer; mvanhorn/last30days-skill; virgiliojr94/book-to-skill; DietrichGebert/ponytail; JuliusBrussee/caveman.",
+    "action": "Все восемь учтены в инструкции установки. «Бесплатный репозиторий» не означает бесплатные API или использование Claude.",
+    "prompt": "Сопоставь восемь инструментов с моими задачами. Выбери основной набор и устанавливай по одному, проверяя результат.",
+    "sources": [
+      "https://github.com/heydamir/unslop",
+      "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "https://github.com/cathrynlavery/diagram-design",
+      "https://github.com/blader/humanizer",
+      "https://github.com/mvanhorn/last30days-skill",
+      "https://github.com/virgiliojr94/book-to-skill",
+      "https://github.com/DietrichGebert/ponytail",
+      "https://github.com/JuliusBrussee/caveman"
+    ],
+    "id": "025",
+    "filename": "photo_25_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_25_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/025.jpg",
+    "sha256": "2553fd1fa3e88b4c56558d7c6c9becd59fd00226f3051d13305891d5dd079ff0",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Обложка: «Поставь эти 8»",
+    "group": "Claude: навыки и плагины",
+    "observation": "Рекламная обложка серии из 025; самостоятельных команд на ней нет.",
+    "action": "Список инструментов находится в 025; обещание «перестанет палиться как ИИ» не критерий качества.",
+    "prompt": "Сформулируй проверяемые критерии хорошего интерфейса и текста вместо рекламных обещаний.",
+    "sources": [],
+    "id": "026",
+    "filename": "photo_26_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_26_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/026.jpg",
+    "sha256": "61ce72fb1e5e6e448991f5bd1c3dd93caf657f673bb63c41ab2725134445cd82",
+    "exact_duplicates": []
+  },
+  {
+    "title": "BitterSecurity Decepticon",
+    "group": "Безопасность и инструменты",
+    "observation": "Название инструмента для AI pentesting на рекламной карточке.",
+    "action": "Для UX/UI и обычного обучения Claude не нужен. Точный репозиторий на кадре не виден; не выбирать одноимённый пакет наугад.",
+    "prompt": "Проверь первичный источник BitterSecurity Decepticon и объясни область применения на собственной учебной среде.",
+    "sources": [],
+    "id": "027",
+    "filename": "photo_27_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_27_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/027.jpg",
+    "sha256": "029173453259892cccf1471b22d1b6448d86ab90e55351aca1b4b0cac57910b3",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Zotero / Mendeley и частичный кадр Cybersecurity Projects",
+    "group": "Исследования",
+    "observation": "Сверху Zotero Connector и оформление ссылок; снизу начало карточки Cybersecurity Projects.",
+    "action": "Zotero/Mendeley — менеджеры источников; выбирать один. Нижний кадр раскрыт в 029.",
+    "prompt": "Организуй библиотеку источников по UX в Zotero: теги, заметки, DOI и список литературы.",
+    "sources": [
+      "https://www.zotero.org/",
+      "https://www.mendeley.com/"
+    ],
+    "id": "028",
+    "filename": "photo_28_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_28_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/028.jpg",
+    "sha256": "6a6080545e6e262529cb79abc751d9392bf4e60b6805aa55b82e1926f58a9f3c",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Cybersecurity Projects: 70 проектов",
+    "group": "Безопасность и инструменты",
+    "observation": "Подборка учебных security-проектов; виден логотип Kali и имя Cybersecurity Projects, полный URL репозитория не виден.",
+    "action": "Точная идентификация не подтверждена; это не обязательная зависимость Claude.",
+    "prompt": "Составь три безопасных учебных проекта: анализ собственных логов, аудит настроек тестового приложения, проверка HTTP-заголовков.",
+    "sources": [],
+    "id": "029",
+    "filename": "photo_29_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_29_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/029.jpg",
+    "sha256": "ce9bbbea77477c96e03fa99b5dfd1961a90f70f81037ef06a964a6cf9f978cfb",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Kaggle: notebook",
+    "group": "ИИ и данные",
+    "observation": "Кадр Kaggle notebook, показаны session options; полного урока и названия notebook нет.",
+    "action": "Использовать Kaggle как среду практики, не восстанавливать отсутствующий урок.",
+    "prompt": "Подготовь учебный notebook: загрузка открытого датасета, EDA, baseline, метрика и ограничения.",
+    "sources": [
+      "https://www.kaggle.com/"
+    ],
+    "id": "030",
+    "filename": "photo_30_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_30_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/030.jpg",
+    "sha256": "959cf0b29919e874d3354e1d16731ef33c3ac528e264d30a0650704b29286316",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Ark: роутинг внимания",
+    "group": "ИИ и данные",
+    "observation": "Слайд об архитектуре/маршрутизации внимания и KV cache.",
+    "action": "Точная статья не установлена по кадру; численные преимущества не подтверждены.",
+    "prompt": "Найди первичную публикацию Ark по attention routing; объясни механизм и сравнение с baseline, если источник найден.",
+    "sources": [],
+    "id": "031",
+    "filename": "photo_31_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_31_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/031.jpg",
+    "sha256": "c0b2a9c1c9c4626a4c90759aca759a64a86fb3cb06b45009a660e23af8866142",
+    "exact_duplicates": []
+  },
+  {
+    "title": "15 network ports",
+    "group": "Сети и архитектура",
+    "observation": "21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 80 HTTP, 143 IMAP, 443 HTTPS, 3000 dev server, 3306 MySQL, 3389 RDP, 5432 PostgreSQL, 6379 Redis, 8080 HTTP-alt, 27017 MongoDB.",
+    "action": "Номера часто являются значениями по умолчанию/соглашениями, сервис можно настроить на другой порт.",
+    "prompt": "Сделай карточки по 15 портам, объясни TCP/UDP, defaults и почему 3000 не официальный универсальный порт разработки.",
+    "sources": [],
+    "id": "032",
+    "filename": "photo_32_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_32_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/032.jpg",
+    "sha256": "cd14cd3a57d555a3f1a738192421714defbe8627e3637849a4ad123765361cd1",
+    "exact_duplicates": []
+  },
+  {
+    "title": "10 концепций компьютерных сетей",
+    "group": "Сети и архитектура",
+    "observation": "DNS, TCP/UDP, TLS, HTTP/2 vs HTTP/3, load balancer, NAT, WebSocket, CDN, latency/bandwidth, handshake.",
+    "action": "Учебная шпаргалка; HTTP/3 работает поверх QUIC/UDP, поэтому общий рассказ «HTTP всегда поверх TCP» неверен.",
+    "prompt": "Объясни загрузку сайта по HTTP/2 и HTTP/3 и покажи слои сети. Сравни задержку и пропускную способность.",
+    "sources": [],
+    "id": "033",
+    "filename": "photo_33_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_33_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/033.jpg",
+    "sha256": "87e0ae5b02a84d79c1cb30cdcf649856c9f0baf83e34d0867fbc51d8176d061b",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Отправка фото: выбранное изображение",
+    "group": "Сети и архитектура",
+    "observation": "Экран «Фото другу», кнопка «Отправить» и статус «Фото выбрано».",
+    "action": "Первый кадр учебной истории; полезен также как пример статуса UI.",
+    "prompt": "Проследи путь выбранной фотографии: файл → HTTP-запрос → транспорт → сеть → сервер, включая прогресс и ошибки UI.",
+    "sources": [],
+    "id": "034",
+    "filename": "photo_34_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_34_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/034.jpg",
+    "sha256": "9447e665bd3c92e773a58a150837dedd42ae1608f51c4f244224438b57be3852",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Отправка фото: кнопка",
+    "group": "Сети и архитектура",
+    "observation": "Похожий кадр 034 без нижнего статуса; тот же ролик.",
+    "action": "Отдельный кадр сохранён; новой сетевой концепции не добавляет.",
+    "prompt": "Какие состояния нужны кнопке отправки: ready, uploading, success, failure, retry? Опиши поведение.",
+    "sources": [],
+    "id": "035",
+    "filename": "photo_35_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_35_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/035.jpg",
+    "sha256": "a6b040c47a7dfd731cac792a96703be0d7af06793ad33c5b650dc281ddda1e6d",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Отправка фото: галерея",
+    "group": "Сети и архитектура",
+    "observation": "Галерея с выделенным изображением и отметкой выбора.",
+    "action": "Часть той же последовательности; выбранность передавать не одним цветом.",
+    "prompt": "Спроектируй доступный выбор фотографии: подпись, выделение, управление с клавиатуры и подтверждение.",
+    "sources": [],
+    "id": "036",
+    "filename": "photo_36_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_36_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/036.jpg",
+    "sha256": "b6306fac24e7d3e3015ed4baac5afd5bda1cdafbf95f916c059a401d6e4d02ce",
+    "exact_duplicates": []
+  },
+  {
+    "title": "HTTP / TCP / IP / Wi-Fi: общая схема",
+    "group": "Сети и архитектура",
+    "observation": "Кадр задаёт вопрос о связи четырёх понятий.",
+    "action": "Использовать как основу объяснения разных уровней.",
+    "prompt": "Объясни роли HTTP, TCP, IP и Wi-Fi на отправке фотографии. Укажи, что есть HTTP/3 и альтернативные каналы связи.",
+    "sources": [],
+    "id": "037",
+    "filename": "photo_37_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_37_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/037.jpg",
+    "sha256": "e8a6d70a95086524a0697b000de3448ec6669a24085fa1e0fb82f853ef953ea8",
+    "exact_duplicates": []
+  },
+  {
+    "title": "IP: адресация",
+    "group": "Сети и архитектура",
+    "observation": "Крупный значок IP и адреса, рядом HTTP и TCP.",
+    "action": "Кадр той же серии 034–039.",
+    "prompt": "Объясни IP-адрес, маршрутизацию, NAT и разницу между адресом узла и портом процесса.",
+    "sources": [],
+    "id": "038",
+    "filename": "photo_38_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_38_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/038.jpg",
+    "sha256": "286cd6e3884547bcf984bda44d482a575ecb10554dfb9c424eb5a7379db0861a",
+    "exact_duplicates": []
+  },
+  {
+    "title": "HTTP: запрос GET",
+    "group": "Сети и архитектура",
+    "observation": "Показан значок HTTP GET.",
+    "action": "GET — пример чтения ресурса; загрузка фотографии обычно использует POST/PUT по контракту API.",
+    "prompt": "Сравни GET, POST и PUT. Спроектируй API загрузки фотографии и обработку повторной отправки.",
+    "sources": [],
+    "id": "039",
+    "filename": "photo_39_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_39_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/039.jpg",
+    "sha256": "a91410bdaf15e6347ad5e75984e50e8d71ce8cee1495ca80988aa8567f512684",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Перевод идиомы «когда рак на горе свистнет»",
+    "group": "Текст и язык",
+    "observation": "Показан неудачный буквальный перевод и подсказка о многозначности слова «рак».",
+    "action": "Пример локализации по смыслу, не инструмент установки.",
+    "prompt": "Переведи идиому естественно по смыслу и регистру; предложи английский эквивалент и объясни отличие от буквального перевода.",
+    "sources": [],
+    "id": "040",
+    "filename": "photo_40_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_40_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/040.jpg",
+    "sha256": "7b3f3c175fc7f8714032711e89c89274499bfb8b3bfba250c783f121a6b4ebf7",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Second Brain dashboard",
+    "group": "Claude: навыки и плагины",
+    "observation": "Плотная панель с графом знаний, файлами, метриками и заголовком Claude Code + Second Brain + GitHub.",
+    "action": "По одному кадру нельзя установить точный репозиторий или внутреннюю архитектуру. 051 повторяет сюжет 041.",
+    "prompt": "Предложи простую базу знаний в Markdown: входящие, проекты, заметки, источники и индекс. Добавляй граф только при понятной пользе.",
+    "sources": [],
+    "id": "041",
+    "filename": "photo_41_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_41_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/041.jpg",
+    "sha256": "4a6de3a3755739d0ed6f401c10459d2dfefc1f6ca661f3a4d7db42e91abccfb6",
+    "exact_duplicates": [
+      "051"
+    ]
+  },
+  {
+    "title": "Gitingest: текст репозитория",
+    "group": "Инструменты кода",
+    "observation": "Видны gitingest.com, karpathy/nanoGPT, дерево файлов и текстовое содержимое.",
+    "action": "Веб-сервис для подготовки контекста; обычно не требует установки в Claude.",
+    "prompt": "Подготовь структурированное объяснение публичного репозитория по digest Gitingest; указывай файлы и не считай digest доказательством запуска.",
+    "sources": [
+      "https://gitingest.com/"
+    ],
+    "id": "042",
+    "filename": "photo_42_2026-12-12_00-17-38.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_42_2026-12-12_00-17-38.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/042.jpg",
+    "sha256": "5e4376ca17294c493accbd798693ba7b54508442e5cf89c9e62ec5395da7ea41",
+    "exact_duplicates": [
+      "052"
+    ]
+  },
+  {
+    "title": "GitDiagram: схема репозитория",
+    "group": "Инструменты кода",
+    "observation": "Интерактивная архитектурная схема karpathy/nanoGPT на gitdiagram.com.",
+    "action": "Веб-инструмент; сгенерированную схему сверять с исходным кодом.",
+    "prompt": "Объясни архитектуру репозитория по GitDiagram и проверь ключевые связи по исходникам.",
+    "sources": [
+      "https://gitdiagram.com/"
+    ],
+    "id": "043",
+    "filename": "photo_43_2026-12-12_00-17-39.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_43_2026-12-12_00-17-39.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/043.jpg",
+    "sha256": "b64f0ee348a695fda472419d91a2662d098700c1c3ce1d5d916b87e78a2a7f35",
+    "exact_duplicates": [
+      "053"
+    ]
+  },
+  {
+    "title": "GitHub: исходная ссылка nanoGPT",
+    "group": "Инструменты кода",
+    "observation": "Открыт karpathy/nanoGPT; серия демонстрирует замену домена для Gitingest/GitDiagram.",
+    "action": "Это один пример репозитория, а не дополнительный плагин.",
+    "prompt": "Разбери nanoGPT по уровням: данные, модель, обучение, inference. Сначала покажи структуру файлов.",
+    "sources": [
+      "https://github.com/karpathy/nanoGPT"
+    ],
+    "id": "044",
+    "filename": "photo_44_2026-12-12_00-17-39.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_44_2026-12-12_00-17-39.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/044.jpg",
+    "sha256": "de875e07205f74e0d1028ae3591d69d5ca5e64c8ad60cd89bea9e57066dcdc4f",
+    "exact_duplicates": [
+      "054"
+    ]
+  },
+  {
+    "title": "LabEx",
+    "group": "Учебные сайты",
+    "observation": "Практические лабораторные по Linux, DevOps и cybersecurity.",
+    "action": "Открывать в браузере; отдельная установка в Claude не требуется.",
+    "prompt": "Выбери начальную лабораторную LabEx и веди меня: объяснение → моя попытка → разбор результата.",
+    "sources": [
+      "https://labex.io/"
+    ],
+    "id": "045",
+    "filename": "photo_45_2026-12-12_00-17-39.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_45_2026-12-12_00-17-39.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/045.jpg",
+    "sha256": "84ddc91b678698db34bf776fe6f29f05a323ad6065b8c4fad57b44b548d0e871",
+    "exact_duplicates": [
+      "055"
+    ]
+  },
+  {
+    "title": "rust-blender-mcp",
+    "group": "Безопасность и инструменты",
+    "observation": "MCP для управления Blender; на фото заявлена скорость вызовов относительно Python.",
+    "action": "Нужен для 3D-задач. Ускорение отдельных вызовов не гарантирует ускорения всей работы. Репозиторий найден отдельно.",
+    "prompt": "Прочитай EL4CTEO/rust-blender-mcp и предложи установку для Windows и моей версии Blender. Сначала перечисли компоненты и способ проверки.",
+    "sources": [
+      "https://github.com/EL4CTEO/rust-blender-mcp"
+    ],
+    "id": "046",
+    "filename": "photo_46_2026-12-12_00-17-39.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_46_2026-12-12_00-17-39.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/046.jpg",
+    "sha256": "1759e81150fc65164ea15adca10e774ee28a3ff972e60b2e10384d6408c727c7",
+    "exact_duplicates": [
+      "056"
+    ]
+  },
+  {
+    "title": "Claude-Mem",
+    "group": "Claude: навыки и плагины",
+    "observation": "Память между сессиями; на фото указан thedotmack/claude-mem и добавление marketplace.",
+    "action": "Необязателен: сначала достаточно CLAUDE.md и файлов плана. При установке проверить worker и локальное хранилище.",
+    "prompt": "Настрой Claude-Mem по текущему README и проверь восстановление одной тестовой заметки в новой сессии.",
+    "sources": [
+      "https://github.com/thedotmack/claude-mem"
+    ],
+    "id": "047",
+    "filename": "photo_47_2026-12-12_00-17-39.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_47_2026-12-12_00-17-39.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/047.jpg",
+    "sha256": "53936172228d07ced1b2e07de2dd1288dbad73e4e2955ed3a613b21c371d7ad7",
+    "exact_duplicates": [
+      "057"
+    ]
+  },
+  {
+    "title": "Planning with Files",
+    "group": "Claude: навыки и плагины",
+    "observation": "План, находки и прогресс в Markdown-файлах; OthmanAdi/planning-with-files.",
+    "action": "Полезен для длинных задач; команды из README приведены в инструкции.",
+    "prompt": "Веди task_plan.md, findings.md и progress.md. После перезапуска прочитай их и продолжи с незавершённого шага.",
+    "sources": [
+      "https://github.com/OthmanAdi/planning-with-files"
+    ],
+    "id": "048",
+    "filename": "photo_48_2026-12-12_00-17-39.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_48_2026-12-12_00-17-39.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/048.jpg",
+    "sha256": "8fc1098e25662e122627bb6542dc4eab0cf9ebba7fa3adac0358a3eb350597e1",
+    "exact_duplicates": [
+      "058"
+    ]
+  },
+  {
+    "title": "Understand Anything",
+    "group": "Claude: навыки и плагины",
+    "observation": "На фото Understand Anything: граф кода, архитектурные слои, бизнес-логика и walkthrough. Точный владелец уточнён по первоисточнику: Egonex-AI/Understand-Anything.",
+    "action": "Репозиторий и команды подключения подтверждены README; использовать для изучения незнакомого проекта. Схему сверять с исходниками.",
+    "prompt": "Используй Understand Anything для учебного репозитория: создай граф и объясни основной путь данных, затем проверь ключевые связи по коду.",
+    "sources": [
+      "https://github.com/Egonex-AI/Understand-Anything"
+    ],
+    "id": "049",
+    "filename": "photo_49_2026-12-12_00-17-39.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_49_2026-12-12_00-17-39.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/049.jpg",
+    "sha256": "331e4f1d3b99fb4f49caca9323515499c118a761fe692c225a18dcdac0e435ee",
+    "exact_duplicates": [
+      "059"
+    ]
+  },
+  {
+    "title": "Brag",
+    "group": "Claude: навыки и плагины",
+    "observation": "latent-spaces/brag: короткое презентационное видео о проекте.",
+    "action": "Дополнение для демонстрации результата; не влияет на корректность самого приложения.",
+    "prompt": "Создай сценарий короткой демонстрации моего работающего сайта через Brag. Показывай только существующие функции.",
+    "sources": [
+      "https://github.com/latent-spaces/brag"
+    ],
+    "id": "050",
+    "filename": "photo_50_2026-12-12_00-17-39.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_50_2026-12-12_00-17-39.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/050.jpg",
+    "sha256": "85b38091bd61525ffcd3bd8ef05d3894d916517747b716fd35ae427572843890",
+    "exact_duplicates": [
+      "060"
+    ]
+  },
+  {
+    "title": "Second Brain dashboard",
+    "group": "Claude: навыки и плагины",
+    "observation": "Плотная панель с графом знаний, файлами, метриками и заголовком Claude Code + Second Brain + GitHub.",
+    "action": "По одному кадру нельзя установить точный репозиторий или внутреннюю архитектуру. 051 повторяет сюжет 041.",
+    "prompt": "Предложи простую базу знаний в Markdown: входящие, проекты, заметки, источники и индекс. Добавляй граф только при понятной пользе.",
+    "sources": [],
+    "id": "051",
+    "filename": "photo_1_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_1_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/051.jpg",
+    "sha256": "4a6de3a3755739d0ed6f401c10459d2dfefc1f6ca661f3a4d7db42e91abccfb6",
+    "exact_duplicates": [
+      "041"
+    ]
+  },
+  {
+    "title": "Gitingest: текст репозитория",
+    "group": "Инструменты кода",
+    "observation": "Видны gitingest.com, karpathy/nanoGPT, дерево файлов и текстовое содержимое.",
+    "action": "Веб-сервис для подготовки контекста; обычно не требует установки в Claude.",
+    "prompt": "Подготовь структурированное объяснение публичного репозитория по digest Gitingest; указывай файлы и не считай digest доказательством запуска.",
+    "sources": [
+      "https://gitingest.com/"
+    ],
+    "id": "052",
+    "filename": "photo_2_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_2_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/052.jpg",
+    "sha256": "5e4376ca17294c493accbd798693ba7b54508442e5cf89c9e62ec5395da7ea41",
+    "exact_duplicates": [
+      "042"
+    ]
+  },
+  {
+    "title": "GitDiagram: схема репозитория",
+    "group": "Инструменты кода",
+    "observation": "Интерактивная архитектурная схема karpathy/nanoGPT на gitdiagram.com.",
+    "action": "Веб-инструмент; сгенерированную схему сверять с исходным кодом.",
+    "prompt": "Объясни архитектуру репозитория по GitDiagram и проверь ключевые связи по исходникам.",
+    "sources": [
+      "https://gitdiagram.com/"
+    ],
+    "id": "053",
+    "filename": "photo_3_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_3_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/053.jpg",
+    "sha256": "b64f0ee348a695fda472419d91a2662d098700c1c3ce1d5d916b87e78a2a7f35",
+    "exact_duplicates": [
+      "043"
+    ]
+  },
+  {
+    "title": "GitHub: исходная ссылка nanoGPT",
+    "group": "Инструменты кода",
+    "observation": "Открыт karpathy/nanoGPT; серия демонстрирует замену домена для Gitingest/GitDiagram.",
+    "action": "Это один пример репозитория, а не дополнительный плагин.",
+    "prompt": "Разбери nanoGPT по уровням: данные, модель, обучение, inference. Сначала покажи структуру файлов.",
+    "sources": [
+      "https://github.com/karpathy/nanoGPT"
+    ],
+    "id": "054",
+    "filename": "photo_4_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_4_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/054.jpg",
+    "sha256": "de875e07205f74e0d1028ae3591d69d5ca5e64c8ad60cd89bea9e57066dcdc4f",
+    "exact_duplicates": [
+      "044"
+    ]
+  },
+  {
+    "title": "LabEx",
+    "group": "Учебные сайты",
+    "observation": "Практические лабораторные по Linux, DevOps и cybersecurity.",
+    "action": "Открывать в браузере; отдельная установка в Claude не требуется.",
+    "prompt": "Выбери начальную лабораторную LabEx и веди меня: объяснение → моя попытка → разбор результата.",
+    "sources": [
+      "https://labex.io/"
+    ],
+    "id": "055",
+    "filename": "photo_5_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_5_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/055.jpg",
+    "sha256": "84ddc91b678698db34bf776fe6f29f05a323ad6065b8c4fad57b44b548d0e871",
+    "exact_duplicates": [
+      "045"
+    ]
+  },
+  {
+    "title": "rust-blender-mcp",
+    "group": "Безопасность и инструменты",
+    "observation": "MCP для управления Blender; на фото заявлена скорость вызовов относительно Python.",
+    "action": "Нужен для 3D-задач. Ускорение отдельных вызовов не гарантирует ускорения всей работы. Репозиторий найден отдельно.",
+    "prompt": "Прочитай EL4CTEO/rust-blender-mcp и предложи установку для Windows и моей версии Blender. Сначала перечисли компоненты и способ проверки.",
+    "sources": [
+      "https://github.com/EL4CTEO/rust-blender-mcp"
+    ],
+    "id": "056",
+    "filename": "photo_6_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_6_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/056.jpg",
+    "sha256": "1759e81150fc65164ea15adca10e774ee28a3ff972e60b2e10384d6408c727c7",
+    "exact_duplicates": [
+      "046"
+    ]
+  },
+  {
+    "title": "Claude-Mem",
+    "group": "Claude: навыки и плагины",
+    "observation": "Память между сессиями; на фото указан thedotmack/claude-mem и добавление marketplace.",
+    "action": "Необязателен: сначала достаточно CLAUDE.md и файлов плана. При установке проверить worker и локальное хранилище.",
+    "prompt": "Настрой Claude-Mem по текущему README и проверь восстановление одной тестовой заметки в новой сессии.",
+    "sources": [
+      "https://github.com/thedotmack/claude-mem"
+    ],
+    "id": "057",
+    "filename": "photo_7_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_7_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/057.jpg",
+    "sha256": "53936172228d07ced1b2e07de2dd1288dbad73e4e2955ed3a613b21c371d7ad7",
+    "exact_duplicates": [
+      "047"
+    ]
+  },
+  {
+    "title": "Planning with Files",
+    "group": "Claude: навыки и плагины",
+    "observation": "План, находки и прогресс в Markdown-файлах; OthmanAdi/planning-with-files.",
+    "action": "Полезен для длинных задач; команды из README приведены в инструкции.",
+    "prompt": "Веди task_plan.md, findings.md и progress.md. После перезапуска прочитай их и продолжи с незавершённого шага.",
+    "sources": [
+      "https://github.com/OthmanAdi/planning-with-files"
+    ],
+    "id": "058",
+    "filename": "photo_8_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_8_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/058.jpg",
+    "sha256": "8fc1098e25662e122627bb6542dc4eab0cf9ebba7fa3adac0358a3eb350597e1",
+    "exact_duplicates": [
+      "048"
+    ]
+  },
+  {
+    "title": "Understand Anything",
+    "group": "Claude: навыки и плагины",
+    "observation": "На фото Understand Anything: граф кода, архитектурные слои, бизнес-логика и walkthrough. Точный владелец уточнён по первоисточнику: Egonex-AI/Understand-Anything.",
+    "action": "Репозиторий и команды подключения подтверждены README; использовать для изучения незнакомого проекта. Схему сверять с исходниками.",
+    "prompt": "Используй Understand Anything для учебного репозитория: создай граф и объясни основной путь данных, затем проверь ключевые связи по коду.",
+    "sources": [
+      "https://github.com/Egonex-AI/Understand-Anything"
+    ],
+    "id": "059",
+    "filename": "photo_9_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_9_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/059.jpg",
+    "sha256": "331e4f1d3b99fb4f49caca9323515499c118a761fe692c225a18dcdac0e435ee",
+    "exact_duplicates": [
+      "049"
+    ]
+  },
+  {
+    "title": "Brag",
+    "group": "Claude: навыки и плагины",
+    "observation": "latent-spaces/brag: короткое презентационное видео о проекте.",
+    "action": "Дополнение для демонстрации результата; не влияет на корректность самого приложения.",
+    "prompt": "Создай сценарий короткой демонстрации моего работающего сайта через Brag. Показывай только существующие функции.",
+    "sources": [
+      "https://github.com/latent-spaces/brag"
+    ],
+    "id": "060",
+    "filename": "photo_10_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_10_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/060.jpg",
+    "sha256": "85b38091bd61525ffcd3bd8ef05d3894d916517747b716fd35ae427572843890",
+    "exact_duplicates": [
+      "050"
+    ]
+  },
+  {
+    "title": "Marketing Skills",
+    "group": "Claude: навыки и плагины",
+    "observation": "coreyhaines31/marketingskills: CRO, SEO, тексты, реклама и email.",
+    "action": "Выбирать нужные навыки; число «53» на фото могло измениться.",
+    "prompt": "Используй маркетинговые навыки для ясного предложения и текста лендинга. Не выдумывай отзывы, клиентов и показатели.",
+    "sources": [
+      "https://github.com/coreyhaines31/marketingskills"
+    ],
+    "id": "061",
+    "filename": "photo_11_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_11_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/061.jpg",
+    "sha256": "bac31793a07a185ee9de568e871bc7047bf683f5662a448dd89aff923349f6ac",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Obsidian Skills",
+    "group": "Claude: навыки и плагины",
+    "observation": "obsidianmd/obsidian-skills: Markdown, Bases, Canvas и работа с базой знаний.",
+    "action": "Подключать, если используется Obsidian; команды проверены в README.",
+    "prompt": "Организуй UX-конспекты в Obsidian: источники, связи понятий и журнал практики.",
+    "sources": [
+      "https://github.com/obsidianmd/obsidian-skills"
+    ],
+    "id": "062",
+    "filename": "photo_12_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_12_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/062.jpg",
+    "sha256": "40cd484f1f5b4e45f6139f8ddadd6f5a980a29f88aef37a3fff0e8dbee7e9c8c",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Generative AI Project Structure",
+    "group": "ИИ и данные",
+    "observation": "Дерево config, data, src/core, prompts, rag, processing, inference, docs, scripts, Dockerfile, requirements.",
+    "action": "Шаблон архитектуры, а не обязательный набор папок. Для малого проекта нужен меньший состав.",
+    "prompt": "Предложи минимальную структуру моего AI-проекта. Объясни каждую папку; добавляй RAG, vector store и Docker только по необходимости.",
+    "sources": [],
+    "id": "063",
+    "filename": "photo_13_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_13_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/063.jpg",
+    "sha256": "d0b11bc497ac5bfc7298f9b0b2ee31bdd09ffee14264f89d4c3bad730457a04a",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Семь инструментов понимания и визуализации",
+    "group": "Инструменты кода",
+    "observation": "На полном кадре читаются AirsupHQ/machine-skill, AirsupHQ/factory-skill, Garinmckayl/anima, april-zhu.com/tinycharts, Aryanutkarsh/SeeCode, elvarofficial/teardown, wheresryan22/anatomy.",
+    "action": "Все семь источников найдены: Machine — симуляции механизмов; Factory — производство; Anima — учебные биологические схемы; Tinycharts — интерактивные диаграммы; SeeCode — схемы по спецификации; Teardown — разбор механизмов; Anatomy — изометрические объяснения. Способы подключения приведены в файле 06. Бесплатный Tinycharts имеет ограничения коммерческого использования.",
+    "prompt": "Выбери один из семи навыков под мой учебный материал. Сравни предметную точность, интерактивность, требования среды и формат результата; затем предложи проверку.",
+    "sources": [
+      "https://github.com/AirsupHQ/machine-skill",
+      "https://github.com/AirsupHQ/factory-skill",
+      "https://github.com/Garinmckayl/anima",
+      "https://april-zhu.com/tinycharts",
+      "https://github.com/Aryanutkarsh/SeeCode",
+      "https://github.com/elvarofficial/teardown",
+      "https://github.com/wheresryan22/anatomy"
+    ],
+    "id": "064",
+    "filename": "photo_14_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_14_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/064.jpg",
+    "sha256": "44ad4cd98ae41c7f4cec1b038e4c78114e316d2092c81d577b6e1b0335a6e646",
+    "exact_duplicates": []
+  },
+  {
+    "title": "storyfold/craft-anything",
+    "group": "Инструменты кода",
+    "observation": "Карточка предлагает изучать приложение/игру и строить собственный вариант.",
+    "action": "На фото ссылка через gitfriend; точный репозиторий и установка не проверены.",
+    "prompt": "Проверь storyfold/craft-anything. Для учебного проекта выдели функции и сделай самостоятельную реализацию на разрешённых материалах.",
+    "sources": [],
+    "id": "065",
+    "filename": "photo_15_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_15_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/065.jpg",
+    "sha256": "1cb972de49d5aa497a1b3293ccad3732d76e70384131908e048a634f6ce831b6",
+    "exact_duplicates": []
+  },
+  {
+    "title": "boykopovar/AnyPS5",
+    "group": "Безопасность и инструменты",
+    "observation": "Карточка проекта запуска/перелинковки PS5 executables.",
+    "action": "Не относится к UX/UI или настройке Claude; платформа сборки на карточке — macOS Apple silicon.",
+    "prompt": "Объясни заявленную архитектуру AnyPS5 по первичному README, без обещания совместимости с моей Windows.",
+    "sources": [
+      "https://github.com/boykopovar/AnyPS5"
+    ],
+    "id": "066",
+    "filename": "photo_16_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_16_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/066.jpg",
+    "sha256": "5c0b7d58ced2573c9c261c30175a4e1d1baf3c62323f8a68cb599f72ca3fb5d5",
+    "exact_duplicates": []
+  },
+  {
+    "title": "obra/superpowers",
+    "group": "Claude: навыки и плагины",
+    "observation": "Методология работы coding agents: требования, план, разработка и review; два одинаковых/близких кадра.",
+    "action": "Необязательный процессный плагин. Может добавлять этапы согласования; соотнести с желаемым темпом работы.",
+    "prompt": "Используй Superpowers для одной небольшой функции. Покажи, что изменилось в процессе и какие проверки действительно нужны.",
+    "sources": [
+      "https://github.com/obra/superpowers"
+    ],
+    "id": "067",
+    "filename": "photo_17_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_17_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/067.jpg",
+    "sha256": "e15537ca42f0d8a8405fe9584c33d3da3b9da97af29708230caabe4973118fb6",
+    "exact_duplicates": []
+  },
+  {
+    "title": "obra/superpowers",
+    "group": "Claude: навыки и плагины",
+    "observation": "Методология работы coding agents: требования, план, разработка и review; два одинаковых/близких кадра.",
+    "action": "Необязательный процессный плагин. Может добавлять этапы согласования; соотнести с желаемым темпом работы.",
+    "prompt": "Используй Superpowers для одной небольшой функции. Покажи, что изменилось в процессе и какие проверки действительно нужны.",
+    "sources": [
+      "https://github.com/obra/superpowers"
+    ],
+    "id": "068",
+    "filename": "photo_18_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_18_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/068.jpg",
+    "sha256": "4789c07fca05c8f523798ba6f39896d09f4d2aaea495b3e2e3dd9f4b87dee105",
+    "exact_duplicates": []
+  },
+  {
+    "title": "stablyai/orca",
+    "group": "Инструменты кода",
+    "observation": "Панель для нескольких coding agents, review и удалённого запуска; на кадре brew install.",
+    "action": "Windows подтверждена текущим README: использовать Windows-сборку с официальной страницы orca.dev. Команда brew на фото относится к macOS.",
+    "prompt": "Проверь stablyai/orca, поддержку Windows и схему хранения учётных данных. Нужен ли он для одного проекта?",
+    "sources": [
+      "https://github.com/stablyai/orca",
+      "https://orca.dev/"
+    ],
+    "id": "069",
+    "filename": "photo_19_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_19_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/069.jpg",
+    "sha256": "65bb9e1830354fdfdc5d7703a540dfc50ecfb6995b672aee8b7e1afdafa613d4",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Mister Download Manager",
+    "group": "Безопасность и инструменты",
+    "observation": "Менеджер загрузок, расширение браузера и winget-команда на фото.",
+    "action": "Самостоятельное приложение; к навыкам Claude отношения не имеет.",
+    "prompt": "Объясни назначение Mister Download Manager и как подтвердить официальный источник перед установкой.",
+    "sources": [],
+    "id": "070",
+    "filename": "photo_20_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_20_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/070.jpg",
+    "sha256": "9546dcf249149b6f223f86aa4d3827cff06fe8988d8e3d3d1e48900ed70935bb",
+    "exact_duplicates": []
+  },
+  {
+    "title": "moruluto/rea",
+    "group": "Безопасность и инструменты",
+    "observation": "REA: Reverse Engineering Anything; MCP для анализа бинарников и приложений.",
+    "action": "Узкоспециализированный инструмент; для обычного создания сайтов не нужен.",
+    "prompt": "Проверь точный репозиторий REA и объясни анализ собственного тестового приложения; уточни поддержку Windows.",
+    "sources": [],
+    "id": "071",
+    "filename": "photo_21_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_21_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/071.jpg",
+    "sha256": "e4aa7e60b7ac3527b66cd9ee3f9bf3f7aebef749a251f618de70a77bc49fc34d",
+    "exact_duplicates": []
+  },
+  {
+    "title": "BaoRai/ARTEX",
+    "group": "Безопасность и инструменты",
+    "observation": "Автономная pentesting-платформа; карточка упоминает Docker и отчёты по находкам.",
+    "action": "Не устанавливать для задачи дизайна. Рассматривать отдельно для разрешённой тестовой среды.",
+    "prompt": "Объясни ARTEX по первичной документации: границы среды, установка и формат отчёта без запуска против внешних целей.",
+    "sources": [],
+    "id": "072",
+    "filename": "photo_22_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_22_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/072.jpg",
+    "sha256": "f26f8ace9052f194e137998706dd0f1684e067a047b4384bb2dcc46771b35011",
+    "exact_duplicates": []
+  },
+  {
+    "title": "RedAmon",
+    "group": "Безопасность и инструменты",
+    "observation": "Карточки AI pentesting-платформы, упоминают self-hosted, граф инфраструктуры и отчёты.",
+    "action": "Смежная security-тема; реклама «most scanners» не подтверждает качество.",
+    "prompt": "Найди официальный RedAmon и сравни требования среды и возможности с обычным ручным аудитом тестового приложения.",
+    "sources": [
+      "https://redamon.org/"
+    ],
+    "id": "073",
+    "filename": "photo_23_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_23_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/073.jpg",
+    "sha256": "f9e266d29ef23e04f017da0ff3e2027fac36cd937ce69712b5ede1dd51534646",
+    "exact_duplicates": []
+  },
+  {
+    "title": "RedAmon",
+    "group": "Безопасность и инструменты",
+    "observation": "Карточки AI pentesting-платформы, упоминают self-hosted, граф инфраструктуры и отчёты.",
+    "action": "Смежная security-тема; реклама «most scanners» не подтверждает качество.",
+    "prompt": "Найди официальный RedAmon и сравни требования среды и возможности с обычным ручным аудитом тестового приложения.",
+    "sources": [
+      "https://redamon.org/"
+    ],
+    "id": "074",
+    "filename": "photo_24_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_24_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/074.jpg",
+    "sha256": "0a81a6ecdf98f61502f48ff68f5524e50df22fa8bfd29513e19f040d20293f62",
+    "exact_duplicates": []
+  },
+  {
+    "title": "ESP32-S3 bench guide / ESP32 Labs",
+    "group": "Учебные сайты",
+    "observation": "На фото esp-labs-web.vercel.app, ESP32-S3/N16R8, wire/flash/watch/read code.",
+    "action": "Отдельная тема электроники. Доступность сайта и точная плата не проверены.",
+    "prompt": "Подготовь вводный урок ESP32-S3 по моему модулю: подключение, прошивка, serial monitor и простой пример.",
+    "sources": [
+      "https://esp-labs-web.vercel.app/"
+    ],
+    "id": "075",
+    "filename": "photo_25_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_25_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/075.jpg",
+    "sha256": "9a291e7f6dff8cc943390bb13f4a5f47277e7fe6538393be101ce4042b81bdfb",
+    "exact_duplicates": []
+  },
+  {
+    "title": "The Beginner’s Guide to UI/UX Design",
+    "group": "Учебные сайты",
+    "observation": "Финальный слайд suraj.dsgn с предложением написать комментарий и получить eBook.",
+    "action": "Сама книга и её ссылка отсутствуют; нельзя утверждать, что содержание прочитано.",
+    "prompt": "Составь открытый учебный маршрут по UI/UX на основе проверяемых источников вместо недоступной книги.",
+    "sources": [],
+    "id": "076",
+    "filename": "photo_26_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_26_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/076.jpg",
+    "sha256": "4f5617c1c6c79e69f0ef6053541404b8aa8366bfba8862a21ac945cf47ff5b8f",
+    "exact_duplicates": []
+  },
+  {
+    "title": "UserTesting",
+    "group": "UI и прототипы",
+    "observation": "Платформа исследований и получения обратной связи от людей.",
+    "action": "Сервис исследования, не UI-библиотека и не курс.",
+    "prompt": "Напиши сценарий тестирования регистрации: задача, критерий успеха, нейтральные вопросы и фиксация ошибок.",
+    "sources": [
+      "https://www.usertesting.com/"
+    ],
+    "id": "077",
+    "filename": "photo_27_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_27_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/077.jpg",
+    "sha256": "98a519f58468f8de4b45d5647cfdc7f4dc11129e65be0d20e738781bc016e42a",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Lyssna",
+    "group": "UI и прототипы",
+    "observation": "Платформа user research: тесты, опросы, интервью и рекрутинг.",
+    "action": "Выбирать под метод исследования; не покупать подписку ради первого учебного теста.",
+    "prompt": "Подбери метод Lyssna для проверки первого клика и понимания главного экрана. Объясни ограничения метода.",
+    "sources": [
+      "https://www.lyssna.com/"
+    ],
+    "id": "078",
+    "filename": "photo_28_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_28_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/078.jpg",
+    "sha256": "a8a3ef3319bdea5753f91541eba13bd43bd608f800d2f7159ed5d8a7ef5bc391",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Maze",
+    "group": "UI и прототипы",
+    "observation": "Два кадра одной платформы research и prototype testing.",
+    "action": "Планировать реальные задачи участников; красивый отчёт не заменяет корректный сценарий исследования.",
+    "prompt": "Подготовь тест прототипа в Maze: три задачи, success paths, ошибки и итоговые наблюдения.",
+    "sources": [
+      "https://maze.co/"
+    ],
+    "id": "079",
+    "filename": "photo_29_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_29_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/079.jpg",
+    "sha256": "fac8e0ce09e47af58569dab6fca2e5c53a0cb3305a3de789489f29c8ab8892c3",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Maze",
+    "group": "UI и прототипы",
+    "observation": "Два кадра одной платформы research и prototype testing.",
+    "action": "Планировать реальные задачи участников; красивый отчёт не заменяет корректный сценарий исследования.",
+    "prompt": "Подготовь тест прототипа в Maze: три задачи, success paths, ошибки и итоговые наблюдения.",
+    "sources": [
+      "https://maze.co/"
+    ],
+    "id": "080",
+    "filename": "photo_30_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_30_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/080.jpg",
+    "sha256": "a9130268cabf95f2e4ad2a0eeb97c6bcc755ed55c5eb29307eba52147842e457",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Scientific Color Palette: зелёный–коралловый",
+    "group": "ИИ и данные",
+    "observation": "На палитре читаются #299D8F #8AB07C #E7C66B #F3A361 #E66D50; примеры столбцов, линий, stacked bars и heatmap.",
+    "action": "HEX переписаны визуально; проверить перед публикацией. Категориальная палитра не всегда подходит непрерывной шкале.",
+    "prompt": "Сравни палитру для категорий, линий и heatmap. Проверь различимость и дублируй смысл маркерами/подписями.",
+    "sources": [],
+    "id": "081",
+    "filename": "photo_31_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_31_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/081.jpg",
+    "sha256": "8b0cac312b3f5cf1a37ce493eb8e47f2d019a63a5b10a66eb97a860511880ed9",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Scientific Color Palette: пастельная",
+    "group": "ИИ и данные",
+    "observation": "Пять пастельных цветов и те же типы графиков; часть оттенков имеет низкий контраст на белом.",
+    "action": "Не выбирать цвета только по красоте; проверить контраст и различимость.",
+    "prompt": "Переработай пастельную палитру для графиков на белом фоне, сохрани характер и улучши читаемость.",
+    "sources": [],
+    "id": "082",
+    "filename": "photo_32_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_32_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/082.jpg",
+    "sha256": "f712f039015b9ff65e340cdc619a9a8b26b99416aee24cc74f86adfd77674a4c",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Scientific Color Palette: синий–оранжевый",
+    "group": "ИИ и данные",
+    "observation": "Сине-голубые и тёплые оттенки, показаны линии, stacked bars и heatmap.",
+    "action": "Для heatmap нужен осмысленный sequential/diverging scale, связанный со значениями.",
+    "prompt": "Выбери последовательную или расходящуюся шкалу по смыслу данных, подпиши легенду и нулевую точку.",
+    "sources": [],
+    "id": "083",
+    "filename": "photo_33_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_33_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/083.jpg",
+    "sha256": "8d7c6a7958bef0b929f5a4a23ac67c8f98e1fddc67a5ad16780f7768e4825b2c",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Rive",
+    "group": "UI и прототипы",
+    "observation": "Редактор/движок интерактивной графики и анимации.",
+    "action": "Применять для интерактивной иллюстрации; подключение runtime — зависимость приложения, не универсальный skill.",
+    "prompt": "Спроектируй простую state machine Rive для кнопки и опиши интеграцию, fallback и reduced motion.",
+    "sources": [
+      "https://rive.app/"
+    ],
+    "id": "084",
+    "filename": "photo_34_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_34_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/084.jpg",
+    "sha256": "17e3c8109df9f976694965d1ccd60850e7f734c5ca4919b6267b3c1f88d06d77",
+    "exact_duplicates": []
+  },
+  {
+    "title": "ProtoPie",
+    "group": "UI и прототипы",
+    "observation": "Платформа интерактивного прототипирования; два близких кадра.",
+    "action": "Нужна для сложного поведения прототипа; не обязательна для простой кликабельной схемы.",
+    "prompt": "Составь прототип регистрации в ProtoPie: inputs, conditions, responses, ошибки и success.",
+    "sources": [
+      "https://www.protopie.io/"
+    ],
+    "id": "085",
+    "filename": "photo_35_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_35_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/085.jpg",
+    "sha256": "8c3b1aaf8ad9bdb183ccc2e744c530fee99e22b5e9a74c9dc48443310ea24c86",
+    "exact_duplicates": []
+  },
+  {
+    "title": "ProtoPie",
+    "group": "UI и прототипы",
+    "observation": "Платформа интерактивного прототипирования; два близких кадра.",
+    "action": "Нужна для сложного поведения прототипа; не обязательна для простой кликабельной схемы.",
+    "prompt": "Составь прототип регистрации в ProtoPie: inputs, conditions, responses, ошибки и success.",
+    "sources": [
+      "https://www.protopie.io/"
+    ],
+    "id": "086",
+    "filename": "photo_36_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_36_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/086.jpg",
+    "sha256": "d514a28da01c9c412e4283cef302e377be640e2d112509e46fbeeca75df0eaf7",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Scientific Color Palette: обложка/набор 1",
+    "group": "ИИ и данные",
+    "observation": "Сине-зелёные, светло-жёлтый, коралловый и оливковый оттенки; те же виды графиков.",
+    "action": "Четвёртый сохранённый набор, а не отдельная библиотека.",
+    "prompt": "Разработай палитру графиков для моего dashboard: категории, положительное/отрицательное и нейтральный фон.",
+    "sources": [],
+    "id": "087",
+    "filename": "photo_37_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_37_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/087.jpg",
+    "sha256": "0e9f9c830c53b21f0fce93a32305a07d1294f2e2b580f8cd907205c4f3b05b57",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Fission-AI/OpenSpec",
+    "group": "Claude: навыки и плагины",
+    "observation": "GitHub и README инструмента разработки через спецификации.",
+    "action": "Альтернатива организации требований; не требует одновременного подключения всех процессных плагинов.",
+    "prompt": "Создай спецификацию одной функции с примерами поведения, задачами и критериями приёмки через OpenSpec.",
+    "sources": [
+      "https://github.com/Fission-AI/OpenSpec"
+    ],
+    "id": "088",
+    "filename": "photo_38_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_38_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/088.jpg",
+    "sha256": "458616c58893fd159fd525b700a6ba05552f8b0e4025c78070b173dbb281194d",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Fission-AI/OpenSpec",
+    "group": "Claude: навыки и плагины",
+    "observation": "GitHub и README инструмента разработки через спецификации.",
+    "action": "Альтернатива организации требований; не требует одновременного подключения всех процессных плагинов.",
+    "prompt": "Создай спецификацию одной функции с примерами поведения, задачами и критериями приёмки через OpenSpec.",
+    "sources": [
+      "https://github.com/Fission-AI/OpenSpec"
+    ],
+    "id": "089",
+    "filename": "photo_39_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_39_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/089.jpg",
+    "sha256": "6911407483fe6c32f5846cddfc23b84135099cfca77dc9789c876c063ac9b659",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Moonshine",
+    "group": "ИИ и данные",
+    "observation": "Open-source toolkit для realtime voice agents: transcription, text-to-speech и on-device сценарии.",
+    "action": "Нужен для голосового продукта, не для общего качества UI. Точный репозиторий на кадре отсутствует.",
+    "prompt": "Найди официальный Moonshine voice toolkit и проверь поддержку языка, ОС, лицензию и latency на моей задаче.",
+    "sources": [
+      "https://github.com/moonshine-ai/moonshine"
+    ],
+    "id": "090",
+    "filename": "photo_40_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_40_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/090.jpg",
+    "sha256": "0c654674072977ae9e7aa189412b29f064b588dbe2bbb12d0feb745039dfe87a",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Morphic",
+    "group": "ИИ и данные",
+    "observation": "AI search engine с generative UI, несколькими моделями и grounded answers.",
+    "action": "Самостоятельное приложение/пример архитектуры; API и инфраструктура могут оплачиваться отдельно.",
+    "prompt": "Разбери официальный Morphic: поиск, retrieval, генерация, ссылки на источники, UI и backend. Сначала проверь точный репозиторий.",
+    "sources": [
+      "https://github.com/miurla/morphic"
+    ],
+    "id": "091",
+    "filename": "photo_41_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_41_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/091.jpg",
+    "sha256": "fed8076219959cee535eefc228645bd47b4174405e6d9bb89b896b3ff9726af3",
+    "exact_duplicates": []
+  },
+  {
+    "title": "next-forge",
+    "group": "Инструменты кода",
+    "observation": "Шаблон Next.js/Turborepo: authentication, payments, analytics, database.",
+    "action": "Для крупного SaaS; не брать сложный starter для простого лендинга.",
+    "prompt": "Сравни next-forge с минимальным Next.js-проектом по потребностям моего продукта. Перечисли внешние сервисы и стоимость.",
+    "sources": [
+      "https://www.next-forge.com/"
+    ],
+    "id": "092",
+    "filename": "photo_42_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_42_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/092.jpg",
+    "sha256": "d2c8f8f6b7879d27d682d8bc649d5bea7e8d81a081d2ab08a6bd12f36d0ee740",
+    "exact_duplicates": []
+  },
+  {
+    "title": "assistant-ui",
+    "group": "UI и прототипы",
+    "observation": "React-компоненты AI-чата: streaming, attachments, tool/generative UI.",
+    "action": "Полезен при создании собственного чат-приложения; не меняет интерфейс самого Claude.",
+    "prompt": "Собери минимальный чат через assistant-ui и доступный backend. Обработай stream, cancel, error, retry и пустое состояние.",
+    "sources": [
+      "https://www.assistant-ui.com/"
+    ],
+    "id": "093",
+    "filename": "photo_43_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_43_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/093.jpg",
+    "sha256": "dec247dca18e6479e5001f040a67691473d5e50190e7b0fcd5dd00aec45eb594",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Puck",
+    "group": "UI и прототипы",
+    "observation": "Визуальный page editor для React с drag-and-drop и пользовательскими компонентами.",
+    "action": "Для редактора страниц внутри собственного приложения.",
+    "prompt": "Опиши интеграцию Puck: конфигурация компонентов, сохранение JSON, рендер и права редактирования.",
+    "sources": [
+      "https://puckeditor.com/"
+    ],
+    "id": "094",
+    "filename": "photo_44_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_44_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/094.jpg",
+    "sha256": "f8afc13ac83916e6913202c845c5f993c2d47ce78e563211c9450bd6787dae29",
+    "exact_duplicates": []
+  },
+  {
+    "title": "OpnForm",
+    "group": "UI и прототипы",
+    "observation": "Open-source form builder: conditional logic, file uploads, embed.",
+    "action": "Готовый продукт/самостоятельное развёртывание, не skill для Claude.",
+    "prompt": "Сравни OpnForm и собственную форму для моего сценария: поля, данные, файлы, доступность и хостинг.",
+    "sources": [
+      "https://opnform.com/"
+    ],
+    "id": "095",
+    "filename": "photo_45_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_45_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/095.jpg",
+    "sha256": "e040821997e0271282db2b0d71e241dedb0093443ec29fc14185807aa1832696",
+    "exact_duplicates": []
+  },
+  {
+    "title": "DocETL",
+    "group": "ИИ и данные",
+    "observation": "LLM-пайплайны обработки документов: map/reduce, оптимизация и структурированный вывод.",
+    "action": "Для массовой обработки документов; стоимость LLM считать отдельно.",
+    "prompt": "Предложи небольшой DocETL pipeline для моих документов и проверку качества на размеченных примерах.",
+    "sources": [
+      "https://www.docetl.org/"
+    ],
+    "id": "096",
+    "filename": "photo_46_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_46_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/096.jpg",
+    "sha256": "d248f7ab74b60af7f5101eaa375c6f6fb875f9286d25fd1e48aa2f4602ded5ad",
+    "exact_duplicates": []
+  },
+  {
+    "title": "LitServe",
+    "group": "ИИ и данные",
+    "observation": "Python framework для inference servers; batching, streaming, multi-GPU, autoscaling.",
+    "action": "Нужен при обслуживании собственной модели, не для подключения подписки Claude.",
+    "prompt": "Объясни минимальный сервер LitServe и когда достаточно обычного API.",
+    "sources": [
+      "https://lightning.ai/docs/litserve/"
+    ],
+    "id": "097",
+    "filename": "photo_47_2026-12-12_00-19-08.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_47_2026-12-12_00-19-08.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/097.jpg",
+    "sha256": "4bde6b0f346a004647c8f06caf4a1c53953f4c73e68b9389270c617c16567dc1",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Unstract",
+    "group": "ИИ и данные",
+    "observation": "Извлечение структурированных данных из документов, prompt studio, API/ETL, JSON.",
+    "action": "Для document-processing продукта; не смешивать с навыком для оформления UI.",
+    "prompt": "Сравни Unstract и DocETL для извлечения полей из документов: оценка точности, ручная проверка и стоимость.",
+    "sources": [
+      "https://unstract.com/"
+    ],
+    "id": "098",
+    "filename": "photo_48_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_48_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/098.jpg",
+    "sha256": "379665b26d91a7edd9be88d915af3cbc98b29e221003b5e812c2013d8d306abf",
+    "exact_duplicates": []
+  },
+  {
+    "title": "pdfme",
+    "group": "UI и прототипы",
+    "observation": "TypeScript PDF generator, React template designer, JSON templates.",
+    "action": "Библиотека для создания PDF в своём приложении.",
+    "prompt": "Сделай шаблон учебного отчёта в pdfme: кириллица, переносы, таблица и проверка итогового PDF.",
+    "sources": [
+      "https://pdfme.com/"
+    ],
+    "id": "099",
+    "filename": "photo_49_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_49_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/099.jpg",
+    "sha256": "40416e35a23f89f7b04c3951aca71be033aa0597b6e6aee1897ca5d391f1f9d6",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Delivery truck button animation",
+    "group": "UI и прототипы",
+    "observation": "Кадр анимации кнопки покупки; видна ссылка codeandchill.store/components/truck2.",
+    "action": "Разобрать как микроинтеракцию; не заставлять ждать анимацию до получения результата и не показывать успех до ответа сервера.",
+    "prompt": "Спроектируй кнопку покупки с состояниями pending/success/error и декоративной анимацией грузовика, включая reduced motion.",
+    "sources": [
+      "https://codeandchill.store/components/truck2"
+    ],
+    "id": "100",
+    "filename": "photo_50_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_50_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/100.jpg",
+    "sha256": "b718137c63f6fb21cc5a28f38b1a6b0ec9fca3541dec385a85c17fd2d0b44365",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Agency-agents",
+    "group": "Claude: навыки и плагины",
+    "observation": "Подборка ролей агентов; на фото заявлены 232 специалиста и 16 направлений.",
+    "action": "Первичный репозиторий найден: msitarzewski/agency-agents. Для Windows README предлагает собственное приложение либо копирование выбранных Markdown-агентов; не устанавливать весь набор без необходимости.",
+    "prompt": "Найди точный Agency-agents и выбери одну роль UX-reviewer. Опиши вход, ожидаемый результат и границы ответственности.",
+    "sources": [
+      "https://github.com/msitarzewski/agency-agents"
+    ],
+    "id": "101",
+    "filename": "photo_51_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_51_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/101.jpg",
+    "sha256": "78abe61bc333e93d10b54c7894f2750440ad964b495c3e498c79779446ff73fa",
+    "exact_duplicates": []
+  },
+  {
+    "title": "codebase-memory-mcp",
+    "group": "Инструменты кода",
+    "observation": "Карточка графа знаний репозитория и поиска по коду.",
+    "action": "Может пригодиться для большой кодовой базы. Точный проект проверять: есть одноимённые репозитории и переезды.",
+    "prompt": "Проверь codebase-memory-mcp, поддержку Windows и официальную MCP-конфигурацию. Протестируй поиск известной функции на учебном репозитории.",
+    "sources": [
+      "https://github.com/octacity-org/codebase-memory-mcp"
+    ],
+    "id": "102",
+    "filename": "photo_52_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_52_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/102.jpg",
+    "sha256": "f626ce64a259ab510e44c85c098f3247de275d09bc87b7d85f84d367c0466bcd",
+    "exact_duplicates": []
+  },
+  {
+    "title": "OpenMontage",
+    "group": "Claude: навыки и плагины",
+    "observation": "Карточка open-source agentic video production; на фото домен openmontage.video.",
+    "action": "Подтверждён первичный репозиторий OpenMontageInc/OpenMontage; в нём есть маршрут Windows PowerShell. Desktop Studio на сайте — отдельная ранняя версия. Для исходного проекта нужны Python, Node и FFmpeg; см. файл 06.",
+    "prompt": "Проверь официальный OpenMontage: поддержка Windows, рендер, ffmpeg, модели, зависимости и цена генерации.",
+    "sources": [
+      "https://github.com/OpenMontageInc/OpenMontage",
+      "https://openmontage.video/"
+    ],
+    "id": "103",
+    "filename": "photo_53_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_53_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/103.jpg",
+    "sha256": "88dab5c436be1e21662099a3e913463554bcb6f7281b5f2d32a60b90b636e529",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Graft",
+    "group": "Инструменты кода",
+    "observation": "Graft — карта codebase для coding agents. Домен на кадре мелкий; по первичному README установлено текущее имя проекта: Trail-code.",
+    "action": "README trailhq/Trail-Code прямо сообщает о переименовании Graft в Trail-code: текущий пакет @trailhq/trail-code и команда trail. Старые рекламные обещания не считать гарантией.",
+    "prompt": "Проверь Trail-code (бывший Graft), создай карту учебного репозитория и сравни поиск связей с обычным чтением файлов.",
+    "sources": [
+      "https://github.com/trailhq/Trail-Code"
+    ],
+    "id": "104",
+    "filename": "photo_54_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_54_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/104.jpg",
+    "sha256": "5ae9243db20b041665a9f6cea29fe428faa558320af94156a40c9716c61ddcaa",
+    "exact_duplicates": []
+  },
+  {
+    "title": "SimuVeda System Design",
+    "group": "Учебные сайты",
+    "observation": "Интерактивные симуляции system design, виден sysdesign.simuveda.in/topics.",
+    "action": "Сайт из фото; веб-инструмент не смог подтвердить доступность.",
+    "prompt": "Если SimuVeda открывается, пройди со мной симуляцию балансировщика: прогноз → изменение → наблюдение → объяснение.",
+    "sources": [
+      "https://sysdesign.simuveda.in/topics"
+    ],
+    "id": "105",
+    "filename": "photo_55_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_55_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/105.jpg",
+    "sha256": "6667abfd9fa91076c962ed8f272adc2a30c35a630a7905adea77660ef5cb476d",
+    "exact_duplicates": []
+  },
+  {
+    "title": "SimuVeda: балансировщик нагрузки",
+    "group": "Учебные сайты",
+    "observation": "Симуляция с трафиком, тремя серверами, загрузкой, p95, failed requests и auto-scaling.",
+    "action": "Продолжение 105; полезен эксперимент с перегрузкой и отказом сервера.",
+    "prompt": "Объясни round-robin, capacity, p95 и autoscaling. Задай эксперименты: удвоить трафик, отключить сервер, изменить capacity.",
+    "sources": [],
+    "id": "106",
+    "filename": "photo_56_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_56_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/106.jpg",
+    "sha256": "7759d327d914d6bb19b088edd1034a29e201a228e1784c671de8e5e3db1b3df5",
+    "exact_duplicates": []
+  },
+  {
+    "title": "edge0",
+    "group": "ИИ и данные",
+    "observation": "Карточка on-device streaming MoE inference; на фото указаны требования Apple silicon/MLX и Python.",
+    "action": "Не предполагать поддержку Windows. Точный репозиторий на кадре не виден.",
+    "prompt": "Найди официальный edge0 и проверь, поддерживается ли моя платформа. Раздели backend MLX и другие варианты.",
+    "sources": [],
+    "id": "107",
+    "filename": "photo_57_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_57_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/107.jpg",
+    "sha256": "7e760771cf98b8c374f0799f7415a58f1c82077b022008d2cfaac0cee2921885",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Stepik: интерактивный тренажёр SQL",
+    "group": "Учебные сайты",
+    "observation": "Два кадра с названием курса, начальным уровнем, длительностью и рейтингом.",
+    "action": "Подходящий курс найден отдельно; численные показатели со скриншота могут измениться.",
+    "prompt": "Веди меня по тренажёру SQL: сначала самостоятельная попытка, затем подсказка и разбор запроса.",
+    "sources": [
+      "https://stepik.org/course/63054/promo"
+    ],
+    "id": "108",
+    "filename": "photo_58_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_58_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/108.jpg",
+    "sha256": "bf620f2cbd8c0dcc0e6f408652b73f3c1c44f867eabee4ed2f39751b16dba9a4",
+    "exact_duplicates": [
+      "109"
+    ]
+  },
+  {
+    "title": "Stepik: интерактивный тренажёр SQL",
+    "group": "Учебные сайты",
+    "observation": "Два кадра с названием курса, начальным уровнем, длительностью и рейтингом.",
+    "action": "Подходящий курс найден отдельно; численные показатели со скриншота могут измениться.",
+    "prompt": "Веди меня по тренажёру SQL: сначала самостоятельная попытка, затем подсказка и разбор запроса.",
+    "sources": [
+      "https://stepik.org/course/63054/promo"
+    ],
+    "id": "109",
+    "filename": "photo_59_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_59_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/109.jpg",
+    "sha256": "bf620f2cbd8c0dcc0e6f408652b73f3c1c44f867eabee4ed2f39751b16dba9a4",
+    "exact_duplicates": [
+      "108"
+    ]
+  },
+  {
+    "title": "Клондайк аналитика: практика SQL",
+    "group": "Учебные сайты",
+    "observation": "Два кадра сайта клондайк-аналитика.рф, практика SQL перед собеседованиями.",
+    "action": "Использовать после базовых SELECT/JOIN/GROUP BY.",
+    "prompt": "Составь набор SQL-задач для собеседования и проверяй не только ответ, но и обработку NULL, дублей и границ.",
+    "sources": [
+      "https://клондайк-аналитика.рф/"
+    ],
+    "id": "110",
+    "filename": "photo_60_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_60_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/110.jpg",
+    "sha256": "c44b4c2e74e434e7e6a5626646ec656465b126a6c46f9c1e261a89af6fa5a9a6",
+    "exact_duplicates": [
+      "111"
+    ]
+  },
+  {
+    "title": "Клондайк аналитика: практика SQL",
+    "group": "Учебные сайты",
+    "observation": "Два кадра сайта клондайк-аналитика.рф, практика SQL перед собеседованиями.",
+    "action": "Использовать после базовых SELECT/JOIN/GROUP BY.",
+    "prompt": "Составь набор SQL-задач для собеседования и проверяй не только ответ, но и обработку NULL, дублей и границ.",
+    "sources": [
+      "https://клондайк-аналитика.рф/"
+    ],
+    "id": "111",
+    "filename": "photo_61_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_61_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/111.jpg",
+    "sha256": "c44b4c2e74e434e7e6a5626646ec656465b126a6c46f9c1e261a89af6fa5a9a6",
+    "exact_duplicates": [
+      "110"
+    ]
+  },
+  {
+    "title": "SQL-EX",
+    "group": "Учебные сайты",
+    "observation": "Два кадра sql-ex.ru: практика SQL и рейтинговые задания.",
+    "action": "Решать последовательно, разбирать схему БД и типичные ошибки.",
+    "prompt": "Дай подсказку к моей задаче SQL-EX без готового решения; после попытки проверь логику.",
+    "sources": [
+      "https://sql-ex.ru/"
+    ],
+    "id": "112",
+    "filename": "photo_62_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_62_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/112.jpg",
+    "sha256": "c7211971d8a8faa18a61158ba46076cf2dc88768289c1a90885ee9ecd2b87957",
+    "exact_duplicates": [
+      "113"
+    ]
+  },
+  {
+    "title": "SQL-EX",
+    "group": "Учебные сайты",
+    "observation": "Два кадра sql-ex.ru: практика SQL и рейтинговые задания.",
+    "action": "Решать последовательно, разбирать схему БД и типичные ошибки.",
+    "prompt": "Дай подсказку к моей задаче SQL-EX без готового решения; после попытки проверь логику.",
+    "sources": [
+      "https://sql-ex.ru/"
+    ],
+    "id": "113",
+    "filename": "photo_63_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_63_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/113.jpg",
+    "sha256": "c7211971d8a8faa18a61158ba46076cf2dc88768289c1a90885ee9ecd2b87957",
+    "exact_duplicates": [
+      "112"
+    ]
+  },
+  {
+    "title": "SQL Academy",
+    "group": "Учебные сайты",
+    "observation": "Тренажёр SQL с уровнями сложности и задачами с собеседований.",
+    "action": "Подходит для практики; часть возможностей может зависеть от тарифа.",
+    "prompt": "Выбери задачи SQL Academy по JOIN и агрегатам; объясни решение после моей попытки.",
+    "sources": [
+      "https://sql-academy.org/ru/trainer"
+    ],
+    "id": "114",
+    "filename": "photo_64_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_64_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/114.jpg",
+    "sha256": "d1ed7833a69c8e48efcb58742cba4888d00779bb39d70db95913eed8f3d08550",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Karpov Courses: симулятор SQL",
+    "group": "Учебные сайты",
+    "observation": "Симулятор SQL на реальных задачах, на карточке указан бесплатный курс.",
+    "action": "Использовать как практический маршрут по аналитическим запросам.",
+    "prompt": "Веди меня по симулятору SQL: постановка бизнес-вопроса, схема данных, запрос, проверка результата.",
+    "sources": [
+      "https://karpov.courses/simulator-sql"
+    ],
+    "id": "115",
+    "filename": "photo_65_2026-12-12_00-19-09.jpg",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\photo_65_2026-12-12_00-19-09.jpg",
+    "width": 1170,
+    "height": 2532,
+    "preview": "assets/115.jpg",
+    "sha256": "cfd4fb16a5fb8cf94cfa1578de0420cbd9734ee3f075ebdb2d5f85bee4f833c6",
+    "exact_duplicates": []
+  },
+  {
+    "title": "Antigravity: account ineligible",
+    "group": "Доступ и аккаунты",
+    "observation": "Сообщение: аккаунт не может использовать Antigravity; на кадре говорится о недоступности в текущем местоположении.",
+    "action": "Это ограничение доступа к другому продукту, не ошибка настройки Claude. По кадру нельзя подтвердить причину для текущего аккаунта.",
+    "prompt": "Объясни сообщение об отказе Antigravity. Проверь официальные условия доступности; предложи доступную среду для той же задачи без обхода ограничений.",
+    "sources": [],
+    "id": "116",
+    "filename": "image_2026-11-25_13-38-07.png",
+    "original_path": "C:\\Users\\anank\\Downloads\\Telegram Desktop\\image_2026-11-25_13-38-07.png",
+    "width": 605,
+    "height": 410,
+    "preview": "assets/116.jpg",
+    "sha256": "3f46f2541125872205a9da4a5becdc72c270f8bd38d0a7e6b7088463ced1f8a8",
+    "exact_duplicates": []
+  }
+]
