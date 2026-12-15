@@ -7,36 +7,41 @@
       body + '</svg>';
   }
   function tx(x, y, t, fs, cls, anchor, a) {
-    return '<text class="label' + (cls ? ' ' + cls : '') + '" x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (fs || 26) + '"' + (a ? ' ' + a : '') + '>' + t + '</text>';
+    return '<text class="label' + (cls ? ' ' + cls : '') + '" x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (fs || 28) + '"' + (a ? ' ' + a : '') + '>' + t + '</text>';
   }
   function bx(cls, x, y, w, h, a) {
-    return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14"' + (a ? ' ' + a : '') + '/>';
+    return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="16"' + (a ? ' ' + a : '') + '/>';
   }
   function ln(cls, x1, y1, x2, y2, a, arrow, id) {
     return '<line class="link ' + (cls || '') + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + (arrow ? ' marker-end="url(#' + id + '-arrow)"' : '') + (a ? ' ' + a : '') + '/>';
   }
-  function ico(inner) {
-    return '<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false">' + inner + '</svg>';
+  // линейная иконка карточки: только контур, цвет задаёт тема
+  function ic(d) { return '<svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="' + d + '"/></svg>'; }
+  function icard(d, h, p) { return '<div class="icard">' + ic(d) + '<h3>' + h + '</h3><p>' + p + '</p></div>'; }
+  function quiz(correct, opts, why) {
+    return '<div class="quiz" data-widget="quiz" data-correct="' + correct + '"><div class="quiz__opts"><button>' + opts.join('</button><button>') + '</button></div><p class="quiz__why">' + why + '</p></div>';
   }
-  var I = {
-    bolt: ico('<path class="node node--accent" d="M27 4 L10 27 H22 L19 44 L38 18 H26 Z"/>'),
-    light: ico('<circle class="node node--accent" cx="14" cy="24" r="8"/><line class="link link--accent" x1="24" y1="24" x2="44" y2="24"/><line class="link link--accent" x1="22" y1="16" x2="40" y2="8"/><line class="link link--accent" x1="22" y1="32" x2="40" y2="40"/>'),
-    radio: ico('<line class="link" x1="24" y1="22" x2="24" y2="44"/><circle class="node node--accent" cx="24" cy="18" r="4"/><path class="link link--accent" d="M14 10 Q8 18 14 26 M34 10 Q40 18 34 26 M8 5 Q-1 18 8 31 M40 5 Q49 18 40 31" fill="none"/>')
+  function more(t, s) { return '<details class="more"><summary>' + (s || 'Подробнее') + '</summary>' + t + '</details>'; }
+  function hero(s, sub) { return '<div class="hero-num"><b>' + s + '</b><span>' + sub + '</span></div>'; }
+  function term(t, en, p) { return '<div class="term"><dfn>' + t + '</dfn>' + (en ? '<span class="term__en">' + en + '</span>' : '') + '<p>' + p + '</p></div>'; }
+  var P = {
+    bolt: 'M27 4 L10 27 H22 L19 44 L38 18 H26 Z',
+    light: 'M14 24 A8 8 0 1 1 13.9 24 M24 24 H44 M22 16 L40 8 M22 32 L40 40',
+    radio: 'M24 22 V44 M24 22 A4 4 0 1 1 23.9 22 M14 10 Q9 18 14 26 M34 10 Q39 18 34 26 M8 5 Q1 18 8 31 M40 5 Q47 18 40 31'
   };
 
-  // ---- слайд 23: электрический сигнал (9 этапов: ось + 8 битов) ----
+  // ---- слайд 2: электрический сигнал (9 этапов: ось + 8 битов) ----
   function animElectric() {
     var id = 't3-s02', bits = [0, 1, 0, 0, 1, 1, 0, 1], x0 = 160, bw = 120, yH = 200, yL = 400, body = '', stages = [], i;
-    // оси и подписи
     body += ln('', x0, 130, x0, 460) + ln('', x0, 460, x0 + 8 * bw + 20, 460) +
-      tx(120, yH + 10, '1', 30, '', 'end') + tx(120, yL + 10, '0', 30, '', 'end') +
-      tx(60, 300, 'Напряжение', 26, 'label--muted', 'middle', 'transform="rotate(-90 60 300)"') +
-      tx(x0 + 4 * bw, 530, 'Время →', 28, 'label--muted');
+      tx(120, yH + 10, '1', 36, '', 'end') + tx(120, yL + 10, '0', 36, '', 'end') +
+      tx(55, 300, 'Напряжение', 30, 'label--muted', 'middle', 'transform="rotate(-90 55 300)"') +
+      tx(x0 + 4 * bw, 530, 'Время →', 32, 'label--muted');
     for (i = 0; i <= 8; i++) { body += ln('link--dashed', x0 + i * bw, 100, x0 + i * bw, 460); }
     var prev = null;
     for (i = 0; i < 8; i++) {
       var y = bits[i] ? yH : yL, xl = x0 + i * bw, st = i + 2, hl = ' data-from="' + st + '" data-hl="' + st + '"';
-      body += tx(xl + bw / 2, 80, bits[i], 44, '', 'middle', 'data-from="' + st + '" font-weight="700"');
+      body += tx(xl + bw / 2, 80, bits[i], 50, '', 'middle', 'data-from="' + st + '" font-weight="700"');
       if (prev !== null && prev !== y) { body += ln('link--accent', xl, prev, xl, y, hl); }
       body += ln('link--accent', xl, y, xl + bw, y, hl);
       prev = y;
@@ -48,45 +53,41 @@
     return { svg: svg(id, '0 0 1200 570', 'Последовательность битов 0 1 0 0 1 1 0 1 и соответствующий ей уровень напряжения', body), stages: stages };
   }
 
-  // ---- слайд 24: витая пара ----
+  // ---- слайд 3: витая пара (узкая схема для колонки) ----
   function figTwisted() {
-    var id = 't3-s03', body = '', i, y;
-    body += bx('node node--muted', 40, 140, 300, 190) + tx(190, 120, 'Оболочка кабеля', 26, 'label--muted');
+    var id = 't3-s03', body = '', i, y, c;
+    body += bx('node node--muted', 20, 140, 240, 190) + tx(140, 115, 'Оболочка', 30, 'label--muted') + tx(330, 115, 'Четыре пары', 30, 'label--muted');
     for (i = 0; i < 4; i++) {
-      y = 175 + i * 40;
-      var c = (i % 2) ? 'link--accent' : '';
-      body += '<path class="link ' + c + '" d="M60 ' + y + ' H240" fill="none"/>' +
-        '<path class="link ' + c + '" d="M240 ' + y + ' Q270 ' + (y - 17) + ' 300 ' + y + ' T360 ' + y + ' T420 ' + y + ' T480 ' + y + '" fill="none"/>' +
-        '<path class="link link--dashed" d="M240 ' + y + ' Q270 ' + (y + 17) + ' 300 ' + y + ' T360 ' + y + ' T420 ' + y + ' T480 ' + y + '" fill="none"/>' +
-        '<path class="link ' + c + '" d="M480 ' + y + ' H700" fill="none"/>';
+      y = 175 + i * 40; c = (i % 2) ? 'link--accent' : '';
+      body += '<path class="link ' + c + '" d="M40 ' + y + ' H170" fill="none"/>' +
+        '<path class="link ' + c + '" d="M170 ' + y + ' Q195 ' + (y - 17) + ' 220 ' + y + ' T270 ' + y + ' T320 ' + y + ' T370 ' + y + '" fill="none"/>' +
+        '<path class="link link--dashed" d="M170 ' + y + ' Q195 ' + (y + 17) + ' 220 ' + y + ' T270 ' + y + ' T320 ' + y + ' T370 ' + y + '" fill="none"/>' +
+        '<path class="link ' + c + '" d="M370 ' + y + ' H540" fill="none"/>';
     }
-    body += tx(360, 120, 'Четыре витые пары', 26, 'label--muted') +
-      bx('node node--accent', 700, 130, 240, 210) +
-      tx(820, 245, 'RJ-45', 40, 'label--on-accent', 'middle', 'font-weight="700"');
-    for (i = 0; i < 8; i++) { body += bx('node', 718 + i * 26, 140, 18, 40); }
-    body += tx(820, 380, 'Разъём', 26, 'label--muted') +
-      ln('', 40, 430, 940, 430, 'marker-start="url(#' + id + '-arrow)"', true, id) + tx(490, 480, 'до 100 метров', 34, '', 'middle', 'font-weight="700"');
-    return '<figure class="figure">' + svg(id, '0 0 1000 520', 'Кабель «витая пара»: оболочка, четыре витые пары и разъём RJ-45', body) +
-      '<figcaption>Схема кабеля «витая пара» с разъёмом RJ-45</figcaption></figure>';
+    body += bx('node node--accent', 540, 130, 200, 210) + tx(640, 285, 'RJ-45', 40, 'label--on-accent', 'middle', 'font-weight="700"');
+    for (i = 0; i < 8; i++) { body += bx('node', 552 + i * 23, 140, 16, 50); }
+    body += tx(640, 385, 'Разъём', 30, 'label--muted') +
+      ln('', 20, 440, 740, 440, 'marker-start="url(#' + id + '-arrow)"', true, id) + tx(380, 495, 'до 100 метров', 36, '', 'middle', 'font-weight="700"');
+    return '<figure class="figure">' + svg(id, '0 0 760 520', 'Кабель «витая пара»: оболочка, четыре витые пары и разъём RJ-45', body) + '</figure>';
   }
 
-  // ---- слайд 25: оптоволокно (4 этапа) ----
+  // ---- слайд 4: оптоволокно (4 этапа) ----
   function animFiber() {
     var id = 't3-s04', body = '', k;
-    body += bx('node', 60, 200, 200, 200) + '<circle class="node node--accent" cx="160" cy="300" r="46" data-hl="1"/>' +
-      tx(160, 170, 'Лазер', 30) + tx(160, 460, '101101', 36, '', 'middle', 'font-weight="700"') +
-      bx('node node--muted', 260, 240, 680, 120) + bx('node', 260, 272, 680, 56) + tx(600, 215, 'Оптическое волокно', 28, 'label--muted') +
-      bx('node', 940, 200, 200, 200) + '<circle class="node node--muted" cx="1040" cy="300" r="46"/>' + tx(1040, 316, '+', 56, '', 'middle', 'font-weight="700"') +
-      tx(1040, 170, 'Фотоприёмник', 30) + tx(1040, 460, '101101', 36, '', 'middle', 'data-from="4" font-weight="700"') +
-      ln('link--accent', 400, 510, 800, 510, '', true, id) + tx(600, 560, 'Распространение света', 28, 'label--muted');
+    body += bx('node', 20, 190, 220, 220) + '<circle class="node node--accent" cx="130" cy="300" r="50" data-hl="1"/>' +
+      tx(130, 165, 'Лазер', 34) + tx(130, 470, '101101', 44, '', 'middle', 'font-weight="700"') +
+      bx('node node--muted', 240, 235, 720, 130) + bx('node', 240, 270, 720, 60) + tx(600, 205, 'Оптическое волокно', 32, 'label--muted') +
+      bx('node', 960, 190, 220, 220) + '<circle class="node node--muted" cx="1070" cy="300" r="50"/>' + tx(1070, 320, '+', 64, '', 'middle', 'font-weight="700"') +
+      tx(1070, 165, 'Фотоприёмник', 34) + tx(1070, 470, '101101', 44, '', 'middle', 'data-from="4" font-weight="700"') +
+      ln('link--accent', 400, 520, 800, 520, '', true, id) + tx(600, 575, 'Распространение света', 32, 'label--muted');
     var bases = { 2: 600, 3: 800, 4: 900 }, offs = [0, 120, 180, 300];
     for (var st in bases) {
       for (k = 0; k < offs.length; k++) {
-        body += '<circle class="node node--accent" cx="' + (bases[st] - offs[k]) + '" cy="300" r="20" data-from="' + st + '" data-to="' + st + '" data-hl="' + st + '"/>';
+        body += '<circle class="node node--accent" cx="' + (bases[st] - offs[k]) + '" cy="300" r="22" data-from="' + st + '" data-to="' + st + '" data-hl="' + st + '"/>';
       }
     }
     return {
-      svg: svg(id, '0 0 1200 590', 'Лазер посылает импульсы света по оптическому волокну к фотоприёмнику', body),
+      svg: svg(id, '0 0 1200 600', 'Лазер посылает импульсы света по оптическому волокну к фотоприёмнику', body),
       stages: [
         { title: 'Лазер получает биты', text: 'Передатчик преобразует электрический сигнал с битами 101101 в световые импульсы: единица — вспышка, ноль — пауза.' },
         { title: 'Импульсы входят в волокно', text: 'Свет попадает в сердцевину и начинает двигаться слева направо.' },
@@ -96,40 +97,38 @@
     };
   }
 
-  // ---- слайд 26: строение оптического кабеля ----
+  // ---- слайд 5: строение оптического кабеля ----
   function figLayers() {
     var id = 't3-s05', body = '', i, a;
     body += '<circle class="node node--muted" cx="260" cy="260" r="230"/>';
     for (i = 0; i < 12; i++) {
       a = i * Math.PI / 6;
-      body += '<circle class="node node--accent" cx="' + (260 + 180 * Math.cos(a)).toFixed(1) + '" cy="' + (260 + 180 * Math.sin(a)).toFixed(1) + '" r="9"/>';
+      body += '<circle class="node node--accent" cx="' + (260 + 180 * Math.cos(a)).toFixed(1) + '" cy="' + (260 + 180 * Math.sin(a)).toFixed(1) + '" r="10"/>';
     }
     body += '<circle class="node" cx="260" cy="260" r="165"/><circle class="node node--muted" cx="260" cy="260" r="105"/><circle class="node node--accent" cx="260" cy="260" r="55"/>';
     var L = [
       ['Внешняя оболочка (Outer jacket)', 410, 110, 60], ['Упрочняющие нити (Strength member)', 387, 133, 150],
-      ['Защитное покрытие (Coating)', 355, 165, 240], ['Оболочка волокна (Cladding)', 317, 203, 330], ['Сердцевина (Core) — по ней идёт свет', 280, 240, 420]
+      ['Защитное покрытие (Coating)', 355, 165, 240], ['Оболочка волокна (Cladding)', 317, 203, 330], ['Сердцевина (Core) — тут свет', 280, 240, 420]
     ];
     for (i = 0; i < L.length; i++) {
-      body += ln('', L[i][1], L[i][2], 620, L[i][3], '') + '<circle class="node node--accent" cx="' + L[i][1] + '" cy="' + L[i][2] + '" r="6"/>' +
-        tx(640, L[i][3] + 9, L[i][0], 28, '', 'start');
+      body += ln('', L[i][1], L[i][2], 620, L[i][3], '') + '<circle class="node node--accent" cx="' + L[i][1] + '" cy="' + L[i][2] + '" r="7"/>' +
+        tx(640, L[i][3] + 10, L[i][0], 28, '', 'start');
     }
-    return '<figure class="figure">' + svg(id, '0 0 1200 520', 'Поперечный разрез оптического кабеля: сердцевина, оболочка, покрытие, упрочняющие нити, внешняя оболочка', body) +
-      '<figcaption>Разрез оптоволоконного кабеля: слои от центра к краю</figcaption></figure>';
+    return '<figure class="figure figure--hero">' + svg(id, '0 0 1240 520', 'Поперечный разрез оптического кабеля: сердцевина, оболочка, покрытие, упрочняющие нити, внешняя оболочка', body) + '</figure>';
   }
 
-  // ---- слайд 27: радио ----
+  // ---- слайд 6: радио (узкая схема для колонки) ----
   function figRadio() {
     var id = 't3-s06';
     var body =
-      tx(600, 60, 'Радиоволны', 30, 'label--muted') +
-      bx('node node--muted', 100, 330, 280, 80) + bx('node node--muted', 140, 160, 16, 170) + bx('node node--muted', 324, 160, 16, 170) +
-      '<circle class="node node--accent" cx="240" cy="370" r="10"/>' +
-      '<path class="link link--accent" d="M470 180 Q540 300 470 420 M530 150 Q620 300 530 450 M590 120 Q700 300 590 480" fill="none"/>' +
-      '<path class="link link--accent" d="M850 180 Q780 300 850 420 M790 150 Q700 300 790 450" fill="none"/>' +
-      bx('node node--muted', 890, 110, 200, 340) + bx('node', 910, 140, 160, 250) + '<circle class="node" cx="990" cy="420" r="12"/>' +
-      tx(240, 480, 'Wi-Fi-роутер', 30) + tx(990, 510, 'Смартфон', 30);
-    return '<figure class="figure">' + svg(id, '0 0 1200 540', 'Wi-Fi-роутер и смартфон обмениваются данными по радиоволнам', body) +
-      '<figcaption>Wi-Fi, Bluetooth, 4G/5G, спутники, <dfn>IoT</dfn> (Internet of Things — интернет вещей)</figcaption></figure>';
+      tx(400, 60, 'Радиоволны', 34, 'label--muted') +
+      bx('node node--muted', 30, 330, 220, 80) + bx('node node--muted', 60, 170, 16, 160) + bx('node node--muted', 204, 170, 16, 160) +
+      '<circle class="node node--accent" cx="140" cy="370" r="12"/>' +
+      '<path class="link link--accent" d="M300 190 Q360 290 300 390 M350 160 Q430 290 350 420 M400 130 Q500 290 400 450" fill="none"/>' +
+      '<path class="link link--accent" d="M575 200 Q535 290 575 380" fill="none"/>' +
+      bx('node node--muted', 600, 110, 170, 340) + bx('node', 615, 140, 140, 250) + '<circle class="node" cx="685" cy="420" r="12"/>' +
+      tx(140, 480, 'Wi-Fi-роутер', 30) + tx(685, 500, 'Смартфон', 30);
+    return '<figure class="figure">' + svg(id, '0 0 800 530', 'Wi-Fi-роутер и смартфон обмениваются данными по радиоволнам', body) + '</figure>';
   }
 
   COURSE.addSection({
@@ -141,33 +140,30 @@
         id: 't3-s01',
         title: 'По сети идут не цифры, а сигналы',
         source: 'Раскадровка 22; Глава §1.4',
-        html: '<div class="grid-3">' +
-          '<div class="card">' + I.bolt + '<h3>Ток</h3><p>медный кабель (витая пара)</p></div>' +
-          '<div class="card">' + I.light + '<h3>Свет</h3><p>оптоволокно</p></div>' +
-          '<div class="card">' + I.radio + '<h3>Радиоволна</h3><p>Wi-Fi, 5G, Bluetooth</p></div></div>' +
-          '<details class="more"><summary>Подробнее</summary><dfn>Сигнал</dfn> (Signal) — физический процесс или изменение физической величины, используемое для представления и передачи информации. Биты нельзя «переслать» сами по себе: их превращают в электрический, оптический или радиосигнал.</details>'
+        html: '<div class="icards">' +
+          icard(P.bolt, 'Ток', 'медный кабель (витая пара)') + icard(P.light, 'Свет', 'оптоволокно') + icard(P.radio, 'Радиоволна', 'Wi-Fi, 5G, Bluetooth') + '</div>' +
+          more('<dfn>Сигнал</dfn> (Signal) — физический процесс или изменение физической величины, используемое для представления и передачи информации. Биты нельзя «переслать» сами по себе: их превращают в электрический, оптический или радиосигнал.')
       },
       {
         id: 't3-s02',
         title: 'Медь: 1 и 0 — разные уровни напряжения',
         source: 'Раскадровка 23; Глава §1.4.1, рис. 1.9',
-        html: '<p class="lead">Упрощённая модель: в реальном Ethernet кодирование сложнее.</p>' +
-          '<details class="more"><summary>Подробнее</summary>Передатчик меняет напряжение, приёмник измеряет изменения и восстанавливает биты. В реальных сетях одному биту не всегда соответствует один уровень: применяют <dfn>модуляцию</dfn> — изменение амплитуды, частоты или фазы сигнала в соответствии с данными.</details>',
+        html: '<div class="note">Упрощённая модель: в реальном Ethernet кодирование сложнее.</div>' +
+          more('Передатчик меняет напряжение, приёмник измеряет изменения и восстанавливает биты. В реальных сетях одному биту не всегда соответствует один уровень: применяют <dfn>модуляцию</dfn> — изменение амплитуды, частоты или фазы сигнала в соответствии с данными.'),
         anim: animElectric()
       },
       {
         id: 't3-s03',
         title: 'Витая пара: дёшево, просто, до 100 метров',
         source: 'Раскадровка 24; Глава §1.4.1, рис. 1.8',
-        html: figTwisted() +
-          '<details class="more"><summary>Подробнее</summary>Плюсы меди: невысокая цена, простой монтаж и <dfn>PoE</dfn> (Power over Ethernet — питание по Ethernet): по одному кабелю идут и данные, и питание для камер и точек доступа. Сегмент витой пары в Ethernet обычно до 100 м.</details>'
+        html: '<div class="split">' + term('Витая пара', 'Twisted Pair', 'Медные провода, скрученные парами, чтобы уменьшить помехи.') + figTwisted() + '</div>' +
+          more('Плюсы меди: невысокая цена, простой монтаж и <dfn>PoE</dfn> (Power over Ethernet — питание по Ethernet): по одному кабелю идут и данные, и питание для камер и точек доступа.')
       },
       {
         id: 't3-s04',
         title: 'Оптоволокно: данные передаёт свет',
         source: 'Раскадровка 25; Глава §1.4.2, рис. 1.12',
-        html: '<p class="lead">Лазер → волокно → фотоприёмник</p>' +
-          '<details class="more"><summary>Подробнее</summary>Передатчик (лазер или светодиод) превращает электрический сигнал в световой, а <dfn>фотоприёмник</dfn> на другом конце превращает свет обратно в электричество. Свет не боится электромагнитных помех, поэтому оптоволокно используют на магистралях и между континентами.</details>',
+        html: more('Передатчик (лазер или светодиод) превращает электрический сигнал в световой, а <dfn>фотоприёмник</dfn> на другом конце превращает свет обратно в электричество. Свет не боится электромагнитных помех, поэтому оптоволокно используют на магистралях и между континентами.'),
         anim: animFiber()
       },
       {
@@ -175,32 +171,31 @@
         title: 'Из чего состоит оптический кабель',
         source: 'Раскадровка 26; Глава §1.4.2, рис. 1.11 (иллюстрация заменена схемой SVG)',
         html: figLayers() +
-          '<details class="more"><summary>Подробнее</summary>Сердцевина тоньше человеческого волоса. Свет идёт по сердцевине, окружённой оболочкой; снаружи кабель защищают покрытие, упрочняющие нити и внешняя оболочка.</details>'
+          more('Сердцевина тоньше человеческого волоса. Свет идёт по сердцевине, окружённой оболочкой; снаружи кабель защищают покрытие, упрочняющие нити и внешняя оболочка.')
       },
       {
         id: 't3-s06',
         title: 'Радио: данные летят по воздуху',
         source: 'Раскадровка 27; Глава §1.4.3, рис. 1.14',
-        html: figRadio() +
-          '<details class="more"><summary>Подробнее</summary>Передатчик меняет параметры радиоволны в соответствии с данными, приёмник восстанавливает исходные биты. Главный плюс — мобильность, главный минус — помехи.</details>'
+        html: '<div class="split"><ul><li><b>Wi-Fi</b> — домашняя и офисная сеть</li><li><b>Bluetooth</b> — наушники и гаджеты</li><li><b>4G/5G</b> — мобильная связь</li><li><b>Спутники</b> — глобальное покрытие</li><li><dfn>IoT</dfn> (Internet of Things — интернет вещей) — датчики и умные устройства</li></ul>' + figRadio() + '</div>' +
+          more('Передатчик меняет параметры радиоволны в соответствии с данными, приёмник восстанавливает исходные биты. Главный плюс — мобильность, главный минус — помехи.')
       },
       {
         id: 't3-s07',
         title: 'Какую среду выбрать?',
         source: 'Раскадровка 28; Глава §1.4.4, табл. 1.5',
-        html: '<div class="grid-3">' +
-          '<div class="card"><h3>Медь</h3><p>помехи: возможны</p><p>мобильность: нет</p><p>локальные сети</p></div>' +
-          '<div class="card"><h3>Оптоволокно</h3><p>помехи: почти нет</p><p>мобильность: нет</p><p>магистрали, <dfn>ЦОД</dfn> (центр обработки данных)</p></div>' +
-          '<div class="card"><h3>Радио</h3><p>помехи: возможны</p><p>мобильность: да</p><p>Wi-Fi, 5G, IoT</p></div></div>' +
-          '<details class="more"><summary>Подробнее</summary>Электромагнитные помехи — внешние электромагнитные поля, искажающие сигнал. Дальность: у витой пары до 100 м, у оптоволокна — от коротких линий до межконтинентальных, у радио зависит от технологии.</details>'
+        html: '<div class="icards">' +
+          icard(P.bolt, 'Медь', 'помехи: возможны<br>мобильность: нет<br>локальные сети') +
+          icard(P.light, 'Оптоволокно', 'помехи: почти нет<br>мобильность: нет<br>магистрали, <dfn>ЦОД</dfn> (центр обработки данных)') +
+          icard(P.radio, 'Радио', 'помехи: возможны<br>мобильность: да<br>Wi-Fi, 5G, IoT') + '</div>' +
+          more('Электромагнитные помехи — внешние электромагнитные поля, искажающие сигнал. Дальность: у витой пары до 100 м, у оптоволокна — от коротких линий до межконтинентальных, у радио зависит от технологии.')
       },
       {
         id: 't3-s08',
         title: 'Чем соединить два здания ЦОД на расстоянии 10 км?',
         source: 'Раскадровка 29; Глава §1.4.4',
-        html: '<p class="lead">Пауза: проверьте себя.</p>' +
-          '<div class="grid-2"><div class="card"><h3>А</h3>Витой парой</div><div class="card"><h3>Б</h3>Оптоволокном</div><div class="card"><h3>В</h3>Wi-Fi</div><div class="card"><h3>Г</h3>Bluetooth</div></div>' +
-          '<details class="more"><summary>Показать ответ</summary>Правильный ответ — Б: большое расстояние, высокая скорость, нет помех. Витая пара ограничена 100 м, Wi-Fi и Bluetooth рассчитаны на короткие расстояния.</details>'
+        html: quiz(1, ['Витой парой', 'Оптоволокном', 'Wi-Fi', 'Bluetooth'],
+          'Оптоволокно: большое расстояние, высокая скорость, нет помех. Витая пара ограничена 100 м, Wi-Fi и Bluetooth рассчитаны на короткие расстояния.')
       }
     ],
     tests: [

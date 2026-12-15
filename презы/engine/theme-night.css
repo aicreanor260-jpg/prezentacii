@@ -206,3 +206,17 @@ dialog { background: #0d1210; color: var(--text); border: 1px solid var(--line);
   body[data-kind="cover"] .slide__title { font-size: clamp(48px, 15vw, 80px); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- Тише фон на материале: картинка размыта и затемнена, не спорит со схемой ---------- */
+body[data-kind="content"] .bg__scene { filter: blur(10px) saturate(.75) brightness(.7); transform: scale(1.06); }
+/* «Подробнее» — маленькая ссылка-таблетка, а не полоса на всю ширину */
+details.more { display: inline-block; max-width: 100%; background: none; border: 0; padding: 0; margin: .4em 0 1em; }
+details.more > summary { display: inline-flex; min-height: 40px; padding: 0 1em; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); font-size: .9em; list-style: none; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: "+"; margin-right: .5em; font-weight: 800; }
+details.more[open] { display: block; }
+details.more[open] > summary { border-bottom: 1px solid color-mix(in srgb, var(--acc) 45%, transparent); margin-bottom: .6em; }
+details.more[open] > summary::before { content: "−"; }
+details.more > :not(summary) { padding-left: 1em; border-left: 2px solid color-mix(in srgb, var(--acc) 45%, transparent); }
+@media (prefers-reduced-motion: reduce) { body[data-kind="content"] .bg__scene { transform: none; } }

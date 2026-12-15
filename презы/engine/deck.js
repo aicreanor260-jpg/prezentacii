@@ -146,7 +146,8 @@
       id: s.id, title: s.title, group: sec.title, source: s.source || '—', anim: s.anim,
       ch: sections.indexOf(sec) + 1,
       html: function () {
-        var take = sec.takeaways && sec.takeaways[s.id];
+        // meta.takeaways === false — плашку вывода не показываем (главы по раскадровке: вывод уже в заголовке)
+        var take = meta.takeaways !== false && sec.takeaways && sec.takeaways[s.id];
         return '<div class="slide-content">' + (s.html || '') + '</div>' +
           (s.anim ? animHtml(s) : '') +
           (take ? '<p class="takeaway"><span class="takeaway__icon" aria-hidden="true">!</span>' +
@@ -239,6 +240,7 @@
       '<h1 class="slide__title" tabindex="-1">' + accentTitle(s.heading || s.title) + '</h1>' +
       '<div class="slide__body">' + s.html() + '</div>';
     if (s.after) s.after(els.slide);
+    initWidgets(els.slide);
     els.chip.textContent = s.group;
     document.title = s.title + ' · ' + (meta.course || '');
     updateNav();
@@ -259,6 +261,15 @@
     els.status.title = s.title;
   }
 
+  /* ---------- Виджеты в html слайда: <div data-widget="имя"> (регистрирует widgets.js) ---------- */
+  var widgets = {};
+  function initWidgets(root) {
+    toArray(root.querySelectorAll('[data-widget]')).forEach(function (node) {
+      var fn = widgets[node.getAttribute('data-widget')];
+      if (fn) fn(node);
+    });
+  }
+
   /* ---------- Анимация ---------- */
   function animHtml(slide) {
     var a = slide.anim, n = a.stages.length;
@@ -269,8 +280,12 @@
     var all = a.stages.map(function (st) {
       return '<li><strong>' + esc(st.title) + '.</strong> ' + esc(st.text) + '</li>';
     }).join('');
-    // Один кадр: слева схема, справа этапы, пояснение и управление
-    return '<div class="anim" data-n="' + n + '">' +
+    // Один кадр: слева схема, справа этапы, пояснение и управление.
+    // Панорамная схема (ширина ≥ 2,6 высоты) сбоку выходит мелкой,
+    // поэтому для неё этапы и управление встают под схему (класс anim--wide).
+    var vb = /viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/.exec(a.svg);
+    var wide = vb && parseFloat(vb[1]) / parseFloat(vb[2]) >= 2.6;
+    return '<div class="anim' + (wide ? ' anim--wide' : '') + '" data-n="' + n + '">' +
       '<figure class="figure anim__figure">' + a.svg + '</figure>' +
       '<div class="anim__side">' +
         '<p class="anim__counter" data-role="counter"></p>' +
@@ -688,6 +703,7 @@
       for (var k in m) if (Object.prototype.hasOwnProperty.call(m, k)) meta[k] = m[k];
     },
     addSection: function (s) { sections.push(s); },
+    widget: function (name, init) { widgets[name] = init; },
     // Дополнения раздела: goals, remember, takeaways (см. CONTRACT.md §5)
     extend: function (id, extra) {
       var sec = sections.filter(function (x) { return x.id === id; })[0];

@@ -115,3 +115,26 @@ COURSE.extend('t1', {
 `index.html` подключает `../engine/theme-night.css` и ставит `<body data-theme="emerald|neon|violet|teal|orange">`.
 Фоны-иллюстрации: `COURSE.setMeta({ …, scenes: '../engine/img/scenes/mN/' })` — в папке `cover.jpg` и `ch1.jpg`, `ch2.jpg`… по главам.
 Движок сам красит последнее слово заголовка в акцент темы. Текст лежит прямо на фоне: `.card` — без рамки, с тонкой линией слева.
+
+## 7. Раскладки и живые блоки (deck.css + widgets.js)
+
+`index.html` подключает `<script src="../engine/widgets.js"></script>` сразу после `deck.js`.
+`COURSE.setMeta({ takeaways: false })` — не показывать плашку вывода (когда вывод уже в заголовке).
+
+| Разметка | Что это |
+|---|---|
+| `<div class="hero-num"><b>2ⁿ</b><span>подпись</span></div>` | крупное число/формула на весь кадр |
+| `<div class="split">…левая…<figure class="figure">svg</figure></div>` (`split--rev`) | текст слева, картинка справа |
+| `<div class="term"><dfn>Бит</dfn><span class="term__en">Binary Digit</span><p>…</p></div>` | термин крупно |
+| `<div class="icards"><div class="icard"><svg class="icon" viewBox="0 0 48 48"><path d="…"/></svg><h3>…</h3><p>…</p></div>…</div>` | карточки с линейными иконками (stroke темы) |
+| `<figure class="figure figure--hero">svg</figure>` | схема-герой на всю высоту |
+| `<div class="quiz" data-widget="quiz" data-correct="1"><div class="quiz__opts"><button>A</button>…</div><p class="quiz__why">…</p></div>` | вопрос-клик: зелёный/красный, пояснение после верного |
+| `<div data-widget="byte" data-value="00110001"></div>` | 8 бит-переключателей → число и символ ASCII |
+| `<div data-widget="speed" data-mbit="100" data-gb="2.5"></div>` | время скачивания |
+| `<div data-widget="rgb" data-rgb="65,145,230"></div>` | цвет пикселя из R, G, B |
+| `<div data-widget="utf8" data-text="Сеть 5G"></div>` | байты текста в UTF-8 по символам |
+| `<div data-widget="imgsize" data-w="1280" data-h="720" data-bits="24"></div>` | объём растрового изображения |
+
+### 7.x. Анимации: ширина схемы
+- Схема с viewBox шире 2,6 : 1 автоматически получает класс `anim--wide`: на экране шире 900 px она идёт на всю ширину, а этапы, управление и пояснение — компактной «липкой» панелью под ней.
+- `<body data-anim="big">` — для глав с короткими пояснениями этапов: схеме отдаётся больше ширины (2,4 : 1 вместо 1,75 : 1). Модули 1–6 его не используют: их длинные пояснения в узкой колонке не влезают в кадр.

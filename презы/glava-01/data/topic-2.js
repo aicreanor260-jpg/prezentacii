@@ -7,62 +7,92 @@
       body + '</svg>';
   }
   function tx(x, y, t, fs, cls, anchor, a) {
-    return '<text class="label' + (cls ? ' ' + cls : '') + '" x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (fs || 26) + '"' + (a ? ' ' + a : '') + '>' + t + '</text>';
+    return '<text class="label' + (cls ? ' ' + cls : '') + '" x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (fs || 28) + '"' + (a ? ' ' + a : '') + '>' + t + '</text>';
   }
   function bx(cls, x, y, w, h, a) {
-    return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14"' + (a ? ' ' + a : '') + '/>';
+    return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="16"' + (a ? ' ' + a : '') + '/>';
   }
   function ln(cls, x1, y1, x2, y2, a, arrow, id) {
     return '<line class="link ' + (cls || '') + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + (arrow ? ' marker-end="url(#' + id + '-arrow)"' : '') + (a ? ' ' + a : '') + '/>';
   }
+  // линейная иконка карточки: только контур, цвет задаёт тема
+  function ic(d) { return '<svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="' + d + '"/></svg>'; }
+  function icard(d, h, p) { return '<div class="icard">' + ic(d) + '<h3>' + h + '</h3><p>' + p + '</p></div>'; }
+  function quiz(correct, opts, why) {
+    return '<div class="quiz" data-widget="quiz" data-correct="' + correct + '"><div class="quiz__opts"><button>' + opts.join('</button><button>') + '</button></div><p class="quiz__why">' + why + '</p></div>';
+  }
+  function more(t, s) { return '<details class="more"><summary>' + (s || 'Подробнее') + '</summary>' + t + '</details>'; }
+  function hero(s, sub) { return '<div class="hero-num"><b>' + s + '</b><span>' + sub + '</span></div>'; }
+  function term(t, en, p) { return '<div class="term"><dfn>' + t + '</dfn>' + (en ? '<span class="term__en">' + en + '</span>' : '') + '<p>' + p + '</p></div>'; }
+  var P = {
+    disk: 'M8 14 C8 8 40 8 40 14 V34 C40 40 8 40 8 34 Z M8 14 C8 20 40 20 40 14 M8 24 C8 30 40 30 40 24',
+    bin: 'M16 6 H8 V42 H16 M32 6 H40 V42 H32 M20 18 V30 M28 18 V30',
+    screen: 'M5 8 H43 V32 H5 Z M16 40 H32 M24 32 V40',
+    ok: 'M24 4 A20 20 0 1 1 23.9 4 M13 25 L21 33 L35 16',
+    warn: 'M24 6 L44 40 H4 Z M24 18 V29 M24 34 V35'
+  };
 
-  // ---- слайд 11: всё становится двоичным кодом ----
+  // ---- слайд 1: всё становится двоичным кодом ----
   function figBinary() {
-    var id = 't2-s01', body = '', i;
-    var items = [['A', 'Текст'], ['25', 'Число'], ['▨', 'Фото'], ['♪', 'Звук']];
+    var id = 't2-s01', body = '', i, x, c;
+    var names = ['Текст', 'Число', 'Фото', 'Звук'];
     for (i = 0; i < 4; i++) {
-      var x = 125 + i * 250;
-      body += bx('node', x, 20, 200, 150) + tx(x + 100, 100, items[i][0], 64, '', 'middle', 'font-weight="700"') + tx(x + 100, 150, items[i][1], 26);
-      body += ln('', x + 100, 170, x + 100, 215);
+      x = 50 + i * 290; c = x + 115;
+      body += bx('node', x, 20, 230, 190) + tx(c, 175, names[i], 32);
+      body += ln('', c, 210, c, 235);
     }
-    body += ln('', 225, 215, 975, 215) + ln('', 600, 215, 600, 258) +
-      bx('node node--accent', 380, 260, 440, 90) + tx(600, 317, 'Кодирование данных', 32, 'label--on-accent') +
-      ln('', 600, 350, 600, 398, '', true, id);
+    body += tx(165, 115, 'Aa', 76, '', 'middle', 'font-weight="700"') + tx(455, 115, '25', 76, '', 'middle', 'font-weight="700"') +
+      '<path class="node node--accent" d="M670 130 L720 70 L755 105 L785 80 L830 130Z"/><circle class="node node--accent" cx="800" cy="55" r="14"/>' +
+      bx('node node--accent', 960, 85, 24, 45) + bx('node node--accent', 998, 55, 24, 75) + bx('node node--accent', 1036, 35, 24, 95) + bx('node node--accent', 1074, 65, 24, 65);
+    body += ln('', 165, 235, 1035, 235) + ln('', 600, 235, 600, 270) +
+      bx('node node--accent', 320, 270, 560, 90, '') + tx(600, 330, 'Кодирование данных', 38, 'label--on-accent', 'middle', 'font-weight="700"') +
+      ln('link--accent', 600, 360, 600, 420, '', true, id);
     var bits = [0, 1, 0, 0, 1, 1, 0, 1];
     for (i = 0; i < 8; i++) {
-      var bxx = 191 + i * 104;
-      body += bx(bits[i] ? 'node node--accent' : 'node', bxx, 405, 90, 100) + tx(bxx + 45, 475, bits[i], 54, bits[i] ? 'label--on-accent' : '', 'middle', 'font-weight="700"');
+      x = 90 + i * 130;
+      body += bx(bits[i] ? 'node node--accent' : 'node', x, 430, 110, 120) + tx(x + 55, 510, bits[i], 72, bits[i] ? 'label--on-accent' : '', 'middle', 'font-weight="700"');
     }
-    body += tx(600, 560, 'Двоичное представление (условный пример)', 26, 'label--muted');
-    return '<figure class="figure">' + svg(id, '0 0 1200 590', 'Текст, число, фото и звук проходят кодирование и становятся последовательностью нулей и единиц', body) +
-      '<figcaption>Текст, число, фото, звук — всё становится двоичным кодом</figcaption></figure>';
+    body += tx(600, 600, 'Двоичный код (условный пример)', 28, 'label--muted');
+    return '<figure class="figure figure--hero">' + svg(id, '0 0 1200 620', 'Текст, число, фото и звук проходят кодирование и становятся нулями и единицами', body) + '</figure>';
   }
 
-  // ---- слайд 12: два состояния бита (переключатели) ----
+  // ---- слайд 2: два состояния бита (переключатели) ----
   function figSwitch() {
     var id = 't2-s02';
     var body =
-      bx('node node--muted', 50, 130, 260, 130) + '<circle class="node" cx="115" cy="195" r="48"/>' + tx(180, 330, '0', 80, '', 'middle', 'font-weight="700"') + tx(180, 380, 'Состояние 0', 28, 'label--muted') +
-      bx('node node--accent', 390, 130, 260, 130) + '<circle class="node" cx="585" cy="195" r="48"/>' + tx(520, 330, '1', 80, '', 'middle', 'font-weight="700"') + tx(520, 380, 'Состояние 1', 28, 'label--muted');
-    return '<figure class="figure">' + svg(id, '0 0 700 420', 'Бит как выключатель: 0 — выключено, 1 — включено', body) + '<figcaption>0 — выключено, 1 — включено</figcaption></figure>';
+      tx(190, 130, '0', 150, '', 'middle', 'font-weight="700"') + bx('node node--muted', 40, 190, 300, 140) + '<circle class="node" cx="110" cy="260" r="52"/>' + tx(190, 400, 'Выключено', 34, 'label--muted') +
+      tx(610, 130, '1', 150, '', 'middle', 'font-weight="700"') + bx('node node--accent', 460, 190, 300, 140) + '<circle class="node" cx="690" cy="260" r="52"/>' + tx(610, 400, 'Включено', 34, 'label--muted');
+    return '<figure class="figure">' + svg(id, '0 -30 800 470', 'Бит как выключатель: 0 — выключено, 1 — включено', body) + '</figure>';
   }
 
-  // ---- слайд 14: байт и веса разрядов (3 этапа) ----
+  // ---- слайд 3: рост числа вариантов ----
+  function figDouble() {
+    var id = 't2-s03', body = '', i, x, h, hs = [90, 130, 175, 235, 300];
+    var v = ['2', '4', '8', '256', '4,29 млрд'], n = ['1 бит', '2 бита', '3 бита', '8 бит', '32 бита'];
+    for (i = 0; i < 5; i++) {
+      x = 20 + i * 240; h = hs[i];
+      body += bx(i === 4 ? 'node node--accent' : 'node', x, 330 - h, 200, h) +
+        tx(x + 100, 330 - h / 2 + 14, v[i], i === 4 ? 38 : 64, i === 4 ? 'label--on-accent' : '', 'middle', 'font-weight="700"') + tx(x + 100, 375, n[i], 30, 'label--muted');
+    }
+    return '<figure class="figure figure--hero">' + svg(id, '0 0 1200 400', 'Число вариантов растёт: 1 бит — 2, 2 бита — 4, 3 бита — 8, 8 бит — 256, 32 бита — 4,29 млрд', body) + '</figure>';
+  }
+
+  // ---- слайд 4: байт и веса разрядов (3 этапа) ----
   function animByte() {
     var id = 't2-s04', bits = [0, 1, 0, 0, 0, 0, 0, 1], w = [128, 64, 32, 16, 8, 4, 2, 1], body = '', i;
-    body += tx(600, 60, '1 байт = 8 бит', 40, '', 'middle', 'font-weight="700"') +
+    body += tx(600, 60, '1 байт = 8 бит', 44, '', 'middle', 'font-weight="700"') +
       ln('', 90, 100, 1110, 100) + ln('', 90, 100, 90, 130) + ln('', 1110, 100, 1110, 130);
     for (i = 0; i < 8; i++) {
       var x = 90 + i * 130;
       body += bx('node', x, 170, 110, 150) +
         (bits[i] ? bx('node node--accent', x, 170, 110, 150, 'data-from="2" data-hl="2 3"') : '') +
-        tx(x + 55, 262, bits[i], 72, bits[i] ? 'label--on-accent' : '', 'middle', 'data-from="2" font-weight="700"') +
-        tx(x + 55, 370, w[i], 34, 'label--muted');
+        tx(x + 55, 262, bits[i], 80, bits[i] ? 'label--on-accent' : '', 'middle', 'data-from="2" font-weight="700"') +
+        tx(x + 55, 375, w[i], 38, 'label--muted');
     }
-    body += tx(600, 430, 'веса разрядов', 26, 'label--muted') +
-      tx(600, 520, '01000001 = 64 + 1 = 65 → буква «A»', 44, '', 'middle', 'data-from="3" font-weight="700"');
+    body += tx(600, 435, 'веса разрядов', 30, 'label--muted') +
+      tx(600, 520, '01000001 = 64 + 1 = 65 → «A»', 52, '', 'middle', 'data-from="3" font-weight="700"');
     return {
-      svg: svg(id, '0 0 1200 570', 'Байт из восьми разрядов с весами 128, 64, 32, 16, 8, 4, 2, 1', body),
+      svg: svg(id, '0 0 1200 560', 'Байт из восьми разрядов с весами 128, 64, 32, 16, 8, 4, 2, 1', body),
       stages: [
         { title: 'Пустой байт с весами', text: 'Восемь разрядов, у каждого свой вес — степень двойки: 128, 64, 32, 16, 8, 4, 2, 1.' },
         { title: 'Подсвечиваем единицы', text: 'В байте 01000001 единицы стоят в разрядах с весами 64 и 1. Нули в сумму не входят.' },
@@ -71,26 +101,25 @@
     };
   }
 
-  // ---- слайд 17: тариф в битах, файл в байтах ----
-  function figTariff() {
-    var id = 't2-s07';
+  // ---- слайд 8: два смысла слова «бит» ----
+  function figTwoBits() {
+    var id = 't2-s08';
     var body =
-      bx('node', 30, 190, 380, 150) + tx(220, 252, 'Тариф провайдера', 32, '', 'middle', 'font-weight="700"') + tx(220, 302, '100 Мбит/с', 36, '', 'middle', 'font-weight="700"') +
-      ln('link--accent', 430, 265, 770, 265, '', true, id) + tx(600, 235, '÷ 8', 56, '', 'middle', 'font-weight="700"') + tx(600, 320, '1 байт = 8 бит', 26, 'label--muted') +
-      bx('node node--accent', 790, 170, 390, 190) + tx(985, 235, 'Скорость загрузки файла', 26, 'label--on-accent') + tx(985, 277, '≈ 12,5 МБ/с', 36, 'label--on-accent', 'middle', 'font-weight="700"') + tx(985, 322, '(без учёта служебных данных)', 24, 'label--on-accent') +
-      tx(600, 440, 'бит/с — скорость передачи; байт — размер файла', 30) +
-      tx(600, 520, '100 Мбит/с ÷ 8 ≈ 12,5 МБ/с', 38, '', 'middle', 'font-weight="700"');
-    return '<figure class="figure">' + svg(id, '0 0 1200 560', 'Тариф 100 Мбит/с делим на 8 и получаем около 12,5 МБ/с', body) + '</figure>';
+      bx('node', 20, 20, 860, 230) + tx(450, 100, 'Бит — цифра', 44, '', 'middle', 'font-weight="700"') + tx(450, 165, '0 или 1 в двоичной записи', 34, 'label--muted') + tx(450, 220, 'на что похоже: переключатель', 30, 'label--muted') +
+      bx('node node--accent', 20, 280, 860, 230) + tx(450, 360, 'Бит — мера информации', 44, 'label--on-accent', 'middle', 'font-weight="700"') + tx(450, 425, 'выбор из двух равновероятных', 34, 'label--on-accent') + tx(450, 480, 'на что похоже: орёл или решка', 30, 'label--on-accent');
+    return '<figure class="figure">' + svg(id, '0 0 900 530', 'Бит как двоичная цифра и бит как мера количества информации', body) + '</figure>';
   }
 
-  // ---- слайд 19: монета ----
+  // ---- слайд 9: монета и формула Хартли ----
   function figCoin() {
     var id = 't2-s09';
     var body =
-      '<circle class="node node--accent" cx="420" cy="110" r="80"/>' + tx(420, 120, 'орёл', 34, 'label--on-accent') +
-      '<circle class="node" cx="780" cy="110" r="80"/>' + tx(780, 120, 'решка', 34) +
-      tx(600, 120, 'или', 30, 'label--muted');
-    return '<figure class="figure">' + svg(id, '0 0 1200 220', 'Монета: орёл или решка', body) + '</figure>';
+      '<circle class="node node--accent" cx="310" cy="150" r="115"/><circle class="node" cx="310" cy="150" r="90"/>' + tx(310, 165, 'орёл', 44, '', 'middle', 'font-weight="700"') +
+      '<circle class="node" cx="890" cy="150" r="115"/><circle class="node node--muted" cx="890" cy="150" r="90"/>' + tx(890, 165, 'решка', 44, '', 'middle', 'font-weight="700"') +
+      tx(600, 165, 'или', 40, 'label--muted') +
+      tx(600, 360, 'I = log₂ N', 100, '', 'middle', 'font-weight="700"') +
+      tx(600, 470, 'N = 2 → I = log₂ 2 = 1 бит', 54, 'label--accent');
+    return '<figure class="figure figure--hero">' + svg(id, '0 0 1200 520', 'Монета: орёл или решка — два варианта, значит 1 бит информации', body) + '</figure>';
   }
 
   COURSE.addSection({
@@ -103,76 +132,72 @@
         title: 'Компьютер понимает только 0 и 1',
         source: 'Раскадровка 11; Глава §1.2.1, рис. 1.3',
         html: figBinary() +
-          '<details class="more"><summary>Подробнее</summary><dfn>Двоичная система счисления</dfn> (Binary Number System) использует только две цифры: 0 и 1. Для них берут различимые физические состояния: низкое или высокое напряжение, наличие или отсутствие заряда, намагниченность.</details>'
+          more('<dfn>Двоичная система счисления</dfn> (Binary Number System) использует только две цифры: 0 и 1. Для них берут различимые физические состояния: низкое или высокое напряжение, наличие или отсутствие заряда, намагниченность.')
       },
       {
         id: 't2-s02',
         title: 'Бит — самая маленькая единица данных',
         source: 'Раскадровка 12; Глава §1.2.2, рис. 1.4',
-        html: '<div class="grid-2"><div class="card card--accent"><h3><dfn>Бит</dfn> (Binary Digit)</h3><p>двоичная цифра: 0 или 1. Минимальная единица цифровых данных.</p></div>' +
-          figSwitch() + '</div>'
+        html: '<div class="split">' + term('Бит', 'Binary Digit', 'Двоичная цифра: 0 или 1. Минимальная единица цифровых данных.') + figSwitch() + '</div>'
       },
       {
         id: 't2-s03',
         title: 'Каждый новый бит удваивает число вариантов',
         source: 'Раскадровка 13; Глава §1.2.2, формула (1.1), табл. 1.3',
-        html: '<p class="lead">N = 2<sup>n</sup></p><p class="lead">8 бит → 256</p>' +
-          '<p>32 бита → 4,29 млрд вариантов. Столько адресов в IPv4.</p>' +
-          '<details class="more"><summary>Подробнее</summary>Здесь n — число битов, N — число комбинаций: 1 бит — 2, 2 бита — 4, 3 бита — 8, 4 бита — 16, 16 бит — 65 536. Адрес <dfn>IPv4</dfn> (Internet Protocol version 4) имеет 32 бита, поэтому пространство адресов около 4,29 млрд; это и привело к переходу на IPv6.</details>'
+        html: hero('N = 2ⁿ', 'n — число бит, N — число комбинаций') + figDouble() +
+          more('32 бита дают около 4,29 млрд комбинаций. Столько адресов в <dfn>IPv4</dfn> (Internet Protocol version 4), и это привело к переходу на IPv6. Ещё: 4 бита — 16, 16 бит — 65 536.')
       },
       {
         id: 't2-s04',
         title: 'Байт = 8 бит, у каждого разряда свой вес',
         source: 'Раскадровка 14; Глава §1.2.3, рис. 1.5',
-        html: '<p class="lead">01000001 = 64 + 1 = 65 → буква «A»</p>' +
-          '<details class="more"><summary>Подробнее</summary><b>Байт (Byte)</b> — единица представления данных из восьми битов. <dfn>Вес разряда</dfn> — степень двойки, соответствующая его позиции. Чтобы перевести байт в число, складывают веса разрядов, в которых стоит 1.</details>',
+        html: '<p class="lead">Попробуйте сами: переключайте биты.</p><div data-widget="byte" data-value="01000001"></div>' +
+          more('<b>Байт (Byte)</b> — единица данных из восьми бит. <dfn>Вес разряда</dfn> — степень двойки, соответствующая его позиции. Байт переводят в число, складывая веса разрядов, где стоит 1.'),
         anim: animByte()
       },
       {
         id: 't2-s05',
         title: 'Какое десятичное число записано байтом 00110001?',
         source: 'Раскадровка 15; Глава §1.2.3',
-        html: '<p class="lead">Пауза: проверьте себя.</p>' +
-          '<div class="grid-2"><div class="card"><h3>А</h3>31</div><div class="card"><h3>Б</h3>49</div><div class="card"><h3>В</h3>110001</div><div class="card"><h3>Г</h3>17</div></div>' +
-          '<details class="more"><summary>Показать ответ</summary>Правильный ответ — Б: 32 + 16 + 1 = 49. Это код символа «1» в ASCII — он пригодится дальше.</details>'
+        html: quiz(1, ['31', '49', '110001', '17'], '32 + 16 + 1 = 49. Это код символа «1» в ASCII — он пригодится дальше.')
       },
       {
         id: 't2-s06',
         title: 'Кило ≠ киби',
         source: 'Раскадровка 16; Глава §1.2.4, табл. 1.4',
-        html: '<div class="grid-2">' +
-          '<div class="card"><h3>кБ — <dfn>килобайт</dfn></h3><p>1 000 байт</p><p>так считают производители дисков</p></div>' +
-          '<div class="card"><h3>КиБ — <dfn>кибибайт</dfn></h3><p>1 024 байта</p><p>Windows считает так, но пишет «КБ»</p></div></div>' +
-          '<details class="more"><summary>Подробнее</summary>Поэтому диск «1 ТБ» в Windows показан примерно как 931 ГБ. Объём не пропал: единицы разные. Десятичные приставки СИ — кило, мега, гига (1000); двоичные приставки МЭК — киби, меби, гиби (1024).</details>'
+        html: '<div class="icards">' +
+          icard(P.disk, 'кБ — <dfn>килобайт</dfn>', '1 000 байт — так считают производители дисков') +
+          icard(P.bin, 'КиБ — <dfn>кибибайт</dfn>', '1 024 байта — так считает Windows, но пишет «КБ»') +
+          icard(P.screen, '1 ТБ → 931 ГиБ', 'поэтому диск в Windows «меньше», чем на коробке') + '</div>' +
+          more('Объём не пропал: единицы разные. Десятичные приставки СИ — кило, мега, гига (1000); двоичные приставки МЭК — киби, меби, гиби (1024).')
       },
       {
         id: 't2-s07',
         title: 'Тариф в битах, файл в байтах',
         source: 'Раскадровка 17; Глава §1.2.4, рис. 1.7',
-        html: figTariff() +
-          '<details class="more"><summary>Подробнее</summary>Скорость передачи измеряют в <dfn>бит/с</dfn> (бит в секунду), размер файла — в байтах. Фильм 2,5 ГБ при 100 Мбит/с скачается примерно за 200 секунд (2 500 МБ ÷ 12,5 МБ/с) без учёта служебных данных.</details>'
+        html: hero('÷ 8', 'бит/с → байт/с, ведь 1 байт = 8 бит') + '<div data-widget="speed" data-mbit="100" data-gb="2.5"></div>' +
+          more('Скорость передачи измеряют в <dfn>бит/с</dfn> (бит в секунду), размер файла — в байтах. Расчёт идёт без учёта служебных данных.')
       },
       {
         id: 't2-s08',
         title: 'Сколько информации в сообщении?',
         source: 'Раскадровка 18; Глава §1.3',
-        html: '<p class="lead">Шаг 2½. Короткий раздел по теории информации.</p>' +
-          '<details class="more"><summary>Подробнее</summary>Бит как двоичную цифру нужно отличать от бита как единицы измерения <dfn>количества информации</dfn>: один бит информации получаем, когда выбираем один из двух равновероятных вариантов.</details>'
+        html: '<div class="split">' + term('Количество информации', '', 'Один бит информации получаем, когда выбираем один из двух равновероятных вариантов.') + figTwoBits() + '</div>'
       },
       {
         id: 't2-s09',
         title: 'Монетка: «орёл» или «решка» — это 1 бит информации',
         source: 'Раскадровка 19; Глава §1.3, формула (1.2)',
-        html: figCoin() + '<p class="lead">I = log<sub>2</sub> N</p><p class="lead">log<sub>2</sub> 2 = 1 бит</p>' +
-          '<details class="more"><summary>Подробнее</summary><dfn>Формула Хартли</dfn> для N равновероятных вариантов: I = log₂ N. Четыре варианта — 2 бита, колода из 32 карт — 5 бит.</details>'
+        html: figCoin() +
+          more('<dfn>Формула Хартли</dfn> для N равновероятных вариантов: I = log₂ N. Четыре варианта — 2 бита, колода из 32 карт — 5 бит.')
       },
       {
         id: 't2-s10',
         title: 'Чем неожиданнее событие, тем больше в нём информации',
         source: 'Раскадровка 20; Глава §1.3, формула (1.3)',
-        html: '<p class="lead">I = −log<sub>2</sub> P</p>' +
-          '<p>«Ответ получен» (P = 7/8) ≈ 0,19 бита; «ошибка» (P = 1/8) = 3 бита.</p>' +
-          '<details class="more"><summary>Подробнее</summary><dfn>Формула Шеннона</dfn> учитывает вероятность P события. Редкое событие несёт больше информации. Предсказуемые данные имеют <dfn>избыточность</dfn>, поэтому их можно сжать без потери смысла (ZIP, JPEG, MP3).</details>'
+        html: hero('I = −log₂ P', 'P — вероятность события (формула Шеннона)') +
+          '<div class="icards">' + icard(P.ok, '«Ответ получен»', 'P = 7/8 → ≈ 0,19 бита') + icard(P.warn, '«Ошибка»', 'P = 1/8 → 3 бита') + '</div>' +
+          more('<dfn>Формула Шеннона</dfn> учитывает вероятность P события: редкое событие несёт больше информации. Предсказуемые данные имеют <dfn>избыточность</dfn>, поэтому их можно сжать без потери смысла (ZIP, JPEG, MP3).')
       }
     ],
     tests: [

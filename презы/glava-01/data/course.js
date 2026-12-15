@@ -4,5 +4,6 @@ COURSE.setMeta({
   course: 'Сети',
   module: 'Модуль 1 · Глава 1. Основы сетей передачи данных',
   audience: '',
-  scenes: '../engine/img/scenes/g1/'
+  scenes: '../engine/img/scenes/g1/',
+  takeaways: false   // вывод уже в заголовке слайда (раскадровка)
 });

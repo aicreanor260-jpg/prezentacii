@@ -6,41 +6,74 @@
       '<defs><marker id="' + id + '-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="label" d="M0 0L10 5L0 10z"/></marker></defs>' +
       body + '</svg>';
   }
-  // подпись: x, y, текст, размер, класс-модификатор, anchor, доп. атрибуты
   function tx(x, y, t, fs, cls, anchor, a) {
-    return '<text class="label' + (cls ? ' ' + cls : '') + '" x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (fs || 26) + '"' + (a ? ' ' + a : '') + '>' + t + '</text>';
+    return '<text class="label' + (cls ? ' ' + cls : '') + '" x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (fs || 28) + '"' + (a ? ' ' + a : '') + '>' + t + '</text>';
   }
   function bx(cls, x, y, w, h, a) {
-    return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14"' + (a ? ' ' + a : '') + '/>';
+    return '<rect class="' + cls + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="16"' + (a ? ' ' + a : '') + '/>';
   }
   function ln(cls, x1, y1, x2, y2, a, arrow, id) {
     return '<line class="link ' + (cls || '') + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + (arrow ? ' marker-end="url(#' + id + '-arrow)"' : '') + (a ? ' ' + a : '') + '/>';
   }
-  // маленький значок 48×48 для карточек
-  function ico(inner) {
-    return '<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false">' + inner + '</svg>';
+  // линейная иконка карточки: только контур, цвет задаёт тема
+  function ic(d) { return '<svg class="icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="' + d + '"/></svg>'; }
+  function icard(d, h, p) { return '<div class="icard">' + ic(d) + '<h3>' + h + '</h3><p>' + p + '</p></div>'; }
+  function quiz(correct, opts, why) {
+    return '<div class="quiz" data-widget="quiz" data-correct="' + correct + '"><div class="quiz__opts"><button>' + opts.join('</button><button>') + '</button></div><p class="quiz__why">' + why + '</p></div>';
   }
-  var I = {
-    num: ico('<rect class="node" x="4" y="8" width="40" height="32" rx="6"/>' + tx(24, 32, '25', 20)),
-    text: ico('<rect class="node" x="4" y="8" width="40" height="32" rx="6"/>' + tx(24, 32, 'Aa', 20)),
-    graph: ico('<rect class="node" x="4" y="8" width="40" height="32" rx="6"/><path class="node node--accent" d="M8 36 L20 20 L28 30 L34 24 L40 36Z"/><circle class="node node--accent" cx="34" cy="16" r="4"/>'),
-    sound: ico('<rect class="node node--accent" x="6" y="20" width="6" height="8" rx="2"/><rect class="node node--accent" x="15" y="12" width="6" height="24" rx="2"/><rect class="node node--accent" x="24" y="6" width="6" height="36" rx="2"/><rect class="node node--accent" x="33" y="14" width="6" height="20" rx="2"/>'),
-    video: ico('<rect class="node" x="4" y="8" width="40" height="32" rx="6"/><path class="node node--accent" d="M19 15 L33 24 L19 33Z"/>'),
-    tele: ico('<rect class="node" x="4" y="8" width="40" height="32" rx="6"/><path class="link link--accent" d="M8 28 L16 28 L20 14 L26 36 L30 24 L40 24" fill="none"/>')
+  function more(t, s) { return '<details class="more"><summary>' + (s || 'Подробнее') + '</summary>' + t + '</details>'; }
+  function hero(s, sub) { return '<div class="hero-num"><b>' + s + '</b><span>' + sub + '</span></div>'; }
+  function term(t, en, p) { return '<div class="term"><dfn>' + t + '</dfn>' + (en ? '<span class="term__en">' + en + '</span>' : '') + '<p>' + p + '</p></div>'; }
+  var P = {
+    num: 'M17 8 L13 40 M33 8 L29 40 M7 18 H41 M5 30 H39',
+    text: 'M8 12 H40 M8 22 H40 M8 32 H26',
+    pic: 'M5 9 H43 V39 H5 Z M5 32 L16 21 L25 30 L32 24 L43 34 M33 17 A3 3 0 1 0 33.1 17',
+    sound: 'M5 18 H13 L24 9 V39 L13 30 H5 Z M31 17 C35 21 35 27 31 31 M37 11 C44 18 44 30 37 37',
+    video: 'M5 9 H43 V39 H5 Z M20 16 L33 24 L20 32 Z',
+    sensor: 'M4 8 H44 V40 H4 Z M8 30 H15 L20 14 L27 36 L32 24 H40',
+    chip: 'M14 14 H34 V34 H14 Z M20 20 H28 V28 H20 Z M20 5 V14 M28 5 V14 M20 34 V43 M28 34 V43 M5 20 H14 M5 28 H14 M34 20 H43 M34 28 H43',
+    loss: 'M5 11 H17 V21 H5 Z M18 11 H30 V21 H18 Z M31 11 H43 V21 H31 Z M5 28 H17 V38 H5 Z M31 28 H43 V38 H31 Z M19 28 L29 38 M29 28 L19 38',
+    therm: 'M20 28 V10 A4 4 0 0 1 28 10 V28 A8 8 0 1 1 20 28 Z M24 18 V36'
   };
 
-  // ---- слайд 6: «Данные + контекст = информация» (3 этапа) ----
+  // ---- слайд 1: крючок ----
+  function figHook() {
+    var id = 't1-s01';
+    function phone(x, msg) {
+      return bx('node', x, 90, 240, 380) + bx('node node--muted', x + 22, 130, 196, 270) +
+        bx('node node--accent', x + 36, 170, 168, 70) + tx(x + 120, 218, msg, 32, 'label--on-accent') +
+        '<circle class="node node--muted" cx="' + (x + 120) + '" cy="434" r="14"/>';
+    }
+    var body = phone(60, 'Привет!') + phone(900, '…') +
+      ln('link--accent link--dashed', 330, 280, 480, 280, '', true, id) + ln('link--accent link--dashed', 720, 280, 870, 280, '', true, id) +
+      tx(600, 400, '?', 320, 'label--accent', 'middle', 'font-weight="700"') +
+      tx(180, 520, 'Вы', 34) + tx(1020, 520, 'Получатель', 34);
+    return '<figure class="figure figure--hero">' + svg(id, '0 0 1200 560', 'Смартфон отправляет сообщение другому смартфону, а между ними вопрос', body) + '</figure>';
+  }
+
+  // ---- слайд 3: четыре числа без контекста ----
+  function figNumbers() {
+    var id = 't1-s03', body = '', v = ['25', '36', '120', '80'], i;
+    for (i = 0; i < 4; i++) {
+      body += bx('node node--accent', 25 + i * 300, 20, 250, 190) + tx(150 + i * 300, 145, v[i], 100, 'label--on-accent', 'middle', 'font-weight="700"');
+    }
+    return '<figure class="figure figure--hero">' + svg(id, '0 0 1200 230', 'Четыре числа без пояснений: 25, 36, 120, 80', body) + '</figure>';
+  }
+
+  // ---- слайд 4: «Данные + контекст = информация» (3 этапа) ----
   function animInfo() {
     var id = 't1-s04';
     var body =
-      bx('node', 200, 20, 800, 150, 'data-hl="1"') + tx(600, 70, 'ИСХОДНЫЕ ДАННЫЕ', 28) + tx(600, 135, '25', 60, '', 'middle', 'font-weight="700"') +
-      ln('', 600, 172, 600, 213, 'data-from="2"', true, id) +
-      bx('node node--muted', 200, 215, 800, 150, 'data-from="2" data-hl="2"') + tx(600, 265, 'ИНТЕРПРЕТАЦИЯ', 28, '', 'middle', 'data-from="2"') + tx(600, 325, 'Температура воздуха: +25 °C', 30, '', 'middle', 'data-from="2"') +
-      ln('', 600, 367, 600, 408, 'data-from="3"', true, id) +
-      bx('node node--accent', 200, 410, 800, 160, 'data-from="3" data-hl="3"') + tx(600, 465, 'ИНФОРМАЦИЯ', 28, 'label--on-accent', 'middle', 'data-from="3"') +
-      tx(600, 515, 'На улице тепло.', 30, 'label--on-accent', 'middle', 'data-from="3"') + tx(600, 553, 'Можно надеть лёгкую одежду.', 30, 'label--on-accent', 'middle', 'data-from="3"');
+      bx('node', 20, 40, 340, 360, 'data-hl="1"') + tx(190, 110, 'ДАННЫЕ', 32) + tx(190, 285, '25', 140, '', 'middle', 'font-weight="700"') +
+      ln('link--accent', 368, 220, 422, 220, 'data-from="2"', true, id) +
+      bx('node node--muted', 430, 40, 340, 360, 'data-from="2" data-hl="2"') + tx(600, 110, 'КОНТЕКСТ', 32, '', 'middle', 'data-from="2"') +
+      tx(600, 215, 'температура', 36, '', 'middle', 'data-from="2"') + tx(600, 265, 'воздуха', 36, '', 'middle', 'data-from="2"') + tx(600, 345, '+25 °C', 64, '', 'middle', 'data-from="2" font-weight="700"') +
+      ln('link--accent', 778, 220, 832, 220, 'data-from="3"', true, id) +
+      bx('node node--accent', 840, 40, 340, 360, 'data-from="3" data-hl="3"') + tx(1010, 110, 'ИНФОРМАЦИЯ', 32, 'label--on-accent', 'middle', 'data-from="3"') +
+      tx(1010, 225, 'Тепло!', 66, 'label--on-accent', 'middle', 'data-from="3" font-weight="700"') +
+      tx(1010, 295, 'можно надеть', 34, 'label--on-accent', 'middle', 'data-from="3"') + tx(1010, 340, 'лёгкую одежду', 34, 'label--on-accent', 'middle', 'data-from="3"');
     return {
-      svg: svg(id, '0 0 1200 590', 'Три этапа: исходные данные 25, интерпретация, информация', body),
+      svg: svg(id, '0 0 1200 440', 'Три этапа: данные 25, контекст, информация', body),
       stages: [
         { title: 'Исходные данные', text: 'Число 25 само по себе ничего не говорит: это просто данные.' },
         { title: 'Интерпретация', text: 'Добавляем контекст: 25 — это температура воздуха в градусах Цельсия.' },
@@ -49,21 +82,41 @@
     };
   }
 
-  // ---- слайд 8: источник → сообщение → получатель ----
+  // ---- слайд 6: источник → сообщение → получатель ----
   function figMessage() {
     var id = 't1-s06';
     function person(x, who, role) {
-      return bx('node', x, 40, 300, 360) + '<circle class="node node--muted" cx="' + (x + 150) + '" cy="140" r="44"/>' +
-        '<path class="node node--muted" d="M' + (x + 70) + ' 250 A80 80 0 0 1 ' + (x + 230) + ' 250 Z"/>' +
-        tx(x + 150, 320, who, 32) + tx(x + 150, 365, role, 26, 'label--muted');
+      return bx('node', x, 40, 270, 420) + '<circle class="node node--muted" cx="' + (x + 135) + '" cy="140" r="50"/>' +
+        '<path class="node node--muted" d="M' + (x + 50) + ' 270 A85 85 0 0 1 ' + (x + 220) + ' 270 Z"/>' +
+        tx(x + 135, 365, who, 30) + tx(x + 135, 415, role, 30, 'label--muted');
     }
-    var body = person(40, 'Студент', 'Источник') + person(860, 'Преподаватель', 'Получатель') +
-      ln('link--accent', 340, 220, 860, 220, '', true, id) +
-      bx('node node--accent', 520, 150, 160, 120) +
-      '<path class="link" d="M520 160 L600 215 L680 160" fill="none"/>' +
-      tx(600, 330, 'Сообщение', 30);
-    return '<figure class="figure">' + svg(id, '0 0 1200 440', 'Студент (источник) отправляет сообщение преподавателю (получателю)', body) +
-      '<figcaption>Источник → сообщение → получатель</figcaption></figure>';
+    var body = person(10, 'Студент', 'Источник') + person(620, 'Преподаватель', 'Получатель') +
+      ln('link--accent', 290, 250, 355, 250, '', true, id) + ln('link--accent', 545, 250, 610, 250, '', true, id) +
+      bx('node node--accent', 365, 190, 170, 120) + '<path class="link" d="M365 200 L450 258 L535 200" fill="none"/>' +
+      tx(450, 360, 'Сообщение', 34, '', 'middle', 'font-weight="700"');
+    return '<figure class="figure">' + svg(id, '0 0 900 500', 'Студент (источник) отправляет сообщение преподавателю (получателю)', body) + '</figure>';
+  }
+
+  // ---- слайд 7: три понятия — три вопроса ----
+  function figThree() {
+    var id = 't1-s07', body = '', cols = [
+      ['ДАННЫЕ', 'Что записано?', ['38,5'], 100, 'число'],
+      ['ИНФОРМАЦИЯ', 'Что это значит?', ['У пациента', 'жар'], 56, 'смысл'],
+      ['СООБЩЕНИЕ', 'В какой форме отправили?', ['«Температура', '38,5 °C»'], 44, 'форма']
+    ], i, j, x;
+    for (i = 0; i < 3; i++) {
+      x = 20 + i * 400;
+      body += bx(i === 1 ? 'node node--accent' : 'node', x, 20, 360, 520);
+      var cl = i === 1 ? 'label--on-accent' : '';
+      body += tx(x + 180, 90, cols[i][0], 36, cl, 'middle', 'font-weight="700"') +
+        tx(x + 180, 140, cols[i][1], cols[i][1].length > 16 ? 26 : 30, cl) +
+        ln('', x + 40, 175, x + 320, 175);
+      for (j = 0; j < cols[i][2].length; j++) {
+        body += tx(x + 180, 300 + j * (cols[i][3] + 16) - (cols[i][2].length - 1) * 40, cols[i][2][j], cols[i][3], cl, 'middle', 'font-weight="700"');
+      }
+      body += tx(x + 180, 490, cols[i][4], 32, i === 1 ? 'label--on-accent' : 'label--muted');
+    }
+    return '<figure class="figure figure--hero">' + svg(id, '0 0 1200 560', 'Три понятия: данные, информация, сообщение и вопрос к каждому', body) + '</figure>';
   }
 
   COURSE.addSection({
@@ -73,74 +126,62 @@
     slides: [
       {
         id: 't1-s01',
-        title: 'Основы сетей передачи данных',
+        title: 'Что происходит, когда вы отправляете сообщение в мессенджере?',
         source: 'Раскадровка 1',
-        html: '<p class="lead">Как данные превращаются в сигналы и находят дорогу к получателю</p>' +
-          '<div class="card card--accent"><h3>Вопрос занятия</h3><p>Что на самом деле происходит, когда вы отправляете сообщение в мессенджере?</p>' +
-          '<details class="more"><summary>Когда будет ответ</summary>Ответ на этот вопрос мы соберём к концу занятия: от данных и битов до сигналов и маршрута пакета.</details></div>'
+        html: figHook()
       },
       {
         id: 't1-s02',
         title: 'Данные бывают разными',
         source: 'Раскадровка 4; Глава §1.1.1',
-        html: '<div class="grid-3">' +
-          '<div class="card">' + I.num + '<h3>Числа</h3><p>температура, скорость</p></div>' +
-          '<div class="card">' + I.text + '<h3>Текст</h3><p>сообщения, адреса</p></div>' +
-          '<div class="card">' + I.graph + '<h3>Графика</h3><p>фото, схемы</p></div>' +
-          '<div class="card">' + I.sound + '<h3>Звук</h3><p>голос, музыка</p></div>' +
-          '<div class="card">' + I.video + '<h3>Видео</h3><p>фильмы, стримы</p></div>' +
-          '<div class="card">' + I.tele + '<h3><dfn>Телеметрия</dfn></h3><p>датчики</p></div></div>' +
-          '<div class="note"><b>Данные (Data)</b> — формализованное представление сведений об объектах, событиях, явлениях и процессах в форме, пригодной для хранения, обработки и передачи.</div>' +
-          '<details class="more"><summary>Подробнее</summary>Телеметрия — показания датчиков и оборудования. Смартфон ежедневно работает со всеми шестью видами: фото, контакты, координаты, сообщения, показания датчиков движения.</details>'
+        html: '<div class="icards">' +
+          icard(P.num, 'Числа', 'температура, скорость') + icard(P.text, 'Текст', 'сообщения, адреса') + icard(P.pic, 'Графика', 'фото, схемы') +
+          icard(P.sound, 'Звук', 'голос, музыка') + icard(P.video, 'Видео', 'фильмы, стримы') + icard(P.sensor, '<dfn>Телеметрия</dfn>', 'показания датчиков') + '</div>' +
+          more('<b>Данные (Data)</b> — формализованное представление сведений об объектах, событиях, явлениях и процессах в форме, пригодной для хранения, обработки и передачи.')
       },
       {
         id: 't1-s03',
         title: 'Что означают эти числа?',
         source: 'Раскадровка 5; Глава §1.1.1',
-        html: '<figure class="figure">' + svg('t1-s03', '0 0 1200 240', 'Четыре числа без пояснений: 25, 36, 120, 80',
-          bx('node node--accent', 40, 40, 240, 160) + tx(160, 140, '25', 80, 'label--on-accent', 'middle', 'font-weight="700"') +
-          bx('node node--accent', 340, 40, 240, 160) + tx(460, 140, '36', 80, 'label--on-accent', 'middle', 'font-weight="700"') +
-          bx('node node--accent', 640, 40, 240, 160) + tx(760, 140, '120', 80, 'label--on-accent', 'middle', 'font-weight="700"') +
-          bx('node node--accent', 940, 40, 240, 160) + tx(1060, 140, '80', 80, 'label--on-accent', 'middle', 'font-weight="700"')) + '</figure>' +
-          '<p class="lead">Без <dfn>контекста</dfn> это просто данные — смысла в них пока нет.</p>' +
-          '<details class="more"><summary>Подробнее</summary>Контекст — условия и пояснения, по которым можно понять значение данных. Эти числа могли бы быть температурой, возрастом, скоростью или результатами медицинских измерений.</details>'
+        html: figNumbers() +
+          quiz(3, ['Температура', 'Возраст', 'Скорость', 'Невозможно сказать'],
+            'Верно: без <dfn>контекста</dfn> (условий и пояснений) это просто данные. Числа могли бы быть и температурой, и возрастом, и скоростью.')
       },
       {
         id: 't1-s04',
         title: 'Данные + контекст = информация',
         source: 'Раскадровка 6; Глава §1.1.2, рис. 1.1',
-        html: '<p class="lead">Информация — то, что получатель понял и может использовать.</p>' +
-          '<details class="more"><summary>Подробнее</summary><b>Информация (Information)</b> — сведения, которые имеют смысл для получателя и позволяют получить знания, уменьшить неопределённость или принять решение. <dfn>Интерпретация</dfn> — объяснение того, что означают данные.</details>',
+        html: term('Информация', 'Information', 'Данные, которые получатель понял и может использовать.') +
+          more('<dfn>Интерпретация</dfn> — объяснение того, что означают данные. Информация уменьшает неопределённость и помогает принять решение.'),
         anim: animInfo()
       },
       {
         id: 't1-s05',
         title: 'В сети: от чисел к решению',
         source: 'Раскадровка 7; Глава §1.1.2, табл. 1.1',
-        html: '<div class="grid-3">' +
-          '<div class="card"><h3>95 %</h3><p>процессор маршрутизатора перегружен</p></div>' +
-          '<div class="card"><h3>12 %</h3><p>теряется каждый восьмой пакет</p></div>' +
-          '<div class="card"><h3>85 °C</h3><p>оборудование перегревается</p></div></div>' +
-          '<details class="more"><summary>Подробнее</summary>Это реальные метрики систем <dfn>мониторинга сети</dfn> (постоянного наблюдения за состоянием оборудования). Инженер превращает данные в информацию и решает: нужна диагностика. Ещё два значения из таблицы: задержка 150 мс и 0 бит/с на интерфейсе — трафик не передаётся.</details>'
+        html: '<div class="icards">' +
+          icard(P.chip, '95 %', 'процессор маршрутизатора перегружен') +
+          icard(P.loss, '12 %', 'теряется каждый восьмой пакет') +
+          icard(P.therm, '85 °C', 'оборудование перегревается') + '</div>' +
+          more('Это метрики систем <dfn>мониторинга сети</dfn> (постоянного наблюдения за состоянием оборудования). Инженер превращает данные в информацию и решает: нужна диагностика.')
       },
       {
         id: 't1-s06',
         title: 'Сообщение — форма, в которой отправляют информацию',
         source: 'Раскадровка 8; Глава §1.1.3, рис. 1.2',
-        html: figMessage() +
-          '<details class="more"><summary>Подробнее</summary><b>Сообщение (Message)</b> — представление информации в форме, предназначенной для передачи от <dfn>источника</dfn> к <dfn>получателю</dfn>. Пример: «Сегодня не смогу прийти». Информация — факт отсутствия, сообщение — текст, данные — его цифровая запись.</details>'
+        html: '<div class="split">' +
+          term('Сообщение', 'Message', 'Информация в форме, предназначенной для передачи от <dfn>источника</dfn> к <dfn>получателю</dfn>.') +
+          figMessage() + '</div>' +
+          more('Пример: «Сегодня не смогу прийти». Информация — факт отсутствия, сообщение — этот текст, данные — его цифровая запись.')
       },
       {
         id: 't1-s07',
         title: 'Три понятия — три вопроса',
         source: 'Раскадровка 9; Глава §1.1.4, табл. 1.2',
-        html: '<div class="grid-3">' +
-          '<div class="card"><h3>Данные</h3><p>Что записано?</p><p>38,5</p></div>' +
-          '<div class="card"><h3>Информация</h3><p>Что это значит?</p><p>У пациента жар</p></div>' +
-          '<div class="card"><h3>Сообщение</h3><p>В какой форме отправили?</p><p>«Температура 38,5 °C»</p></div></div>' +
-          '<details class="more"><summary>Подробнее</summary><div class="table-wrap"><table><tr><th></th><th>Данные</th><th>Информация</th><th>Сообщение</th></tr>' +
-          '<tr><td>Сущность</td><td>Представление сведений</td><td>Смысл сведений</td><td>Форма передачи</td></tr>' +
-          '<tr><td>Назначение</td><td>Хранение, обработка, передача</td><td>Получение знаний</td><td>Обмен информацией</td></tr></table></div></details>'
+        html: figThree() +
+          more('<div class="table-wrap"><table><tr><th></th><th>Данные</th><th>Информация</th><th>Сообщение</th></tr>' +
+            '<tr><td>Сущность</td><td>Представление сведений</td><td>Смысл сведений</td><td>Форма передачи</td></tr>' +
+            '<tr><td>Назначение</td><td>Хранение, обработка, передача</td><td>Получение знаний</td><td>Обмен информацией</td></tr></table></div>')
       }
     ],
     tests: [
