@@ -155,6 +155,10 @@ body[data-kind="chapter"] .slide[data-num=""]::before { content: none; }
 svg marker path, svg marker polygon { fill: rgba(255, 255, 255, .75); }
 .is-hl { stroke: var(--acc-2) !important; stroke-width: 4.5 !important; filter: drop-shadow(0 0 6px var(--acc-2)); }
 .node.is-hl { fill: color-mix(in srgb, var(--acc-2) 18%, transparent); }
+/* Подсвеченный текст: без обводки (иначе буквы сливаются в пятно), только цвет */
+text.is-hl, .label.is-hl, .is-hl text { stroke: none !important; filter: none; }
+text.is-hl, .label.is-hl { fill: var(--acc-2); font-weight: 700; }
+.label--on-accent.is-hl { fill: #fff; }
 
 /* Анимация: панель этапов без коробки */
 .anim__side { background: none; border: 0; box-shadow: none; }
