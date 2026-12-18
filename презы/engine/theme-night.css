@@ -202,7 +202,7 @@ dialog { background: #0d1210; color: var(--text); border: 1px solid var(--line);
   body[data-kind="cover"] .slide, body[data-kind="chapter"] .slide { max-width: 100%; }
   .bg__scene { background-position: 70% center; }
   .bg__scene::after { background: linear-gradient(180deg, color-mix(in srgb, var(--deep) 55%, transparent), color-mix(in srgb, var(--deep) 92%, transparent) 55%); }
-  .slide__title { font-size: clamp(24px, 8vw, 40px); hyphens: auto; overflow-wrap: normal; word-break: normal; }
+  .slide__title { font-size: clamp(24px, 8vw, 40px); hyphens: auto; overflow-wrap: break-word; /* длинное слово переносится, а не вылезает */ word-break: normal; }
   body[data-kind="cover"] .slide__title { font-size: clamp(48px, 15vw, 80px); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

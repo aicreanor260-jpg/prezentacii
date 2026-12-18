@@ -469,8 +469,8 @@ text.is-hl, .label.is-hl { stroke: none; fill: var(--teal); font-weight: 700; }
 .icard h3 { margin: .5em 0 .2em; font-size: 1.3em; }
 .icard p { margin: 0; opacity: .85; font-size: .9em; line-height: 1.35; }
 
-/* Схема — главный герой слайда */
-.figure--hero svg { width: 100%; max-height: calc(100vh - var(--nav-h, 6rem) - 10rem); }
+/* Схема — главный герой слайда: целиком над панелью навигации (место под заголовок и «Подробнее») */
+.figure--hero svg { width: 100%; max-height: calc(100vh - var(--nav-h, 6rem) - 13.75rem); }
 
 /* ---------- Вопрос-клик ---------- */
 .quiz__q { font-size: clamp(22px, 2vw, 34px); font-weight: 600; margin: 0 0 .8em; }
